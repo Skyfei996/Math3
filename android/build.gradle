@@ -1,0 +1,12 @@
+buildscript {
+    repositories {
+        if (System.getenv('ANDROID_LOCAL_MAVEN')) {
+            maven { url = uri(System.getenv('ANDROID_LOCAL_MAVEN')) }
+        }
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+    }
+}

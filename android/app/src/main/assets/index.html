@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>拍题到电脑</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="album" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-6 4 4"/></symbol>
+  <symbol id="desktop" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15zM13 20h8"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+</svg>
+<main>
+  <header>
+    <h1><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 12V6h6m12 0h6v6m0 12v6h-6m-12 0H6v-6M10 12l7 13 8-13"/><circle cx="17" cy="24" r="3.2" fill="#44c6a8" stroke="none"/></svg>拍题到电脑</h1>
+    <button id="connect"><svg><use href="#desktop"/></svg><span id="connection">连接电脑</span></button>
+  </header>
+
+  <div id="modes" role="group" aria-label="学习内容">
+    <button id="problem" aria-pressed="true"><svg><use href="#pen"/></svg>题目</button>
+    <button id="bookMode" aria-pressed="false"><svg><use href="#book"/></svg>课本</button>
+  </div>
+  <section id="empty">
+    <button class="hero" id="shoot">
+      <svg class="drawing" viewBox="0 0 320 208" aria-hidden="true">
+        <g fill="none" stroke="#d9ebff" stroke-width="2.6" stroke-linecap="round">
+          <path d="M56 58V37q0-5 5-5h21m156 0h21q5 0 5 5v21m0 91v21q0 5-5 5h-21m-156 0H61q-5 0-5-5v-21"/>
+        </g>
+        <g transform="rotate(11 165 107)">
+          <rect x="105" y="36" width="122" height="146" rx="9" fill="#93befc"/>
+          <rect x="103" y="31" width="122" height="146" rx="9" fill="#c2dbff"/>
+          <path d="M135 57h72m-72 13h72m-72 13h72m-72 13h72m-72 13h72m-72 13h72" stroke="#94b8ed" stroke-width="2"/>
+        </g>
+        <g transform="rotate(-10 154 103)">
+          <rect x="94" y="29" width="122" height="152" rx="9" fill="#142d76" opacity=".22"/>
+          <rect x="94" y="23" width="122" height="152" rx="9" fill="#fff"/>
+          <path d="M110 41h35" stroke="#2953bb" stroke-width="5" stroke-linecap="round"/>
+          <g stroke-width="3.2" stroke="#cddcfa" stroke-linecap="round"><path d="M111 53h88m-88 8h59m-59 89h74m-74 9h55"/></g>
+          <path d="M113 126h84m-66 11V72m-3 4 3-4 3 4m59 47 4 3-4 3" stroke="#41659f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none"/>
+          <path d="M116 86q39 102 77-11" fill="none" stroke="#2861e7" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M131 103h49v23" stroke="#22b999" stroke-dasharray="3 3" stroke-width="1.5" fill="none"/>
+          <circle cx="181" cy="102" r="4.4" fill="#14ad8d"/><circle cx="132" cy="119" r="3.5" fill="#306afa"/>
+        </g>
+        <g transform="translate(228 78) rotate(33)">
+          <path d="M-8 17H8v72L0 106l-8-17Z" fill="#ffda86"/>
+          <path d="M0 17h8v72H0Z" fill="#faad35"/><path d="M-8 89H8L0 106Z" fill="#fff2d9"/>
+          <path d="M-3 100h6l-3 6Z" fill="#17376a"/><rect x="-8" y="3" width="16" height="20" rx="5" fill="#80efd2"/>
+          <path d="M-8 15H8v7H-8z" fill="#17376a"/>
+        </g>
+        <path d="M75 85q2 12 13 13-11 1-13 13-2-12-13-13 11-1 13-13M241 43q2 9 10 10-8 1-10 10-2-9-10-10 8-1 10-10" fill="#a1ffe4"/>
+      </svg>
+      <span class="shutter"><svg><use href="#camera"/></svg><span id="shootText">拍摄题目</span></span>
+    </button>
+    <button class="albumRow" id="choose"><span><svg><use href="#album"/></svg>从相册选择</span><small>支持多选</small><svg><use href="#right"/></svg></button>
+    <button id="guide" class="guide">
+      <span class="tile"><svg><use href="#desktop"/></svg></span>
+      <span><b id="guideTitle">第一次连接电脑</b><small id="guideBody">先在电脑上双击 Start.cmd，再点这里配对。</small></span>
+      <svg><use href="#right"/></svg>
+    </button>
+    <button id="recent" hidden><span class="tick"><svg><use href="#check"/></svg></span><span id="last"></span><svg><use href="#right"/></svg></button>
+  </section>
+
+  <section id="draft" hidden>
+    <div class="row"><h2>待上传</h2><small id="count"></small></div>
+    <div class="row add">
+      <button id="more"><svg><use href="#camera"/></svg>继续拍照</button>
+      <button id="pick"><svg><use href="#album"/></svg>从相册添加</button>
+    </div>
+    <div id="pages"></div>
+    <label for="note">补充说明 <small>选填</small></label>
+    <textarea id="note" maxlength="300" placeholder="例如，只讲第 3 题，先给提示。"></textarea>
+    <div class="action"><button class="primary" id="send"><svg><use href="#upload"/></svg><span id="sendText">上传到电脑</span></button></div>
+  </section>
+</main>
+<div id="shade" hidden>
+  <section id="pairSheet" class="sheet" role="dialog" aria-label="配对电脑" hidden>
+    <div class="row"><h2>连接电脑</h2><button class="close"><svg><use href="#close"/></svg></button></div>
+    <p>手机和电脑连上同一个 Wi-Fi，在电脑项目目录双击 <strong>Start.cmd</strong>，保持窗口开启。</p>
+    <div class="row"><label for="address">电脑地址</label><button id="discover">自动查找</button></div>
+    <div class="row"><input id="address" inputmode="decimal" maxlength="15" autocomplete="off" placeholder="如 192.168.1.10"><button id="manual">查找</button></div>
+    <div id="pairForm" hidden>
+      <div class="match">请核对电脑识别码 <strong id="fingerprint"></strong></div>
+      <label for="code">识别码一致后，输入电脑上的配对码</label>
+      <input id="code" inputmode="numeric" type="text" autocomplete="off" placeholder="6 位数字" maxlength="6">
+      <button class="primary" id="pair">确认配对</button>
+    </div>
+    <p id="pairError" role="status"></p>
+  </section>
+  <section id="success" class="sheet" role="dialog" aria-label="上传完成" hidden>
+    <div class="successIcon"><svg><use href="#check"/></svg></div>
+    <h2>已送到电脑</h2>
+    <p id="receipt"></p>
+    <div class="prompt">在电脑的 Math3 项目里对 Agent 说<strong id="prompt"></strong></div>
+    <button class="primary" id="done">继续拍摄</button>
+  </section>
+  <section id="preview" role="dialog" aria-label="查看图片" hidden>
+    <div class="row"><span id="position"></span><button class="close"><svg><use href="#close"/></svg></button></div>
+    <div id="viewer"><img id="photo" alt="当前页，轻触放大"></div>
+    <div class="row"><button id="left">向前移</button><button id="remove"><svg><use href="#bin"/></svg>移除</button><button id="rightward">向后移</button></div>
+  </section>
+</div>
+<div id="busy" hidden><div><i></i><span id="progress"></span></div></div>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

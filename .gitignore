@@ -1,0 +1,29 @@
+# Private study material and local state
+/inbox/
+/notes/
+.tmp/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jks
+*.keystore
+*.pfx
+local.properties
+
+# Tooling and generated files
+node_modules/
+.gradle/
+.gradle-user-home/
+.android-sdk/
+build/
+dist/
+*.apk
+*.iml
+.idea/
+.vscode/
+.codex/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

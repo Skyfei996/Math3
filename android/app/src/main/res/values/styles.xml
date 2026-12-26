@@ -1,0 +1,17 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#F7F8FA</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F7F8FA</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:colorAccent">#2858D7</item>
+    </style>
+    <style name="CameraTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0D1526</item>
+        <item name="android:statusBarColor">#0D1526</item>
+        <item name="android:navigationBarColor">#0D1526</item>
+        <item name="android:colorAccent">#85EED0</item>
+    </style>
+</resources>

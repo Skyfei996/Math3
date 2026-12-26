@@ -1,0 +1,11 @@
+dependencyResolutionManagement {
+    repositories {
+        if (System.getenv('ANDROID_LOCAL_MAVEN')) {
+            maven { url = uri(System.getenv('ANDROID_LOCAL_MAVEN')) }
+        }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'Math3'
+include ':app'
