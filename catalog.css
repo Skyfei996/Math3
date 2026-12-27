@@ -142,5 +142,24 @@ h2{font-size:21px}
   .row:not(.question) .pages{padding-right:68px}.go{display:none}
 }
 
-[hidden]{display:none!important}
-#practice,#find,.pair{color:var(--green);font-weight:600}#practice{background:#e2f4ef;padding:8px 12px;gap:6px}#practice:hover{background:#c9eee1}@media(max-width:760px){#practice{padding:6px 10px}.pair{justify-self:start}#tabs{justify-content:start;gap:24px}}
+.tools{gap:12px}
+#concept{max-width:230px;margin-left:auto}
+#chapter{padding:0 12px}
+select.jump{padding:0 8px}
+.question{position:relative}
+.question h3 a:after{content:"";position:absolute;inset:0}
+.question .keys a,.question .action{position:relative}
+.question:hover h3{color:var(--green)}
+#tabs svg.star{fill:currentColor;stroke:none}
+@media(max-width:980px){
+  .tools{flex-wrap:wrap}
+  #concept{max-width:190px}
+}
+@media(max-width:760px){
+  #tabs{gap:12px}
+  .tools{gap:8px}
+  #concept,#filter{width:calc(50% - 4px);max-width:none;margin:0}
+  #concept~.jump{flex-grow:1}
+  #chapter{max-width:46%}
+  .row.activity .action{grid-column:3}
+}
