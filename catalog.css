@@ -143,4 +143,4 @@ h2{font-size:21px}
 }
 
 [hidden]{display:none!important}
-@media(max-width:760px){.row{grid-template-columns:auto 1fr auto}.info{grid-column:2}.action{grid-row:1;align-self:start}#tabs{justify-content:start;gap:24px}}
+#practice,#find,.pair{color:var(--green);font-weight:600}#practice{background:#e2f4ef;padding:8px 12px;gap:6px}#practice:hover{background:#c9eee1}@media(max-width:760px){#practice{padding:6px 10px}.pair{justify-self:start}#tabs{justify-content:start;gap:24px}}
