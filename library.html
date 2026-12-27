@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程中心 · 数学小站</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="catalog-data.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7q0-2.6 2.4-1.3l12 7.3q2 1.3 0 2.6l-12 7.3Q6 22 6 19.3Z"/></symbol>
+  <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5V19q6-1.6 10 1.4 4-3 10-1.4V4.5Q16 3 12 6v14"/></symbol>
+  <symbol id="write" viewBox="0 0 24 24"><path d="M11 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-6"/><path d="m9 15 1-4 8.5-8.5q1-1 2 0l1 1q1 1 0 2L13 14Z"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z"/></symbol>
+  <symbol id="tree" viewBox="0 0 60 100">
+    <path d="M30 2C15 2 1 42 3 57c2 14 14 20 27 20s26-6 27-21C58 38 44 2 30 2" fill="currentColor"/>
+    <path d="M26 76C60 66 40 14 30 2c14 0 29 38 27 56-1 13-16 21-31 18" fill="#12583f" opacity=".18"/>
+    <path d="M30 94V38m0 29L15 53m15 6 12-14" stroke="#284f42" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./index.html">
+      <svg viewBox="0 0 48 44" width="44" aria-hidden="true">
+        <path d="M2 12Q12 11 22 18V42Q14 36 2 36Z" fill="#126c60"/>
+        <path d="M46 12Q35 11 25 18V42Q35 36 46 36Z" fill="#19a389"/>
+        <path d="M7 6Q16 7 22 15V36Q17 29 7 28Z" fill="#56c9aa"/>
+        <use href="#star" x="23" width="17" height="17" fill="#ffa532"/>
+      </svg>数学小站
+    </a>
+    <nav>
+      <a href="./index.html">返回首页</a>
+      <button id="special">趣味课堂</button>
+      <button id="resources">学习资料</button>
+    </nav>
+    <label class="search"><svg class="icon"><use href="#search"/></svg>
+      <input id="query" type="search" placeholder="搜索知识点、题号或页码" aria-label="搜索知识点、题号或页码" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1>课程总览<svg width="26" height="25" viewBox="0 0 26 25" aria-hidden="true"><path d="m5 11 1-8m6 11 8-9m-4 16 8-2" stroke="#ffac38" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></h1>
+    <button id="all" aria-pressed="true"><svg class="icon"><use href="#grid"/></svg>全部章节</button>
+  </div>
+  <div id="chapters">
+    <button class="chapter c0">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <ellipse cx="131" cy="122" rx="90" ry="7" fill="#359778" opacity=".15"/>
+        <path d="M33 95q-33-36 13-34M199 29q42-19 41 22" fill="none" stroke="#5bb49b" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <use href="#star" fill="#fff" x="55" y="24" width="20" height="20"/><use href="#star" fill="#ffae37" x="215" y="46" width="17" height="17"/>
+        <path d="M124 38q6-10 12 0l8 79h-28Z" fill="#1e8e78"/>
+        <path d="M130 43v74h14l-8-79Z" fill="#126354"/>
+        <path d="M96 123q2-12 13-12h42q11 0 13 12Z" fill="#235550"/>
+        <path d="m41 91 26-46 26 46m74 0 26-46 26 46" fill="none" stroke="#286d60" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M60 47h140" stroke="#235550" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="130" cy="46" r="12" fill="#f0962c"/><circle cx="130" cy="44" r="9" fill="#ffd05e"/><circle cx="130" cy="44" r="3" fill="#fff4c0"/>
+        <rect x="51" y="59" width="32" height="32" rx="6" fill="#ffb535"/><path d="m60 68 13 13m0-13L60 81" stroke="#784121" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="183" cy="81" r="10" fill="#fa8153"/><circle cx="203" cy="81" r="10" fill="#ffb635"/><circle cx="193" cy="64" r="10" fill="#fff"/>
+        <path d="M34 89q6 19 33 19t33-19Zm126 0q6 19 33 19t33-19Z" fill="#159580"/>
+        <path d="M35 90h64m62 0h64" stroke="#24534a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M116 22h28m-28 8h28" stroke="#177362" stroke-width="4" stroke-linecap="round" transform="rotate(-10 130 26)"/>
+      </svg>
+    </button>
+    <button class="chapter c1">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <defs><pattern id="squares" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12V0H12" fill="none" stroke="#91bdf2" stroke-width="1.3"/></pattern></defs>
+        <ellipse cx="130" cy="123" rx="98" ry="6" fill="#407ad2" opacity=".14"/>
+        <g transform="rotate(-12 135 70)">
+          <rect x="75" y="25" width="111" height="88" rx="5" fill="#fff"/>
+          <rect x="75" y="25" width="111" height="88" rx="5" fill="url(#squares)"/>
+          <path d="M89 87 111 39h60l-22 48Z" fill="#75abea" stroke="#336db6" stroke-width="2.5"/>
+          <path d="M111 39v48h60V39" stroke="#27568b" stroke-dasharray="4 4" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="rotate(5 190 96)">
+          <path d="M138 119h87l-87-77Zm16-15h31l-31-28Z" fill="#ffbd43" fill-rule="evenodd" stroke="#de862a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M149 119v-7m10 7v-4m10 4v-7m10 7v-4m10 4v-7m10 7v-4" stroke="#914f27" stroke-width="2"/>
+        </g>
+        <path d="M35 117 67 61l32 56Z" fill="#3084da" stroke="#2765b5" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M67 61v56h32Z" fill="#559cef"/><path d="M67 68v48" stroke="#fff" stroke-dasharray="4 4" stroke-width="2"/>
+        <path d="M201 26q43-5 32 47" fill="none" stroke="#6597d5" stroke-dasharray="4 5" stroke-width="1.7"/>
+        <use href="#star" fill="#fff" x="204" y="42" width="22" height="22"/><use href="#star" fill="#ffae37" x="57" y="32" width="15" height="15"/>
+      </svg>
+    </button>
+    <button class="chapter c2">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <circle cx="178" cy="42" r="24" fill="#ffb23b"/>
+        <path d="M60 42q-1-8 9-9 5-18 20-6 16-2 17 15Zm127 12q-2-9 10-10 10-14 17 2 11-2 12 8Z" fill="#fffefa"/>
+        <path d="M21 112Q50 78 87 90T158 91Q205 67 241 110 175 132 21 112" fill="#f5c369"/>
+        <path d="M30 112Q60 82 114 101T234 104Q186 132 30 112" fill="#99bc62"/>
+        <path d="M144 92q-77 12 34 31h-54q-61-23 20-31" fill="#fff9db"/>
+        <use href="#tree" x="84" y="39" width="39" height="65" color="#69b26f"/>
+        <use href="#tree" x="137" y="45" width="33" height="55" color="#278c67"/>
+        <use href="#tree" x="34" y="39" width="48" height="80" color="#1e906c"/>
+        <use href="#tree" x="166" y="23" width="57" height="95" color="#41a66f"/>
+        <g stroke="#c27f37" stroke-width="1.8" stroke-linecap="round"><path d="M58 123h136" stroke-dasharray="3 5"/><path d="M58 119v8m136-8v8"/></g>
+        <path d="M118 33q6-2 9 4 3-7 10-7m-31-10q4-1 6 3 2-5 7-5" fill="none" stroke="#996036" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="chapter c3">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <ellipse cx="130" cy="123" rx="94" ry="7" fill="#694dbe" opacity=".15"/>
+        <path d="M30 82q-6-34 46-33t24-31q-17-10-19 5t69 7" stroke="#997bd5" fill="none" stroke-width="1.7" stroke-dasharray="4 5"/>
+        <path d="M53 62q35-9 76 8 40-17 78-8l15 54q-45-6-85 9h-16q-33-15-84-9Z" fill="#7050b6" stroke="#604699" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 58q30-8 69 9 39-17 70-9l15 52q-48-2-85 11-40-14-84-11Z" fill="#c6b6f3"/>
+        <path d="M64 49q35-7 65 11v56q-37-15-80-11Z" fill="#fff"/>
+        <path d="M194 49q-35-7-65 11v56q37-15 80-11Z" fill="#faf7ff"/>
+        <path d="M129 60v54M75 64q23-1 39 7M72 76q23-1 41 7M69 88q25-1 44 7m31-5q19-7 43-7" fill="none" stroke="#c6b5ec" stroke-width="3" stroke-linecap="round"/>
+        <path d="m85 107-3 19 9-4 7 6 3-19" fill="#ff835b"/>
+        <g transform="rotate(41 179 48)">
+          <rect x="170" y="4" width="18" height="74" rx="5" fill="#ea835d"/>
+          <path d="M170 17h18v57l-9 19-9-19Z" fill="#ffc549"/>
+          <path d="M182 18h6v56h-6Z" fill="#ed9636"/>
+          <path d="M170 74h18l-9 19Z" fill="#ffdbad"/><path d="m175 85 4 8 4-8Z" fill="#4a3e6f"/>
+          <path d="M170 18h18" stroke="#7353af" stroke-width="6"/>
+        </g>
+        <path d="m123 8 6 11 13 2-9 9 2 13-12-6-11 6 2-13-9-9 12-2Z" fill="#ffb731" transform="rotate(-12 123 26)"/>
+        <use href="#star" fill="#fff" x="217" y="46" width="19" height="19"/>
+      </svg>
+    </button>
+  </div>
+  <section id="library" aria-label="课件目录">
+    <div class="tools">
+      <div id="tabs"></div>
+      <label class="jump"><svg class="icon"><use href="#book"/></svg><select id="page" aria-label="按课本页码筛选"></select></label>
+    </div>
+    <div id="filters"></div>
+    <div id="results" aria-live="polite"></div>
+    <div id="pager"></div>
+  </section>
+</main>
+<dialog id="menu">
+  <div class="dialogBar"><h2></h2><button class="close" aria-label="关闭"><svg class="icon"><use href="#cross"/></svg></button></div>
+  <div id="links"></div>
+</dialog>
+<dialog id="viewer">
+  <div class="dialogBar">
+    <button id="prev" aria-label="上一页"><svg class="icon back"><use href="#right"/></svg></button>
+    <strong id="number"></strong>
+    <button id="next" aria-label="下一页"><svg class="icon"><use href="#right"/></svg></button>
+    <button id="zoom">放大</button>
+    <button id="related">本页讲题</button>
+    <button class="close" aria-label="关闭"><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <div id="paper"><img id="image" alt=""></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,2331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图解练习册 · 五年级数学</title>
+<style>:root{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:#173657;background:#f0f4fa;--ink:#173657;--blue:#2259c3;--light:#eaf2ff;--border:#dae4ef;--soft:#526985;--head:76px;--side:277px;--pad:26px}
+*{box-sizing:border-box}
+[hidden],.mobile{display:none!important}
+body,h1,h2,p{margin:0}
+body{min-width:300px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border-radius:11px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+button:disabled{cursor:default;opacity:.36}
+button:focus-visible,select:focus-visible,[data-act]:focus-visible,[data-peek]:focus-visible{outline:3px solid #d58b00;outline-offset:1px}
+@media(hover:hover){button:enabled:hover{background:#eaf2ff;color:#204da6}button.primary:hover{background:#17459f;color:white}#figureArea [role=button]:hover{filter:brightness(.93)}}
+button:enabled:active{transform:translateY(1px)}
+button.primary{background:var(--blue);color:white;min-height:46px;padding:0 21px;font-weight:700;box-shadow:0 3px 0 #1747a3}
+.icon{width:40px;padding:0;min-height:40px;color:var(--soft);flex:none}
+.ico{display:block;width:20px;height:20px;flex:none}
+header,.brand,.tabs,.tools,.counter,.group,.shelf-title,.meta,.given,#speech,.dialogBar,.solutionBar,footer,#variations,#reading,#actions,#dots{display:flex;align-items:center}
+header{height:var(--head);padding:0 26px;justify-content:space-between;background:white;border-bottom:1px solid var(--border);position:relative;z-index:2}
+.brand{gap:11px}.mark{width:41px}h1{font-size:22px;letter-spacing:1px}h2{font-size:17px}
+.tabs{background:#edf2f9;border-radius:15px;padding:4px;gap:3px;position:absolute;left:calc(50% + var(--side)/2);transform:translateX(-50%)}
+.tabs button{width:132px;font-size:17px;color:var(--soft);min-height:42px}
+.tabs button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 6px #23477524}
+.tools{gap:17px}.counter{gap:2px;font-size:14px;color:var(--soft);border:1px solid var(--border);border-radius:12px;font-variant-numeric:tabular-nums}
+.counter b{color:var(--ink);font-size:16px}
+.workspace{display:grid;grid-template-columns:var(--side) minmax(0,1fr);height:calc(100dvh - var(--head));min-height:580px}
+aside{display:flex;flex-direction:column;min-height:0;background:white;border-right:1px solid var(--border)}
+.shelf{padding:25px 20px 13px}.shelf-title{gap:10px;margin-bottom:16px}.shelf-title span,#progress{font-size:14px;color:var(--soft)}
+#pages{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#pages button{font-size:15px;border:1px solid var(--border);color:var(--soft);padding:0}
+#pages button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+nav{overflow-y:auto;padding:0 12px 18px;scrollbar-width:thin;scrollbar-color:#cdddED transparent}
+nav p{display:flex;align-items:center;gap:9px;color:#6a7d93;font-size:13px;font-weight:600;padding:13px 9px 8px}
+nav p:after{content:"";height:1px;flex:auto;background:#e9eef4}
+nav button{width:100%;justify-content:flex-start;gap:9px;min-height:45px;text-align:left;font-weight:500;padding:8px 9px;white-space:normal;font-size:15px;line-height:1.45;margin-bottom:1px}
+nav button[aria-current=true]{color:#174eae;background:#e9f1ff;font-weight:700}
+nav button span{display:inline-block;flex:none;font-size:13px;min-width:35px;text-align:center;color:#506981;background:#f0f4f9;padding:4px 5px;border-radius:7px;font-variant-numeric:tabular-nums}
+nav button[aria-current=true] span{background:#255dc5;color:white}
+nav button small{font-size:12px;color:#a5470a}
+main{min-width:0;min-height:0;padding:clamp(14px,2.5vh,28px) clamp(16px,2.4vw,42px);display:flex;justify-content:center}
+.sheet{display:flex;flex-direction:column;width:100%;max-width:1170px;min-height:0;background:white;border:1px solid var(--border);border-radius:22px;box-shadow:0 4px 16px #243e7507;overflow:hidden}
+#question{padding:12px var(--pad) 13px;min-height:143px;display:flex;flex-direction:column}
+.meta{gap:11px;min-height:32px;font-size:14px;color:var(--blue);font-weight:700}
+#kind,#condition{border-radius:7px;font-size:13px;padding:3px 8px;background:#e1f6ee;color:#156b5b}
+#condition{background:#fff2d5;color:#99430b}
+#source{margin-left:auto;font-size:14px;color:var(--soft);min-height:32px;padding:0 4px}
+#source .ico{width:17px}
+.given{gap:20px;justify-content:space-between;flex:1;padding-top:4px}
+#prompt{font-size:clamp(17px,1.36vw,21px);line-height:1.6;font-weight:550;white-space:pre-line;overflow-wrap:anywhere}
+#prompt b{font-weight:700;color:#174eae;white-space:nowrap}
+#prompt .opts{font-size:.92em;display:flex;flex-wrap:wrap;column-gap:22px;row-gap:2px}
+#prompt .review{font-size:.85em;color:#93400b}
+#figure{border:1px solid var(--border);border-radius:9px;padding:3px;cursor:zoom-in;overflow:hidden;flex:none}
+#figure img{display:block;width:clamp(112px,13vw,190px);height:73px;object-fit:contain;border-radius:6px}
+#play,#solution{display:flex;flex-direction:column;flex:1;min-height:0}
+#paper{position:relative;flex:1;margin:0 12px;min-height:0;background-color:#f7fbff;background-image:linear-gradient(#dbe7f455 1px,transparent 1px),linear-gradient(90deg,#dbe7f455 1px,transparent 1px);background-position:center;background-size:24px 24px;border:1px solid #e3ebf5;border-radius:15px;isolation:isolate}
+#figureArea{position:absolute;inset:7px 37px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#figureArea>svg{width:100%;height:100%;display:block}
+svg text{font-weight:600}
+[data-act],[data-peek]{cursor:pointer;touch-action:manipulation}
+[data-peek].lit{filter:drop-shadow(0 0 4px #ffbf36);outline:2px dashed #c46b12;outline-offset:2px}
+#expand,#shrink{position:absolute;top:6px;right:6px;z-index:1;background:#ffffffdf;border:1px solid var(--border);color:var(--soft);font-size:14px}
+#observation{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:6px;color:#784106;background:#fff1cc;border:1px solid #f5c974;font-size:16px;font-weight:600;padding:6px 14px;border-radius:11px;width:max-content;max-width:95%;cursor:pointer}
+.sheet.zoom{position:fixed;inset:0;z-index:8;max-width:none;border-radius:0}
+.zoom #question,.zoom #reading,.zoom footer,.zoom #expand{display:none}
+.zoom #paper{margin:0;border:0;border-radius:0}
+.zoom #figureArea{inset:45px 6px 12px}
+#reading{padding:13px var(--pad);gap:17px;justify-content:space-between;min-height:100px;flex-wrap:wrap;row-gap:8px}
+#speech{gap:11px;flex:1 1 325px;font-size:clamp(17px,1.34vw,21px);font-weight:550;line-height:1.55}
+#bulb{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;background:#fff2d2;color:#a35509;border-radius:50%}
+#bulb .ico{width:23px;height:23px}
+#math{font-size:clamp(17px,1.45vw,22px);font-weight:700;color:#1454af;background:#edf5ff;padding:9px 14px;border-radius:11px;text-align:center;max-width:58%;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+#math:empty,#actions:empty{display:none}
+#actions{gap:6px;flex-wrap:wrap}
+#actions button{font-size:15px;background:#e1f5ef;color:#126758}
+footer{border-top:1px solid var(--border);padding:12px var(--pad) 15px;justify-content:space-between;gap:12px;min-height:76px}
+.group{gap:8px}.steer{gap:14px}
+#dots{margin-left:4px}
+#dots button{padding:0 4px;width:22px}
+#dots button:before{content:"";width:10px;height:10px;background:#d7e1ef;border-radius:6px}
+#dots button.done:before{background:#9dbcf7}
+#dots button[aria-current=true]:before{background:var(--blue);width:100%;height:11px}
+#progress{font-variant-numeric:tabular-nums}
+#back,#reset{border:1px solid var(--border);color:var(--soft);min-height:44px}
+#forward{min-width:165px;font-size:17px}
+#variations{font-size:15px;gap:9px;color:var(--soft);font-weight:600}
+select{background:#f4f8fd;border:1px solid var(--border);border-radius:10px;padding:8px 9px;max-width:220px;min-height:43px}
+#solution{border-top:1px solid var(--border)}
+.solutionBar,.dialogBar{justify-content:space-between;gap:12px;padding:13px var(--pad)}
+#reasoning{padding:0 var(--pad) 25px;overflow:auto;line-height:1.75;font-size:18px}
+#reasoning svg{display:block;width:100%;max-width:670px;max-height:280px;margin:auto}
+#reasoning ol{margin:5px 0;padding-left:1.6em}
+#reasoning li::marker,#reasoning strong{color:var(--blue);font-weight:700}
+#reasoning li{margin-bottom:10px;padding-left:5px}
+#reasoning strong{display:block;white-space:pre-line}
+dialog{width:min(860px,94vw);max-height:90dvh;padding:0;border:0;border-radius:20px;color:inherit}
+dialog::backdrop,#shade{background:#122b4d75}
+.imageWell{display:flex;justify-content:center;padding:8px 18px 25px}
+.imageWell img{max-width:100%;max-height:70dvh;object-fit:contain}
+.pop{animation:pop .42s ease-out both}
+.trace{stroke-dasharray:1;animation:trace .78s ease-in-out both}
+@keyframes pop{from{opacity:.08;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-height:815px) and (min-width:901px){
+ :root{--head:66px;--pad:22px}
+ #question{min-height:133px;padding-top:9px;padding-bottom:10px}
+ #reading{min-height:89px;padding-block:9px}
+ footer{min-height:70px;padding-block:10px 13px}
+}
+@media(min-width:1220px){
+ #reading{min-height:117px}
+ #guide{min-height:77px}
+}
+@media(max-width:1160px){
+ :root{--side:238px;--pad:17px}
+ nav{padding-inline:6px}nav button{font-size:14px;gap:6px}
+ #dots button{width:17px;padding-inline:3px}.group{gap:5px}
+ #forward{min-width:135px}
+ .tabs button{width:105px}
+ #reading{gap:8px}#speech{flex-basis:255px}
+}
+@media(max-width:900px){
+ :root{--side:0px;--head:66px}
+ .mobile{display:inline-flex!important}.mark{display:none}
+ header{padding:0 12px}.brand{gap:4px}h1{font-size:19px}
+ .tools{gap:6px}
+ aside{display:none;position:fixed;inset:0 auto 0 0;z-index:10;width:min(315px,94vw)}
+ .open aside{display:flex}.open #shade{position:fixed;inset:0;z-index:9}
+ #closeMenu{margin-left:auto}
+ .shelf{padding-top:10px}
+ nav{padding-inline:13px}nav button{font-size:16px;min-height:48px}
+ main{padding:12px}
+ #question{min-height:119px}
+ .given{gap:10px}
+ #reading{min-height:92px}
+ .workspace{display:flex;flex-direction:column}
+ main{flex:1}
+}
+@media(max-width:690px),(max-height:620px){
+ :root{--pad:13px;--head:103px}
+ header{flex-wrap:wrap;padding:3px 9px 7px;height:auto;gap:4px}
+ h1{font-size:17px;letter-spacing:0}.brand{gap:0}
+ .tools{gap:1px}.counter{font-size:13px}.counter b{font-size:14px}
+ .tools .icon{width:34px;min-height:35px}
+ .tabs{position:static;transform:none;order:3;width:100%;padding:3px;border-radius:12px}
+ .tabs button{flex:1;min-height:36px;font-size:16px}
+ .workspace{height:auto;min-height:calc(100dvh - var(--head))}
+ main{padding:8px 6px}.sheet{border-radius:16px;overflow:visible}
+ #question{min-height:0;padding-block:7px 10px}
+ #prompt{font-size:16px;line-height:1.5}#prompt .opts{column-gap:12px}
+ .meta{font-size:13px;gap:5px;flex-wrap:wrap}
+ #condition,#kind{font-size:12px;padding:3px 5px}
+ .given{flex-wrap:wrap;gap:6px}
+ #figure{margin:auto}
+ #figure img{height:59px;width:auto;max-width:70vw}
+ #paper{min-height:clamp(174px,28dvh,260px);margin:0 5px}
+ #figureArea{inset:10px 1px}
+ #expand{top:1px;right:1px;width:30px;min-height:30px;border:0;background:#ffffff93}
+ #expand .ico{width:16px}
+ #reading{flex-direction:column;justify-content:center;padding-block:10px;align-items:stretch;min-height:90px;gap:8px}
+ #speech{flex:auto;gap:7px;font-size:16px}
+ #bulb{width:26px;height:26px}#bulb .ico{width:19px;height:19px}
+ #math{font-size:16px;max-width:100%;padding:5px}
+ #actions{justify-content:center}
+ #actions button{font-size:14px;min-height:35px;padding-inline:9px}
+ footer{background:white;flex-direction:column;gap:4px;padding:3px 9px 10px;border-radius:0 0 15px 15px}
+ .group{width:100%;justify-content:space-between;gap:3px}
+ #dots button{width:22px}#progress{white-space:nowrap}
+ #back,#forward,button.primary{font-size:15px;padding:0 10px;min-height:43px}
+ #forward{flex:1;min-width:0}#back{min-width:82px}.steer{gap:8px}
+ #practice .group:first-child{justify-content:center;gap:12px}
+ #reset{min-height:35px}
+ #variations{font-size:13px;gap:5px;flex:1;min-width:0;white-space:nowrap}
+ select{min-width:0;flex:1;font-size:14px;padding:6px 2px}
+ #answer{margin-left:auto}
+ #reasoning{font-size:16px;overflow:visible}
+ .solutionBar{position:sticky;top:0;background:white;z-index:1}
+ .solutionBar h2{font-size:16px}
+ #observation{font-size:14px;padding:5px 8px}
+ .zoom #figureArea{inset:40px 1px 8px}
+}
+@media(max-width:365px){
+ header{padding-inline:4px}h1{font-size:15px}
+ .tools .icon{width:31px}.brand .icon{width:33px}
+ #dots button{width:17px;padding-inline:3px}
+ #variations{font-size:0;gap:0}
+}
+@media(max-width:690px) and (max-height:745px){
+ #question{padding-block:3px 6px}
+ #prompt{font-size:15px;line-height:1.42}
+ .given{padding-top:0}
+ #figure img{height:45px}
+ #paper{min-height:154px}
+ #reading{padding-block:6px;min-height:66px;gap:5px}
+ #speech{font-size:15px;line-height:1.4}
+ #math{font-size:15px;padding:3px}
+ .group .icon{min-height:33px}
+ #practice:has(#variations[hidden]){flex-direction:row}
+ #practice:has(#variations[hidden]) .group{width:auto}
+ #practice:has(#variations[hidden]) .group:first-child{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <button class="mobile icon" id="menu" aria-label="题目目录" data-icon="menu"></button>
+    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#214fad"/><path d="M7 12 20 16V36L7 31Z" fill="#c2eeff"/><path d="M23 16 37 12V31L23 36Z" fill="white"/><path d="M15 6 29 9 21 20Z" fill="#ffca65"/><path d="M15 6 22 11 21 20Z" fill="#f68d4c"/></svg>
+    <h1><a id="returnHome" style="color:#214fad;text-decoration:none" href="index.html#workbook">‹ 返回首页</a></h1>
+  </div>
+  <div class="tabs" aria-label="学习方式">
+    <button id="learn" data-icon="book">跟我学</button><button id="try" data-icon="hand">试一试</button>
+  </div>
+  <div class="tools">
+    <button id="sound" class="icon" aria-label="静音"></button>
+    <div class="counter">
+      <button id="prev" class="icon" data-icon="left" aria-label="上一题"></button>
+      <span><b id="ordinal"></b> / 41</span>
+      <button id="next" class="icon" data-icon="right" aria-label="下一题"></button>
+    </div>
+  </div>
+</header>
+<div class="workspace">
+  <div id="shade" hidden></div>
+  <aside>
+    <div class="shelf"><div class="shelf-title"><h2>题目目录</h2><span>共 41 题</span><button class="mobile icon" id="closeMenu" aria-label="关闭目录" data-icon="cross"></button></div>
+      <div id="pages"></div>
+    </div>
+    <nav aria-label="按题号选题"></nav>
+  </aside>
+  <main>
+    <div class="sheet">
+      <section id="question">
+        <div class="meta">
+          <span id="location"></span><span id="kind"></span><span id="condition"></span>
+          <button id="source" data-icon="photo">原题</button>
+        </div>
+        <div class="given">
+          <div id="prompt"></div>
+          <button id="figure" aria-label="放大原题配图"><img alt="原题配图"></button>
+        </div>
+      </section>
+      <section id="play">
+        <div id="paper">
+          <div id="figureArea"></div>
+          <button id="expand" class="icon" data-icon="expand" aria-label="放大互动图"></button>
+          <button id="shrink" data-icon="shrink" hidden>收起</button>
+          <div id="observation" hidden></div>
+        </div>
+        <div id="reading" aria-live="polite">
+          <div id="speech"><span id="bulb" data-icon="bulb"></span><span id="words"></span></div>
+          <div id="math"></div>
+          <div id="actions"></div>
+        </div>
+        <footer id="guide">
+          <div class="group">
+            <button id="restart" class="icon" data-icon="restart" aria-label="从头开始"></button>
+            <button id="replay" class="icon" data-icon="replay" aria-label="重播这一步"></button>
+            <div id="dots" aria-label="跳转步骤"></div>
+            <span id="progress"></span>
+          </div>
+          <div class="group steer">
+            <button id="back" data-icon="left">上一步</button>
+            <button class="primary" id="forward"></button>
+          </div>
+        </footer>
+        <footer id="practice" hidden>
+          <div class="group">
+            <button id="undo" class="icon" data-icon="undo" aria-label="撤回"></button>
+            <button id="redo" class="icon" data-icon="redo" aria-label="重做"></button>
+            <button id="reset" data-icon="restart">重置</button>
+          </div>
+          <div class="group steer">
+            <label id="variations">比一比<select id="variant" aria-label="选择对照条件"></select></label>
+            <button id="answer" class="primary" data-icon="note">看解答</button>
+          </div>
+        </footer>
+      </section>
+      <section id="solution" hidden>
+        <div class="solutionBar"><h2>这道题怎么想？</h2><button id="return" class="primary" data-icon="undo">返回试一试</button></div>
+        <div id="reasoning" tabindex="0"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="original">
+  <div class="dialogBar"><h2 id="originalLabel"></h2><button id="close" class="icon" aria-label="关闭原题" data-icon="cross"></button></div>
+  <div class="imageWell"><img alt="练习册原题"></div>
+</dialog>
+<script>
+'use strict';
+const questions = [{"id":"72-01","page":72,"no":"1（1）","title":"公顷与面积单位换算","text":"5 公顷＝（　　）平方米\n800 公顷＝（　　）平方千米","type":"填空","fig":"","crop":"hub/quiz/72-01.jpg"},{"id":"72-02","page":72,"no":"1（2）","title":"等底等高的两个图形","text":"一个平行四边形的底是 3.5 cm，高是 2 cm，这个平行四边形的面积是（　　）cm²，和它等底等高的三角形的面积是（　　）cm²。","type":"填空","fig":"","crop":"hub/quiz/72-02.jpg"},{"id":"72-03","page":72,"no":"1（3）","title":"求三角形的高","text":"一个三角形的面积是 42 dm²，它的底是 12 dm，对应的高是（　　）dm。","type":"填空","fig":"","crop":"hub/quiz/72-03.jpg"},{"id":"72-04","page":72,"no":"1（4）","title":"梯形与涂色部分的面积","text":"如图，涂色部分的面积是（　　）dm²，梯形的面积是（　　）dm²。","type":"填空","fig":"hub/quiz/72-04-fig.jpg","crop":"hub/quiz/72-04.jpg"},{"id":"72-05","page":72,"no":"1（5）","title":"改变梯形的上底","text":"一个梯形的下底是 10 cm，高是 6 cm。当上底延长 4 cm 时，梯形变成一个平行四边形，这个梯形的面积是（　　）cm²；当上底为 0 时，所得图形的面积是（　　）cm²。","type":"填空","fig":"","crop":"hub/quiz/72-05.jpg"},{"id":"72-06","page":72,"no":"1（6）","title":"折纸后的涂色面积","text":"如图，有一张长方形纸，把纸的一角折叠起来，图中涂色部分的面积是（　　）cm²。","type":"填空","fig":"hub/quiz/72-06-fig.jpg","crop":"hub/quiz/72-06.jpg"},{"id":"72-07","page":72,"no":"2（1）","title":"比较甲乙丙的面积","text":"如图，甲、乙、丙三个图形的面积的大小关系正确的是（　　）。","type":"选择","options":["甲＝乙＝丙","甲＞乙＞丙","丙＞乙＞甲","乙＞甲＞丙"],"fig":"hub/quiz/72-07-fig.jpg","crop":"hub/quiz/72-07.jpg"},{"id":"72-08","page":72,"no":"2（2）","title":"等高图形的面积倍数","text":"一个三角形和一个平行四边形的高相等，平行四边形的底是三角形底的 2 倍，则平行四边形的面积是三角形面积的（　　）倍。","type":"选择","options":["2","4","6","8"],"fig":"","crop":"hub/quiz/72-08.jpg"},{"id":"72-09","page":72,"no":"2（3）","title":"比较梯形内的两个三角形","text":"如图，甲三角形的面积与乙三角形的面积相比较，（　　）。","type":"选择","options":["甲＞乙","甲＜乙","甲＝乙","无法比较"],"fig":"hub/quiz/72-09-fig.jpg","crop":"hub/quiz/72-09.jpg"},{"id":"72-10","page":72,"no":"2（4）","title":"估计青铜器图形的面积","text":"我国具有悠久的青铜器铸造史。青铜器的简化图如图所示，它的面积大约是（　　）cm²。（每个小方格的面积是 1 cm²）","type":"选择","options":["10","15","25","35"],"fig":"hub/quiz/72-10-fig.jpg","crop":"hub/quiz/72-10.jpg"},{"id":"72-11","page":72,"no":"3（1）","title":"直角梯形内的涂色面积","text":"计算下面每个图形中涂色部分的面积。","type":"计算","fig":"hub/quiz/72-11-fig.jpg","crop":"hub/quiz/72-11.jpg"},{"id":"72-12","page":72,"no":"3（2）","title":"拼接正方形内的涂色面积","text":"计算下面每个图形中涂色部分的面积。","type":"计算","fig":"hub/quiz/72-12-fig.jpg","crop":"hub/quiz/72-12.jpg"},{"id":"72-13","page":72,"no":"口算 1","title":"小数乘法","text":"3.3 × 0.4 ＝","type":"口算","fig":"","crop":"hub/quiz/72-13.jpg"},{"id":"72-14","page":72,"no":"口算 2","title":"小数除以整数","text":"5.4 ÷ 30 ＝","type":"口算","fig":"","crop":"hub/quiz/72-14.jpg"},{"id":"72-15","page":72,"no":"口算 3","title":"小数减法","text":"7.06 − 0.06 ＝","type":"口算","fig":"","crop":"hub/quiz/72-15.jpg"},{"id":"72-16","page":72,"no":"口算 4","title":"小数连除","text":"4.52 ÷ 25 ÷ 0.4 ＝","type":"口算","fig":"","crop":"hub/quiz/72-16.jpg"},{"id":"73-01","page":73,"no":"4（1）","title":"画平行四边形并等分","text":"每个小方格的边长是 1 cm。以 AB 为底画一个面积为 14 cm² 的平行四边形，并把平行四边形分成面积相等的两部分。","type":"作图","fig":"hub/quiz/73-01-fig.jpg","crop":"hub/quiz/73-01.jpg"},{"id":"73-02","page":73,"no":"4（2）","title":"画等面积的三角形和梯形","text":"每个小方格的边长是 1 cm，平行四边形的面积是 14 cm²。在方格图中画一个三角形和一个梯形，使它们的面积都与平行四边形的面积相等。","type":"作图","fig":"hub/quiz/73-02-fig.jpg","crop":"hub/quiz/73-02.jpg"},{"id":"73-03","page":73,"no":"5（1）","title":"玉米播种机的播种面积","text":"一台玉米播种机的播种宽度是 1.5 m，播种机每小时行驶 6 km。照这样计算，这台播种机工作 6 小时可播种多少公顷？","type":"应用","fig":"","crop":"hub/quiz/73-03.jpg"},{"id":"73-04","page":73,"no":"5（2）","title":"梯形试验田的水稻产量","text":"袁隆平“海水稻”团队种植的海水稻曾创盐碱地水稻世界高产纪录。有一块种植耐盐水稻的梯形试验田，它的上底是 150 m，下底是 200 m，高是 80 m。耐盐水稻平均每平方米产量可达到 1.2 kg。这块试验田大约可以产耐盐水稻多少吨？","type":"应用","fig":"","crop":"hub/quiz/73-04.jpg"},{"id":"73-05","page":73,"no":"5（3）","title":"墙角书桌的桌垫面积","text":"李阿姨在卧室的墙角处安装了一个小书桌，为了保护桌面，她想给小书桌做一个桌垫（如图），桌垫的面积是多少平方厘米？","type":"应用","fig":"hub/quiz/73-05-fig.jpg","crop":"hub/quiz/73-05.jpg"},{"id":"73-06","page":73,"no":"5（4）","title":"金盏菊的种植面积","text":"如图，把一块高为 15 m，面积为 375 m² 的平行四边形空地划分为一个梯形和一个三角形，分别种上金盏菊和月季，金盏菊的种植面积是多少平方米？","type":"应用","fig":"hub/quiz/73-06-fig.jpg","crop":"hub/quiz/73-06.jpg"},{"id":"73-07","page":73,"no":"口算 1","title":"除以零点零五","text":"□ ÷ 0.05 ＝","type":"口算","fig":"","crop":"hub/quiz/73-07.jpg","review":"照片左下角截去了被除数的下半部分，只能辨出末位是 5。首位数字和是否有小数点需核对原书。"},{"id":"73-08","page":73,"no":"口算 2","title":"小数乘整数","text":"1.5 × 500 ＝","type":"口算","fig":"","crop":"hub/quiz/73-08.jpg"},{"id":"73-09","page":73,"no":"口算 3","title":"小数除以小数","text":"1.52 ÷ 0.8 ＝","type":"口算","fig":"","crop":"hub/quiz/73-09.jpg"},{"id":"73-10","page":73,"no":"口算 4","title":"小数乘除混合运算","text":"4.8 ÷ 0.4 × 0.2 ＝","type":"口算","fig":"","crop":"hub/quiz/73-10.jpg"},{"id":"74-01","page":74,"no":"1 · 图①","title":"蓝白长条拼图","text":"下面的图案是密铺吗？是的画“√”，不是的画“×”。（　　）","type":"判断","fig":"hub/quiz/74-01-fig.jpg","crop":"hub/quiz/74-01.jpg"},{"id":"74-02","page":74,"no":"1 · 图②","title":"灰色板块拼图","text":"下面的图案是密铺吗？是的画“√”，不是的画“×”。（　　）","type":"判断","fig":"hub/quiz/74-02-fig.jpg","crop":"hub/quiz/74-02.jpg"},{"id":"74-03","page":74,"no":"1 · 图③","title":"蓝白三角形拼图","text":"下面的图案是密铺吗？是的画“√”，不是的画“×”。（　　）","type":"判断","fig":"hub/quiz/74-03-fig.jpg","crop":"hub/quiz/74-03.jpg"},{"id":"74-04","page":74,"no":"1 · 图④","title":"浅蓝五边形拼图","text":"下面的图案是密铺吗？是的画“√”，不是的画“×”。（　　）","type":"判断","fig":"hub/quiz/74-04-fig.jpg","crop":"hub/quiz/74-04.jpg"},{"id":"74-05","page":74,"no":"1 · 我发现","title":"铺满平面的现象","text":"我发现：图形之间既没有重叠也没有空隙地铺满整个平面的现象，就是（　　）。","type":"填空","fig":"","crop":"hub/quiz/74-05.jpg"},{"id":"74-06","page":74,"no":"2 · 图①","title":"四边形的拼接","text":"图①用的是相同的四边形，拼接处正好是它的四个角，四边形的内角和是（　　）°，因此四边形能密铺。","type":"填空","fig":"hub/quiz/74-06-fig.jpg","crop":"hub/quiz/74-06.jpg"},{"id":"74-07","page":74,"no":"2 · 图②","title":"三角形的拼接","text":"图②用的是相同的三角形，三角形的内角和是 180°，拼接处正好能凑成（　　）°，因此三角形能密铺。","type":"填空","fig":"hub/quiz/74-07-fig.jpg","crop":"hub/quiz/74-07.jpg"},{"id":"74-08","page":74,"no":"2 · 图③","title":"正六边形的拼接","text":"图③用的是相同的正六边形，正六边形的内角和是（　　）°，每个内角是（　　）°，拼接处用了（　　）个内角，和正好是（　　）°，因此正六边形能密铺。","type":"填空","fig":"hub/quiz/74-08-fig.jpg","crop":"hub/quiz/74-08.jpg"},{"id":"74-09","page":74,"no":"2 · 我发现","title":"密铺与内角的关系","text":"我发现：密铺与图形的角有关，当图形的内角能够拼出（　　）°时才能密铺。","type":"填空","fig":"","crop":"hub/quiz/74-09.jpg"},{"id":"74-10","page":74,"no":"3","title":"正五边形能密铺吗","text":"用相同的正五边形拼一拼，正五边形能密铺吗？为什么？","type":"说理","fig":"hub/quiz/74-10-fig.jpg","crop":"hub/quiz/74-10.jpg"},{"id":"74-11","page":74,"no":"4","title":"选出能密铺的图形","text":"下列图形中，能密铺的是（　　）。（填序号）","type":"选择","fig":"hub/quiz/74-11-fig.jpg","crop":"hub/quiz/74-11.jpg"},{"id":"74-12","page":74,"no":"口算 1","title":"小数加法","text":"1.32 ＋ 5.68 ＝","type":"口算","fig":"","crop":"hub/quiz/74-12.jpg"},{"id":"74-13","page":74,"no":"口算 2","title":"小数乘整数","text":"2.5 × 16 ＝","type":"口算","fig":"","crop":"hub/quiz/74-13.jpg"},{"id":"74-14","page":74,"no":"口算 3","title":"小数除以小数","text":"1.5 ÷ 0.15 ＝","type":"口算","fig":"","crop":"hub/quiz/74-14.jpg"},{"id":"74-15","page":74,"no":"口算 4","title":"小数连乘","text":"0.125 × 4 × 8 ＝","type":"口算","fig":"","crop":"hub/quiz/74-15.jpg"}];
+'use strict';
+const lessons = new Map();
+function register(id, factory) {
+  if (lessons.has(id)) throw Error('Duplicate lesson '+id);
+  lessons.set(id, factory);
+}
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const svg = (body,w=520,h=220) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="group" aria-label="互动图">${body}</svg>`;
+const txt = (x,y,t,size=20,fill='#173657',extra='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" dominant-baseline="central" ${extra}>${esc(t)}</text>`;
+const line = (a,b,c,d,stroke='#173657',width=2,extra='') => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
+const rect = (x,y,w,h,fill,stroke='none',extra='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" ${extra}/>`;
+const poly = (p,fill,stroke='#173657',extra='') => `<polygon points="${Array.isArray(p)?p.join(' '):p}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${extra}/>`;
+const dot = (x,y,r,fill,extra='') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+const group = (body,extra='') => `<g ${extra}>${body}</g>`;
+
+;
+'use strict';
+{
+  const ink='#173657', blue='#275fc9', teal='#087e72', rust='#ba4c17';
+  const sky='#dceaff', mint='#b8ebdb', sand='#ffe3b3', paper='#fffdf8', guide='#90a9c7';
+  const dash='stroke-dasharray="6 5"', pop='class="pop"', bold='font-weight="700"';
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const target=(key,body,note='')=>key ? group(body,`data-act="${key}"`)
+    : note ? group(body,`data-peek="${esc(note)}"`) : body;
+  const tag=(x,y,label,key='',w=122,on=false)=>target(key,
+    rect(x-w/2,y-21,w,42,key ? (on ? teal : blue) : (on ? mint : sky),'none','rx="13"')
+    +txt(x,y,label,19,key?'white':ink,bold));
+  const trace=(x,y,a,b,color=rust)=>line(x,y,a,b,color,4,'class="trace" pathLength="1"');
+  const angle=(x,y,dx=11,dy=-11)=>line(x+dx,y,x+dx,y+dy,rust)+line(x+dx,y+dy,x,y+dy,rust);
+  const afterMove=body=>group(body+'<animate attributeName="opacity" values="0;0;1" keyTimes="0;.85;1" dur=".9s"/>');
+  const slide=(to)=>`<animateTransform attributeName="transform" type="translate" from="0 0" to="${to}" dur=".72s"/>`;
+  const swing=(a,b,from,to,fill,stroke)=>`<polygon points="${a} ${b} ${to}" fill="${fill}" stroke="${stroke}" stroke-width="2"><animate attributeName="points" from="${a} ${b} ${from}" to="${a} ${b} ${to}" dur=".78s"/></polygon>`;
+  const toggle=(s,k,keys)=>keys.includes(k)? s^(1<<keys.indexOf(k)):s;
+
+  // 1（1）小单位要乘，大单位要分组。把 1 km 的每条边分 10 份，回数 10 行。
+  register('72-01',v=>{
+    const ha=v?300:800, km=ha/100;
+    const steps=[
+      {say:'同样从公顷出发，一个要数小方块，一个要拼大方块。两幅图按不同比例画。',next:'量一公顷的边'},
+      {say:'每个细格是 1 平方米，粗线每隔 10 格画一条。一行有 100 格，共有 100 行。',math:'100 × 100 ＝ 10000（平方米）',next:'合起五块地'},
+      {say:'5 公顷有 5 个一万平方米。换成小单位，数变大了。',math:'5 × 10000 ＝ 50000（平方米）',next:'把公顷拼成平方千米'},
+      {say:'1 千米有 10 个 100 米。横放 10 块，竖放 10 排，刚好铺成 1 平方千米。',math:'10 × 10 ＝ 100（公顷）',next:'每百公顷圈一组'},
+      {say:`${ha} 公顷能拼 ${km} 个大方块。两空填 50000 平方米、${km} 平方千米。`,math:`${ha} ÷ 100 ＝ ${km}（平方千米）`}
+    ];
+    function board(a,b,play=false) {
+      const tile=(x,y,w,color)=>rect(x,y,w,w,color,teal,'stroke-width="2"');
+      let l=tile(56,43,112,mint)+txt(112,99,'1 公顷',22,teal,bold);
+      if(a===1) l=tile(56,43,112,mint)+txt(111,21,'100 米')+txt(203,99,'100 米',18)
+        +repeat(99,i=>{
+          const d=1.12*(i+1),w=(i+1)%10===0 ? .85 : .22;
+          return line(56+d,43,56+d,155,teal,w)+line(56,43+d,168,43+d,teal,w);
+        })+rect(56,43,1.12,1.12,rust);
+      if(a===2) l=repeat(5,i=>group(tile(26+66*(i%3),39+60*Math.floor(i/3),54,mint)+txt(53+66*(i%3),66+60*Math.floor(i/3),i+1,21,teal),'class="pop" style="animation-delay:'+i*.12+'s"'))
+        +txt(119,17,'每块 1 公顷',18);
+      let r=rect(319,40,120,120,sky,blue,'stroke-width="2"')+txt(379,100,'1 平方千米',19,blue,bold);
+      if(b===1) r=rect(319,40,120,120,sky,blue)+repeat(9,i=>line(319+12*(i+1),40,319+12*(i+1),160,blue,1)+line(319,52+i*12,439,52+i*12,blue,1))
+        +rect(319,40,12,12,mint,teal)+txt(379,18,'1 千米',18)+txt(475,101,'10 排',18);
+      if(b===2) r=repeat(km,i=>group(rect(284+52*(i%4),44+57*Math.floor(i/4),46,46,sky,blue)+txt(307+52*(i%4),67+57*Math.floor(i/4),i+1,20,blue),'class="pop" style="animation-delay:'+i*.1+'s"'))
+        +txt(386,18,'每块 100 公顷',18);
+      const left=['点小地块','拼 5 块','50000 平方米'][a], right=['点大地块',`拼 ${ha} 公顷`,`${km} 平方千米`][b];
+      return svg(line(250,14,250,206,guide,1,dash)
+        +target(play?'small':'',l,'这边从公顷换成平方米。')
+        +target(play?'large':'',r,'这边从公顷换成平方千米。')
+        +tag(116,190,play ? left : ['小地块','10000 平方米',left][a],play&&a<2?'small':'',178,a===2)
+        +tag(384,190,play ? right : ['大地块','100 公顷',right][b],play&&b<2?'large':'',178,b===2));
+    }
+    return {variants:['原题','换成 300 公顷'],given:'5 公顷是多少平方米？300 公顷是多少平方千米？',steps,
+      draw:i=>board(Math.min(i,2),Math.max(0,i-2)),
+      start:[0,0],trial:([a,b])=>({svg:board(a,b,true),
+        hint:a===2&&b===2?`把结果换回去，50000 ÷ 10000 ＝ 5，${km} × 100 ＝ ${ha}。`:
+          a===1?'看两条边，100 米乘 100 米。再点小地块，拼出 5 公顷。':
+          b===1?`数一数，10 列、10 排。再点大地块，把 ${ha} 公顷分组。`:
+          a===2?'点右边的大地块，看看里面能排多少个公顷。':b===2?'点左边的小地块，看看它有多少平方米。':'点任一地块，先看它的边，再用它来拼地。两幅图比例不同。',
+        math:[a?['','100 × 100 ＝ 10000（平方米）','5 × 10000 ＝ 50000（平方米）'][a]:'',b?['','10 × 10 ＝ 100（公顷）',`${ha} ÷ 100 ＝ ${km}（平方千米）`][b]:''].filter(Boolean).join('，')}),
+      move:([a,b],k)=>k==='small'?[(a+1)%3,b]:k==='large'?[a,(b+1)%3]:[a,b],
+      test:['small','small','large','large']};
+  });
+
+  // 1（2）底和高相同，但三角形只占一半。两块拼回去应等于原面积。
+  register('72-02',v=>{
+    const h=v?3:2, total=3.5*h, part=total/2, y=172-44*h;
+    const steps=[
+      {say:'底是 3.5 cm，哪一条线能量出上边到底的距离？',next:'画垂线'},
+      {say:'垂线与底成直角。平行四边形的面积等于底乘高。',math:`3.5 × ${h} ＝ ${total}（cm²）`,next:'沿对角线剪开'},
+      {say:'两块转一转能重合。下方三角形仍用原来的底，高也没有变。',math:`两块共 ${total} cm²`,next:'移开上面一半'},
+      {say:`平行四边形有 ${total} cm²，三角形有 ${part} cm²。两份加起来正好还原。`,math:`${total} ÷ 2 ＝ ${part}（cm²）`}
+    ];
+    function board(i,play=false) {
+      const a=[76,172],b=[230,172],c=[286,y],d=[132,y];
+      const lower=poly([a,b,d],mint,teal),upper=poly([d,c,b],sand,rust);
+      let base=poly([a,b,c,d],sky,blue);
+      if(i>=2) base=lower+group(upper+(i===3?txt(223,y+24,part+' cm²',18,rust,bold)+slide('159 -13'):''),i===3?'transform="translate(159 -13)"':pop);
+      if(i===3) base=poly([d,c,b],'none',guide,dash)+base;
+      base+=trace(...a,...b,blue)+txt(153,197,'3.5 cm',21,blue);
+      if(i>0||play) base+=line(132,y,132,172,rust,2,dash)+angle(132,172)+txt(49,(y+172)/2,'高 '+h+' cm',18,rust);
+      if(i>=2) base+=trace(...d,...b);
+      const key=play ? ['cut','cut','lift','join'][i] : '';
+      const note=i===3?'下方三角形沿用原来的底和高。':'斜着的边不能直接当作高。';
+      const desc=['平行四边形',`${total} cm²`,'两块同样大',`每块 ${part} cm²`][i];
+      return svg(target(key,base,note)+tag(407,i===3?197:112,play?['剪开','沿线剪开','移开橙块','拼回去'][i]:desc,key,164,i>=2)
+        +(play&&i===1?line(...d,...b,rust,3,`${dash} data-act="cut"`):''));
+    }
+    return {variants:['原题','高改为 3 cm'],given:'平行四边形底 3.5 cm，高 3 cm。求它和等底等高的三角形的面积。',steps,
+      draw:i=>board(i),start:1,trial:s=>({svg:board(s,true),
+        hint:s===1?'点斜虚线，沿对角线把平行四边形剪开。':s===2?'点橙色那一块把它移开。留下的三角形，底和高变了吗？':'底和高不变，面积减半。点橙块拼回去验算。',
+        math:s===1?'':s===2?steps[1].math:`${part} ＋ ${part} ＝ ${total}（cm²）`}),
+      move:(s,k)=>k===['','cut','lift','join'][s]?(s===3?2:s+1):s,test:['cut','lift']};
+  });
+
+  // 1（3）直接用面积除底只能得到高的一半。让孩子选高度，再按半个平行四边形反查。
+  register('72-03',v=>{
+    const area=v?36:42, h=area*2/12;
+    const steps=[
+      {say:'只知道三角形面积和底。能把三角形变成熟悉的平行四边形吗？',next:'转一块拼上去'},
+      {say:'复制一块，旋转半圈拼在旁边。底还是 12 dm，面积是原来的两倍。',math:`${area} × 2 ＝ ${2*area}（dm²）`,next:'用面积除以底'},
+      {say:'两条平行线之间的距离，就是原三角形的高。',math:`${area*2} ÷ 12 ＝ ${h}（dm）`,next:'放回三角形验算'},
+      {say:`底乘高再除以 2，回到了 ${area} dm²。所以对应的高是 ${h} dm。`,math:`12 × ${h} ÷ 2 ＝ ${area}（dm²）`}
+    ];
+    function board(i,s=null) {
+      const play=s!==null, n=play?s:h, top=175-17*n;
+      const a=[45,175], b=[249,175], c=[128,top], d=[332,top];
+      const areaNow=n*6;
+      let g=target('',poly([a,b,c],mint,teal)+txt(147,200,'12 dm',20,teal),play?'':'这条底是 12 dm，旋转拼图时它不变。');
+      if(i===1||i===2) g+=group(poly([c,d,b],sand,rust)+txt(248,top+27,area+' dm²',18,rust),pop);
+      if(i!==2) g+=txt(166,155,(play?areaNow:area)+' dm²',17,teal,bold);
+      if(i>=2||play) g+=line(...c,128,175,rust,2,dash)+angle(128,175,-10)+txt(42,(top+175)/2,'高 '+n+' dm',18,rust);
+      if(play) {
+        g+=dot(...c,6,rust)+txt(409,22,'试一试高度',19,ink);
+        g+=repeat(4,j=>tag(366+j%2*99,64+55*Math.floor(j/2),(j+5)+' dm','h'+(j+5),92,n===j+5));
+        g+=txt(417,179,areaNow===area?'正好相等':areaNow<area?'面积偏小':'面积偏大',20,areaNow===area?teal:rust);
+      } else g+=tag(419,111,['高 ？',`共 ${2*area} dm²`,'原来的高',`高 ${h} dm`][i],'',147,i===3);
+      return svg(g);
+    }
+    return {variants:['原题','面积改为 36 dm²'],given:'三角形的面积为 36 dm²，底是 12 dm，求对应的高。',steps,
+      draw:i=>board(i),start:4,trial:s=>({svg:board(0,s),
+        hint:s===4?`先用 4 dm 试一试。点右边的高度，把顶点升高，目标是 ${area} dm²。`:
+          s===h?'面积相等！换一个高度试试，每升高 1 dm，面积多 6 dm²。':
+          s<h?`距离目标还差 ${area-s*6} dm²，顶点还可以升高。`:`超过目标 ${s*6-area} dm²，点稍低的高度试试。`,
+        math:`12 × ${s} ÷ 2 ＝ ${s*6}（dm²）`}),
+      move:(s,k)=>/^h[5-8]$/.test(k)?Number(k[1]):s,test:['h5','h8','h'+h]};
+  }); // 72-03
+
+  // 1（4）涂色三角形的底在上面，垂足在延长线上。两块面积和应等于梯形面积。
+  register('72-04',v=>{
+    const h=v?4:3, top=171-h*34, a=2*h, b=4*h;
+    const steps=[
+      {say:'对角线把梯形分成两块。哪条底整个儿属于涂色三角形？',next:'描出上底'},
+      {say:'上底长 4 dm。从右下角向上作垂线，落在上底的延长线上。高仍是两底之间的距离。',math:`4 × ${h} ÷ 2 ＝ ${a}（dm²）`,next:'给空白部分找底'},
+      {say:'空白三角形用下底，高和刚才相同。底加倍，面积也加倍。',math:`8 × ${h} ÷ 2 ＝ ${b}（dm²）`,next:'合成整个梯形'},
+      {say:`涂色部分有 ${a} dm²，两块合起来有 ${a+b} dm²。用梯形公式也能核对。`,math:`（4 ＋ 8）× ${h} ÷ 2 ＝ ${a+b}（dm²）`}
+    ];
+    function board(s,play=false,done=s===3) {
+      const up=s&1,lo=s&2;
+      const A=[110,top],B=[246,top],C=[348,171],D=[76,171];
+      let g=target(play?'lower':'',poly([A,C,D],lo?sand:paper)+txt(212,197,'8 dm',20,lo?rust:ink)
+        +(lo?trace(...D,...C):''),'空白三角形的底长 8 dm。')
+        +target(play?'upper':'',poly([A,B,C],up?mint:sky)+txt(178,top-18,'4 dm',20,up?teal:ink)
+        +(up?trace(...A,...B,teal):''),'涂色三角形的底长 4 dm。');
+      g+=line(...A,110,171,rust,2,dash)+angle(110,171)+txt(51,(171+top)/2,h+' dm',19,rust);
+      if(up) g+=line(...B,348,top,teal,2,dash)+line(348,top,...C,teal,3,dash)+angle(348,top,-10,10)+txt(388,(171+top)/2,h+' dm',19,teal);
+      if(play||up) g+=tag(444,36,up?'上 '+a+' dm²':'点上底',play?'upper':'',130,!!up);
+      if(play||lo) g+=tag(444,165,lo?'下 '+b+' dm²':'点下底',play?'lower':'',130,!!lo);
+      if(done) g+=group(poly([A,B,C,D],'none',blue,'style="stroke-width:4"')+txt(445,204,'共 '+(a+b)+' dm²',19,blue,bold),pop);
+      return svg(g);
+    }
+    return {variants:['原题','高改为 4 dm'],given:'梯形上底 4 dm、下底 8 dm、高 4 dm。连接左上角和右下角，求上方涂色三角形与整个梯形的面积。',steps,
+      draw:i=>board([0,1,3,3][i],false,i===3),start:0,trial:s=>({svg:board(s,true),
+        hint:['点一条底，看看它负责哪块三角形。两条底都可以点。','涂色部分的高在三角形外面。点下底，比一比两条高。','下底对应原来的空白部分。点上底，看看涂色部分用哪条高。','两条高一样长。再点一块藏起它的标记，核对剩下的面积。'][s],
+        math:['',steps[1].math,steps[2].math,`${a} ＋ ${b} ＝ ${a+b}（dm²）`][s]}),
+      move:(s,k)=>toggle(s,k,['upper','lower']),test:['upper','lower']};
+  }); // 72-04
+
+  // 1（5）延长后的 10 cm 是参照长度。缩到 0 时只剩三角形。
+  register('72-05',v=>{
+    const ext=v?2:4, base=10-ext, area=n=>(10+n)*3;
+    const steps=[
+      {say:`上底延长了 ${ext} cm。原来的上底和延长后的上底，哪一条才和下底一样长？`,next:'延到两边一样长'},
+      {say:'平行四边形的对边等长。整条上边长 10 cm，橙色那截是后来添上的。',math:'延长后的上底 ＝ 10 cm',next:`退回 ${ext} cm`},
+      {say:'去掉添上的一截，才是原梯形的上底。',math:`10 − ${ext} ＝ ${base}（cm）`,next:'算原梯形面积'},
+      {say:'上底、下底相加，乘高再除以 2。',math:`（${base} ＋ 10）× 6 ÷ 2 ＝ ${area(base)}（cm²）`,next:'把上底缩成一点'},
+      {say:`两条腰相交，变成底 10 cm、高 6 cm 的三角形。两空依次是 ${area(base)} cm² 和 30 cm²。`,math:'10 × 6 ÷ 2 ＝ 30（cm²）'}
+    ];
+    function board(n,play=false,i=0) {
+      const x=89+n*24,cut=89+base*24, A=[89,38],C=[295,182],D=[55,182];
+      let g=poly([A,[x,38],C,D],i===3||play?mint:sky,teal)+line(...A,89,182,rust,2,dash)+angle(89,182)
+        +txt(35,109,'6 cm',19,rust)+txt(175,202,'10 cm',20)+dot(...A,5,blue);
+      if(n<10) g+=line(x,38,329,38,guide,2,dash)+line(329,38,...C,guide,2,dash);
+      if(n===10) g+=poly([[cut,38],[329,38],C],sand,rust)+trace(cut,38,329,38)+txt((cut+329)/2,17,'+'+ext,18,rust,bold);
+      g+=dot(x,38,7,rust)+txt((89+Math.min(cut,x))/2,17,n===0?'0 cm':i===0&&!play||n===10?'？ cm':n+' cm',20,teal);
+      if(play) {
+        const keys=[10,base,0];
+        g+=repeat(3,j=>tag(427,43+j*62,['延长后','原梯形','缩到零'][j],'b'+keys[j],143,n===keys[j]));
+        g+=target(n===10?'b'+base:n?'b0':'b10',dot(x,38,22,'transparent'));
+      } else {
+        const words=['原上底多长？','两底等长','找回原上底','原梯形面积','三角形面积'][i];
+        g+=txt(417,78,words,20,ink)+tag(417,131,['延长 '+ext+' cm','10 cm',base+' cm',area(base)+' cm²','30 cm²'][i],'',162,i>=3);
+      }
+      return svg(g);
+    }
+    return {variants:['原题','只延长 2 cm'],given:'梯形下底 10 cm、高 6 cm，上底延长 2 cm 后成为平行四边形。原梯形和上底缩成 0 后的图形面积各是多少？',steps,
+      draw:i=>board([base,10,base,base,0][i],false,i),start:10,trial:n=>({svg:board(n,true),
+        hint:n===10?`点上边右端的圆点，去掉橙色的 ${ext} cm，找回原梯形。`:n===base?`上底还剩 ${base} cm。再点圆点，看看上底变成 0 后还有没有面积。`:'上底变成一点，底和高还在。点圆点恢复平行四边形，看看它的底。',
+        math:n===10?'延长后，上底和下底都是 10 cm。':n===base?steps[3].math:steps[4].math}),
+      move:(s,k)=>[10,base,0].find(n=>'b'+n===k)??s,test:['b'+base,'b0']};
+  }); // 72-05
+
+  // 1（6）折起的白角和留下的空位各扣一次。以折痕为轴把 (3,4) 反射到 (−0.84,1.12)。
+  register('72-06',v=>{
+    const w=v?8:7, remain=w-3, answer=w*4-12;
+    const steps=[
+      {say:'折痕两边都没有涂色。白色三角形上的 4 cm，摊开后会落在哪条边上？',next:'把纸角摊开'},
+      {say:'折叠不改变边长。那条 4 cm 的边正是长方形的宽。',math:`${w} × 4 ＝ ${4*w}（cm²）`,next:'量右下角'},
+      {say:`整条底边减去留下的 ${remain} cm，右下角的另一条直角边长 3 cm。`,math:`${w} − ${remain} ＝ 3（cm）`,next:'算一个白角'},
+      {say:'两条直角边互相垂直，可以分别作底和高。',math:'3 × 4 ÷ 2 ＝ 6（cm²）',next:'沿折痕折回'},
+      {say:'折走的地方空了，压住的地方也看不见底色。两块形状相同，面积各是 6 cm²。',math:'6 × 2 ＝ 12（cm²）',next:'只看涂色部分'},
+      {say:`涂色部分是 ${answer} cm²。把两块都加回去，正好恢复整张纸。`,math:`${4*w} − 6 − 6 ＝ ${answer}（cm²）`}
+    ];
+    function board(i,play=false,s=0) {
+      const x=46+32*w,y=39,A=[x,y],B=[x-96,167],O=[x,167],P=[x-122.88,y+35.84];
+      const flat=i>0&&i<4, hole=s>0&&s&1, flap=s>0&&s&2;
+      let g=rect(46,y,w*32,128,i===5?mint:sky,blue,'stroke-width="2"')
+        +txt((46+x)/2,19,w+' cm',20)+txt((46+B[0])/2,189,remain+' cm',20);
+      if(play) {
+        if(s<0) g+=tag(424,101,'摊开白角','open',151);
+        else if(flat) g+=tag(424,101,'折回去','fold',151);
+        else g+=tag(424,67,hole?'空位 6 cm²':'标出空位','hole',151,!!hole)
+          +tag(424,133,flap?'覆盖 6 cm²':'标出覆盖','flap',151,!!flap);
+      } else {
+        g+=txt(422,77,['白角折自哪儿？','整张纸','右下角的底','一个角','空位和覆盖','两处都要扣'][i],19)
+          +tag(422,130,['沿虚线摊平',4*w+' cm²','3 cm','6 cm²','共 12 cm²',answer+' cm²'][i],'',156,i===5);
+      }
+      if(!flat||i>=2) {
+        g+=target(play&&s>=0?(flat?'fold':'hole'):'',poly([A,B,O],hole||flat?sand:paper,flat?rust:guide,flat?'':dash)
+          +((hole||i===3)?txt(x-23,144,'6',23,rust,bold):''),'纸角原来在这里。');
+      }
+      if(!flat) {
+        const marks=group(angle(0,0,11,11),`transform="translate(${P}) rotate(-16.26)"`)+(flap?txt(x-81,94,'6',23,rust,bold):'');
+        g+=target(play?(s<0?'open':'flap'):'',(i===4&&!play?swing(A,B,O,P,sand,rust):poly([A,B,P],flap?sand:paper,rust))
+          +(i===4&&!play?afterMove(marks):marks)
+
+          +(i===0?group(txt(x-66,77,'4 cm',18,rust),`transform="rotate(-16.26 ${x-66} 77)"`):''),'白角压住了下面的底色。');
+      } else g+=trace(...A,...O)+angle(...O,-11,-11);
+      g+=line(...A,...B,ink,2,dash);
+      if(i>=1) g+=txt(x+29,112,'4 cm',18,rust);
+      if(i>=2) g+=txt(x-46,189,'3 cm',19,rust);
+      if(i===5) g+=txt(103,103,answer+' cm²',19,teal,bold);
+      return svg(g);
+    }
+    return {variants:['原题','左侧加长 1 cm'],given:'长 8 cm 的长方形纸按图折角，底边留下 5 cm。折过来的直角边长 4 cm，求涂色部分的面积。',steps,
+      draw:i=>board(i,false,i===4?3:0),start:-1,trial:s=>({svg:board(s===-1?0:s===4?3:s===3?5:4,true,s),
+        hint:s===-1?'点白色三角形，把折起的纸角摊开。':s===4?'看清直角边，再点「折回去」。想一想，哪些地方没有底色？':
+          ['点折痕两边没有底色的地方，各做一个记号。','空位标好了。折过来的纸还盖住了哪一块？','压住的部分标好了。纸角原来的位置呢？','两处都标出了。点掉任一记号，看看只扣一次会漏掉哪里。'][s],
+        math:s===4?steps[3].math:s===3?steps[5].math:s>0?'已标 1 块，面积 6 cm²':''}),
+      move:(s,k)=>s===-1?(k==='open'?4:s):s===4?(k==='fold'?0:s):toggle(s,k,['hole','flap']),
+      test:['open','fold','flap','hole']};
+  }); // 72-06
+
+  // 2（1）乙的两个半格共用一条竖边，平移右半片能补满左半片。丙的高不随顶点横移而改变。
+  register('72-07',v=>{
+    const steps=[
+      {say:'甲占满一个方格。先沿着乙的两条斜边找一找，它跨过几格？',next:'标出乙的两片'},
+      {say:'每条斜边都是小方格的对角线，一边一片，每片半格。',math:'乙有两个半格',next:'把右半片移到左边'},
+      {say:'平移后没有重叠，也没有缝。乙刚好拼成和甲一样的方格。',math:'乙占 0.5 ＋ 0.5 ＝ 1（格）',next:'量丙的底和高'},
+      {say:'丙看着长，底只跨两格，高是一格。底乘高后还要除以 2。',math:'丙占 2 × 1 ÷ 2 ＝ 1（格）',next:'对照三个面积'},
+      {say:'三个图形都占一格，选 A。底和高没变，顶点沿上边滑动也不改变丙的面积。',math:'甲＝乙＝丙'}
+    ];
+    function board(join,measure,play=false,i=0) {
+      const x=n=>35+90*n, a=x(v?4:5);
+      let g=rect(35,56,450,90,paper,guide)+poly([[x(2),146],[x(4),146],[a,56]],mint,teal)
+        +rect(35,56,90,90,sky,blue)+txt(80,102,'甲',24,blue,bold)
+        +repeat(4,j=>line(x(j+1),56,x(j+1),146,guide,1))
+        +txt(355,129,'丙',21,teal,bold);
+      if(play) g+=tag(133,196,join?'放回乙':'拼乙','piece',143,join)+tag(392,196,measure?'收起标线':'量丙','base',143,measure);
+      const label=txt(192,117,'乙',22,rust,bold);
+      const halves=poly([[x(1),146],[x(2),56],[x(2),146]],sand,rust)
+        +group(poly([[x(2),56],[x(3),56],[x(2),146]],i===1||join?'#ffc479':sand,rust)+(join&&!measure?slide('-90 0'):''),
+          join?'transform="translate(-90 0)"':'');
+      g+=target(play?'piece':'',halves+(i===1?txt(188,120,'半',20,rust)+txt(242,81,'半',20,rust):join&&!measure?afterMove(label):label),
+        '中间那条竖线两旁各有乙的一半。');
+      if(measure) {
+        g+=line(x(4),146,a,146,teal,2,dash)+line(a,56,a,146,teal,3,dash)+angle(a,146,-10)
+          +trace(x(2),146,x(4),146,teal)+txt(307,161,'底 2 格',18,teal)+txt(v?440:468,27,'高 1 格',18,teal);
+      }
+      if(play) g+=target('base',poly([[x(2),146],[x(4),146],[a,56]],'transparent','none'));
+      if(!play) {
+        g+=txt(80,29,'1 格',20,blue);
+        if(join) g+=txt(171,29,'1 格',20,rust);
+        if(i===4) g+=txt(350,29,'1 格',20,teal)+tag(260,197,'甲＝乙＝丙','',166,true);
+        else if(i<3) g+=txt(260,185,['从甲开始比','两个半格','右边移来补空位'][i],20);
+      }
+      return svg(g);
+    }
+    return {variants:['原题','丙的顶点左移一格'],given:'五个相同方格中，把丙的顶点沿上边左移一格，其他不变。比较面积。A. 甲＝乙＝丙　B. 甲＞乙＞丙　C. 丙＞乙＞甲　D. 乙＞甲＞丙',steps,
+      draw:i=>board(i>=2,i>=3,false,i),start:0,trial:s=>({svg:board(s&1,s&2,true),
+        hint:['甲占一格。点乙，把它的两片拼一拼。也可以先点丙量底和高。','乙刚好拼出一格。再点丙，用格子量一量。','丙的底有两格长，高一格。再点乙，把两片合起来。','三块面积一样大。点「放回乙」对比原来的样子。'][s],
+        math:['','乙占 0.5 ＋ 0.5 ＝ 1（格）','丙占 2 × 1 ÷ 2 ＝ 1（格）','甲＝乙＝丙，各占 1 格'][s]}),
+      move:(s,k)=>toggle(s,k,['piece','base']),test:['piece','base']};
+  }); // 72-07
+
+  // 2（2）先把面积单位定为一个小三角形。每份底容纳两块，数满后用底的份数反查。
+  register('72-08',v=>{
+    const mult=v?3:2, total=mult*2, letter=v?'C':'B';
+    const steps=[
+      {say:`用小三角形作一份。平行四边形的底有 ${mult} 份那么长，高和三角形相同。能放几块？`,next:'按小底分段'},
+      {say:'沿着每个分点平行于斜边画线。每一格都是与小三角形等底等高的平行四边形。',math:`底分成 ${mult} 份`,next:'在第一格放一块'},
+      {say:'放一块还空着一半。把相同的三角形转半圈试试。',next:'再拼一块'},
+      {say:'两块刚好拼满一格。其余各格和这一格一样大。',math:'每格可放 2 块',next:'铺满其余各格'},
+      {say:`每格有两份面积，${mult} 格共 ${total} 份。面积是三角形的 ${total} 倍，选 ${letter}。`,math:`${mult} × 2 ＝ ${total}（倍）`}
+    ];
+    function board(count,play=false,split=true,countMask=0) {
+      const start=175, w=98, dx=36;
+      const point=(j,up)=>[start+w*j+(up?dx:0),up?55:151];
+      const A=[21,151],B=[119,151],C=[57,55];
+      let g=line(12,55,510,55,guide,1,dash)+line(12,151,510,151,guide,1,dash)
+        +poly([A,B,C],mint,teal)+txt(68,180,'底长 1 份',19,teal)
+        +poly([point(0,0),point(mult,0),point(mult,1),point(0,1)],paper,blue);
+      if(split) g+=repeat(mult-1,j=>line(...point(j+1,0),...point(j+1,1),blue,2,dash));
+      if(play) g+=tag(327,188,'已铺 '+count+' 块','',138,count===total);
+      else g+=txt(175+mult*49,182,'底长 '+mult+' 份',19,blue,bold);
+      g+=txt(73,24,'一块',18,teal)+txt(325,24,play?'点加号放，点对勾取回':count===total?'已经铺满':'一样高',19);
+      if(split) g+=repeat(total,n=>{
+        const j=Math.floor(n/2), up=n%2, filled=play?!!(countMask&(1<<n)):n<count;
+        const p=[point(j+1,0),point(j,1),up?point(j+1,1):point(j,0)];
+        const x=start+98*j+(up?78:44),y=up?84:122;
+        if(!filled&&!play) return '';
+        return target(play?'t'+n:'',poly(p,filled?(up?sand:mint):paper,filled?(up?rust:teal):guide,filled?pop:dash)
+          +txt(x,y,filled?(play?'✓':n+1):'＋',22,filled?(up?rust:teal):blue,bold),'这块和左边三角形面积相等。');
+      });
+      return svg(g);
+    }
+    const full=(1<<total)-1;
+    const countOf=s=>s.toString(2).split('1').length-1;
+    return {variants:['原题','底变成 3 倍'],given:'三角形与平行四边形等高，后者的底是前者的 3 倍，后者面积是前者的几倍？A. 2　B. 4　C. 6　D. 8',steps,
+      draw:i=>board([0,0,1,2,total][i],false,i>0),start:0,trial:s=>{
+        const count=countOf(s);
+        return {svg:board(count,true,true,s),hint:!s?'点右边的加号，放入和左边同样大的三角形。':s===full?'每格都有两块。点任一块取回，检查一格能放几块。':
+          count===1?'第一块只占半格。点另一半，把同样的三角形倒过来放。':`已铺 ${count} 块。看看还有哪一格没铺满。`,
+          math:s===full?steps[4].math:'',actions:s&&s!==full?[['all','帮我铺满']]:[]};
+      },move:(s,k)=>k==='all'&&s?full:toggle(s,k,Array.from({length:total},(_,i)=>'t'+i)),
+      test:Array.from({length:total},(_,i)=>'t'+i)};
+  }); // 72-08
+
+  // 2（3）甲、乙并不共底。先各添上同一块，再把这个公共三角形同时扣掉。
+  register('72-09',v=>{
+    const steps=[
+      {say:'只看甲和乙，找不到共同的底。把同一个梯形描两遍，试着给它们各添一块。',next:'给甲添下方一块'},
+      {say:'左图的甲和下方三角形拼成一个大三角形。它用整条下底作底。',next:'给乙添同一块'},
+      {say:'右图也用整条下底。两个顶点都在上底上，离下底一样远，所以两大三角形等底等高。',math:'甲 ＋ 公共部分 ＝ 乙 ＋ 公共部分',next:'同时拿走公共部分'},
+      {say:'从相等的面积中减去同一块，剩下的面积仍相等。选 C，甲和乙一样大。',math:'甲＝乙'}
+    ];
+    function board(s,play=false) {
+      const a=v?21:55, b=a+120;
+      const A=[a,42],B=[b,42],C=[220,163],D=[0,163];
+      const O=[a+(220-a)*120/340,42+121*120/340];
+      function copy(j) {
+        const left=j===0, key=left?'a':'b', on=s&(1<<j);
+        const side=left?[A,D,O]:[B,C,O], cx=left?a+23:b-23;
+        let art=poly([A,B,C,D],paper,guide)+line(...A,...C,guide)+line(...B,...D,guide)
+          +poly(side,left?mint:sky,left?teal:blue)+txt(cx,79,left?'甲':'乙',20,ink,bold);
+        if(on) {
+          const x=left?a:b;
+          art+=group(poly([D,C,O],sand,rust)+txt(110,136,'同一块',18,rust),pop)
+            +line(x,42,x,163,rust,2,dash)+angle(x,163,left?11:-11)+trace(...D,...C,blue);
+        } else if(s===4) art+=line(O[0]-9,122,O[0]+9,141,rust,3)+line(O[0]+9,122,O[0]-9,141,rust,3);
+        if(play&&s<3) art=tag(110,192,on?'取回':'添给'+(left?'甲':'乙'),key,140,!!on)+target(key,art);
+        else art+=txt(110,192,on?'用整条下底':left?'看甲':'看乙',18);
+        return group(art,`transform="translate(${j?279:20} 0)"`);
+      }
+      let g=copy(0)+copy(1);
+      if(s===3||s===4) g+=group(txt(260,102,'＝',28,ink,bold),pop);
+      if(play&&s>=3) g=tag(260,24,s===3?'同时拿走':'再添回来','both',132)+group(g,'transform="translate(0 7)"');
+      else g+=txt(260,19,s===4?'同减后，面积仍相等':'同一个梯形，描两遍',19);
+      return svg(g);
+    }
+    return {variants:['原题','上底向左平移'],given:'把梯形上底向左平移，重新连接两条对角线。比较左侧甲、右侧乙三角形的面积。A. 甲＞乙　B. 甲＜乙　C. 甲＝乙　D. 无法比较',steps,
+      draw:i=>board([0,1,3,4][i]),start:0,trial:s=>({svg:board(s,true),
+        hint:['点左图或右图下方的三角形，把它添给甲或乙。','左边拼成了大三角形。再点右边，添上同一块。','右边拼成了大三角形。再点左边，添上同一块。','看两条垂线，它们一样长。点「同时拿走」，比较剩下的两块。','再添回来，检查两个大三角形是否等底等高。'][s],
+        math:s===4?steps[3].math:s===3?steps[2].math:''}),
+      move:(s,k)=>s<3?toggle(s,k,['a','b']):k==='both'?7-s:s,test:['a','b','both']};
+  }); // 72-09
+
+  // 2（4）沿原图重描轮廓，颈部 2 格，腰部两行各约 2.5 格，底部两行约 3、4 格。
+  // 半格估读得 14 格；不能把最宽的一行当成每行的宽，也不能把估算写成精确面积。
+  register('72-10',v=>{
+    const unit=v?2:1, estimate=14*unit, choice=15*unit;
+    const steps=[
+      {say:`每格有 ${unit} cm²。贴着弯边的格子有大有小，怎样拼在一起估？`,next:'先数最上面一行'},
+      {say:'顶上是两个整格。下面窄窄的两行，先看中间，再看两边。',math:'第一行有 2 格',next:'合起腰部的零头'},
+      {say:'腰部每行中间约有 2 格，两边的零头合起来约半格。两行合起来约 5 格。',math:'2.5 ＋ 2.5 ＝ 5（格）',next:'看向外张开的两行'},
+      {say:'倒数第二行约 3 格。最下一行两端只占一小角，连同中间约 4 格。',math:'3 ＋ 4 ＝ 7（格）',next:'选最接近的数'},
+      {say:`共约 14 格，面积约 ${estimate} cm²。选项中最接近的是 ${choice} cm²，选 B。`,math:`（2 ＋ 5 ＋ 7）× ${unit} ＝ ${estimate}（cm²）`}
+    ];
+    const bands=[['颈部',2],['腰部',5],['下部',7]], keys=['neck','waist','foot'];
+    const sum=s=>bands.reduce((n,[,k],j)=>n+(s&(1<<j)?k:0),0);
+    function board(s,play=false,done=s===7) {
+      const shape='M3 0 H5 V1 H5.5 C5 1.95 5.05 3.66 6.7 4.55 Q4 5.4 1.3 4.55 C2.95 3.66 3 1.95 2.5 1 H3 Z';
+      const part=`<path d="${shape}" fill="#c6d7e4" stroke="${ink}" stroke-width=".05"/>`;
+      let g=group(part,'transform="translate(12 22) scale(35)"');
+      const marks=[22,57,127,197];
+      for(let i=0;i<3;i++) {
+        const picked=!!(s&(1<<i)), y=marks[i], title=bands[i][0];
+        if(play||picked) g+=tag(415,[32,92,159][i],picked?title+(i?'约 ':' ')+bands[i][1]+' 格':'点'+title,play?keys[i]:'',176,picked);
+        if(picked) {
+          g+=group(`<svg x="12" y="${y}" width="280" height="${marks[i+1]-y}" overflow="hidden" style="width:280px;height:${marks[i+1]-y}px;max-width:none;max-height:none"><path transform="translate(0 ${22-y}) scale(35)" d="${shape}" fill="${[sand,mint,'#93baf8'][i]}"/></svg>`,pop);
+          if(i>0) g+=repeat(2,j=>txt(307,y+17+35*j,(i===1?'2.5':j?'4':'3'),17,ink,bold));
+        }
+      }
+      g+=repeat(9,j=>line(12+35*j,22,12+35*j,197,guide,1))+repeat(6,j=>line(12,22+35*j,292,22+35*j,guide,1))
+        +group(`<path d="${shape}" fill="none" stroke="${teal}" stroke-width=".065"/>`,'transform="translate(12 22) scale(35)"');
+      if(play) g+=repeat(3,j=>target(keys[j],rect(12,marks[j],280,marks[j+1]-marks[j],'transparent')));
+      if(!s&&!play) g+=txt(402,97,'沿格线分行',20,blue)+txt(402,130,'从上往下数',19);
+      if(done) g+=txt(413,201,'合计约 14 格',19,teal,bold);
+      if(!play) g=target('',g,'把左右两条弯边附近的零头拼在一起。每格代表 '+unit+' cm²。');
+      return svg(g);
+    }
+    return {variants:['原题','每格 2 cm²'],given:'青铜器轮廓不变，每格面积改为 2 cm²。估计它的面积。A. 20 cm²　B. 30 cm²　C. 50 cm²　D. 70 cm²',steps,
+      draw:i=>board([0,1,3,7,7][i],false,i===4),start:0,trial:s=>({svg:board(s,true),
+        hint:!s?'点青铜器的一段，沿着格线估一估。弯边两侧的碎片可以合在一起。':s===7?steps[4].say:'再点还没数过的部分。重复点同一段会暂时扣掉这一段。',
+        math:s===7?steps[4].math:s?'已标约 '+sum(s)+' 格':''}),
+      move:(s,k)=>toggle(s,k,keys),test:keys};
+  }); // 72-10
+
+  // 3（1）涂色区域不含下底。沿平行线移动三角形的下顶点，再用长方形的一半验算。
+  register('72-11',v=>{
+    const b=v?7:9;
+    const steps=[
+      {say:'请沿着涂色部分的边绕一圈。标在下面的长度，是涂色三角形的边长吗？',next:'沿上边描底'},
+      {say:`三角形的底是上面的 6 cm。下面的 ${b} cm 属于空白三角形。`,next:'把顶点滑到正下方'},
+      {say:'下顶点沿下底滑动，离上底的距离始终是 5 cm。底和高都没变，面积就没变。',math:'底 6 cm，高 5 cm',next:'补成长方形'},
+      {say:'两块一样大的三角形能拼成长方形。涂色部分正好占一半，面积是 15 cm²。',math:'6 × 5 ÷ 2 ＝ 15（cm²）'}
+    ];
+    function board(n,play=false,i=0) {
+      const A=[65,40],B=[221,40],C=[65+26*b,170],D=[65,170],E=[65+26*n,170];
+      let g=poly([A,B,C,D],paper,guide,dash)+txt(143,18,'6 cm',20,teal)+txt(33,105,'5 cm',19,rust)
+        +txt((65+C[0])/2,197,b+' cm',19,ink)+angle(...D);
+      if(i===3) g+=group(poly([A,E,D],sand,rust),pop);
+      g+=target('',i===2?swing(A,B,C,E,mint,teal):poly([A,B,E],mint,teal),play?'':'涂色部分的上边长 6 cm，下方的顶点始终落在下底上。');
+      if(i||play) g+=trace(...A,...B,teal);
+      if(i>=2||play) g+=line(E[0],40,...E,rust,2,dash)+angle(E[0],40,-10,10)
+        +line(...A,65,170,rust,2)+line(...B,Math.max(221,E[0]),40,guide,1,dash);
+      if(play) {
+        const stops=[6,3,b];
+        g+=repeat(3,j=>tag(417,48+59*j,['滑到正下方','再向左滑','滑回原处'][j],'x'+stops[j],165,n===stops[j]));
+        g+=repeat(3,j=>target('x'+stops[j],dot(65+26*stops[j],170,8,n===stops[j]?rust:blue)+dot(65+26*stops[j],170,20,'transparent')));
+      } else g+=tag(415,108,['找三角形的底','底是 6 cm','高仍是 5 cm','一半 15 cm²'][i],'',172,i===3);
+      return svg(g);
+    }
+    return {variants:['原题','下底改为 7 cm'],given:'直角梯形上底 6 cm，下底 7 cm，高 5 cm。连接左上角和右下角，求上方涂色部分的面积。',steps,
+      draw:i=>board(i<2?b:6,false,i),start:b,trial:n=>({svg:board(n,true),
+        hint:n===b?'点下底上的蓝点，移动下顶点。看看三角形的高会不会变。':n===6?'顶点滑到正下方，涂色块是长方形的一半。再向左滑，高会变吗？':'形状变了，高仍是 5 cm。滑回原处，检查原来的三角形。',
+        math:n===b?'':steps[3].math}),
+      move:(s,k)=>[3,6,b].find(n=>k==='x'+n)??s,test:['x6','x3']};
+  }); // 72-11
+
+  // 3（2）左侧只用大正方形底下的 4 dm。各补一块全等三角形，再用整个矩形的一半验算。
+  register('72-12',v=>{
+    const side=v?10:8, area=2*side+8;
+    const steps=[
+      {say:'沿着两个正方形相接的竖边，能把涂色部分分成哪两块？',next:'描出共用的边'},
+      {say:'共用的竖边正是小正方形的一条边。两块三角形都可以用它作底。',math:'共同的底长 4 dm',next:'给左边补一半'},
+      {say:`左边的高是横着量的 ${side} dm。补成一个长方形，涂色三角形占一半。`,math:`4 × ${side} ÷ 2 ＝ ${side*2}（dm²）`,next:'再补右边'},
+      {say:'右边补齐的正好是小正方形，涂色部分占它的一半。',math:'4 × 4 ÷ 2 ＝ 8（dm²）',next:'合起两块涂色部分'},
+      {say:`涂色部分共 ${area} dm²。核对一下，也是底部整个长方形的一半。`,math:`${side*2} ＋ 8 ＝ ${area}（dm²）`}
+    ];
+    function board(s,play=false,i=0) {
+      const x=50+16*side,top=185-16*side;
+      const A=[50,185],B=[x,185],C=[x,121],D=[x+64,121],E=[x+64,185],F=[50,121];
+      let g=rect(50,top,16*side,16*side,paper,blue,'stroke-width="2"')+rect(x,121,64,64,paper,blue,'stroke-width="2"')
+        +txt((x+50)/2,Math.max(14,top-14),side+' dm',19)+txt(x+32,101,'4 dm',19);
+      if(play) g+=tag(405,69,s&1?'收起左补片':'补左边','left',157,!!(s&1))
+          +tag(405,132,s&2?'收起右补片':'补右边','right',157,!!(s&2));
+      g+=target(play?'left':'',poly([A,B,C],mint,teal)+((s&1)?group(poly([A,C,F],sand,rust),pop):''),'左边的三角形只占底部小长方形的一半。')
+        +target(play?'right':'',poly([C,B,D],sky,blue)+((s&2)?group(poly([B,D,E],sand,rust),pop):''),'右边的三角形占小正方形的一半。');
+      if(play||i>0) g+=trace(...B,...C)+angle(...B,-10)+txt((50+x)/2,203,side+' dm',18,teal)
+        +txt(x+32,203,'4 dm',18,blue);
+      if(i===4) g+=poly([A,C,D,B],'none',teal,'style="stroke-width:4"')+line(...F,...C,guide,2,dash);
+      if(!play) g+=txt(405,75,['两块涂色','竖边作底','左边一半','右边一半','合起来'][i],20)
+        +tag(405,129,['怎么分？','4 dm',side*2+' dm²','8 dm²',area+' dm²'][i],'',142,i===4);
+      return svg(g);
+    }
+    return {variants:['原题','大正方形边长 10 dm'],given:'两个正方形底边对齐，边长为 10 dm 和 4 dm。涂色四边形的顶点为大正方形两个下角和小正方形两个上角，求它的面积。',steps,
+      draw:i=>board([0,0,1,3,0][i],false,i),start:0,trial:s=>({svg:board(s,true),
+        hint:['点任一涂色三角形，给它补上相同的一块。','左边只补到竖边顶端。再点右边的小三角形。','右边补成了小正方形。再点左边，会补成什么形状？','橙色是补上的部分。原来的两块正好占整个长方形的一半。'][s],
+        math:['',steps[2].math,steps[3].math,`（${side} ＋ 4）× 4 ÷ 2 ＝ ${area}（dm²）`][s]}),
+      move:(s,k)=>toggle(s,k,['left','right']),test:['left','right']};
+  }); // 72-12
+}
+
+;
+'use strict';
+{
+  const ink='#173657', blue='#275fc9', teal='#087e72', amber='#ba4c17';
+  const sky='#dceaff', mint='#b8ebdb', sand='#ffe3b3', paper='#fffefa';
+  const dash='stroke-dasharray="6 5"', trace='class="trace" pathLength="1"';
+  const range=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('');
+  const peek=(body,s)=>group(body,'data-peek="'+s+'"');
+  const act=(key,body,name='')=>group(body,'data-act="'+key+'"'+(name?' aria-label="'+name+'"':''));
+  const label=(x,y,s,c=ink)=>txt(x,y,s,19,c,'font-weight="650" paint-order="stroke" stroke="'+paper+'" stroke-width="5" stroke-linejoin="round"');
+  const tag=(x,y,s,c=blue,w=120)=>rect(x-w/2,y-17,w,34,c,'none','rx="14"')+txt(x,y,s,18,'white');
+  const angle=(x,y,a,b)=>line(x+a,y,x+a,y+b,ink,1.6)+line(x+a,y+b,x,y+b,ink,1.6);
+  const point=(x,y,k,name,c=blue)=>act(k,dot(x,y,16,'transparent')+dot(x,y,9,paper,'stroke="'+c+'" stroke-width="3"')+dot(x,y,3,c),name);
+  function grid(x,y,w,h,p){
+    const tint='#b4c8d9';
+    return rect(x,y,w*p,h*p,'#fcfeff')+range(w+1,j=>line(x+j*p,y,x+j*p,y+h*p,tint,1.15))+
+      range(h+1,j=>line(x,y+j*p,x+w*p,y+j*p,tint,1.15));
+  }
+
+  // 4（1）端点有 8 个，间隔只有 7 个。固定底，换高或平移上边，再用任一对角线核对两半。
+  register('73-01',v=>{
+    const h=v?3:2, area=7*h;
+    const steps=[
+      {say:'每格边长 1 cm。从 A 走到 B，走过几个格子？',next:'沿 AB 数格子'},
+      {say:'从 A 出发，走完一格才数 1。数到 B 正好走了 7 格。',math:'底长 7 × 1 ＝ 7（cm）',next:'向上量出高'},
+      {say:'面积等于底乘高。底长 7 cm，上边要比 AB 高 '+h+' 格。',math:area+' ÷ 7 ＝ '+h+'（cm）',next:'画上边，连两侧'},
+      {say:'从 A 正上方往右移 2 格起笔，向右画 7 格，再连两侧。上边左右平移，高不变。',math:'7 × '+h+' ＝ '+area+'（cm²）',next:'连接一条对角线'},
+      {say:'从 A 连到右上角。两个三角形分别以上、下边为底，等底等高，面积各占一半。',math:'7 × '+h+' ÷ 2 ＝ '+area/2+'（cm²）'}
+    ];
+    function picture(level,shift,cut,mode){
+      const x=65,y=192,p=36,b=x+7*p,u=x+shift*p,t=y-level*p,r=u+7*p;
+      const playing=mode==='play', shape=playing?level>0:mode>=3;
+      let a=grid(x-p,y-5*p,13,6,p);
+      if(shape){
+        const corners=[[x,y],[b,y],[r,t],[u,t]];
+        a+=poly(corners,sky,blue,'fill-opacity=".68"');
+        if(cut){
+          const pts=cut==='A'?[corners[0],corners[3],corners[2]]:[corners[1],corners[3],corners[2]];
+          a+=poly(pts,mint,teal);
+          a+=line(cut==='A'?x:b,y,cut==='A'?r:u,t,amber,4,trace);
+          const tx=(pts[0][0]+u+r)/3,bx=b+u-tx; // 下方标注取另一半的重心
+          a+=label(tx,t+level*p/3,area/2+' cm²',teal)+label(bx,y-level*p/3,area/2+' cm²',blue);
+        }
+      }
+      if(level && !cut){
+        const foot=shape?x+5*p:x;
+        a+=line(foot,t,foot,y,amber,3,dash)+angle(foot,y,10,-10);
+        a+=label(foot+(shape?28:-28),(t+y)/2,level+' 格',amber);
+        if(!shape) a+=line(x,t,b+2*p,t,teal,2,dash);
+      }
+      a+=line(x,y,b,y,amber,4);
+      if(!playing && mode===1) a+=range(7,j=>group(rect(x+j*p,y-35,p,33,j%2?sand:sky)+txt(x+j*p+p/2,y-18,j+1,19,ink),'class="pop" style="animation-delay:'+j*.1+'s"'));
+      if(playing){
+        if(!level) a+=label(379,70,'蓝圈可作左上角',blue);
+        if(level && !cut && level!==h) a+=label(370,23,'再试别的高度',amber);
+        if(level===h && !cut) a+=label(367,23,'A、B 都能连线',blue);
+        if(!cut) for(const d of [0,2,4]) for(let m=1;m<=4;m++) {
+          if(level===m&&shift===d) a+=dot(x+d*p,y-m*p,7,amber);
+          else a+=point(x+d*p,y-m*p,'p'+d+m,'从 A 向右 '+d+' 格，向上 '+m+' 格');
+        }
+      }
+      for(const [k,cx] of [['A',x],['B',b]]){
+        const active=playing&&level===h&&k!==cut;
+        const end=dot(cx,y,5,amber)+(active?dot(cx,y+22,18,blue)+txt(cx,y+22,k,20,'white')+rect(cx-20,y-8,40,48,'transparent'):label(cx,y+21,k));
+        a+=active?act(k,end):end;
+      }
+      const size=label((x+b)/2,y+20,(level || mode===1)?'7 cm':'AB');
+      a+=playing?size:peek(size,'数相邻格点之间的间隔，每个间隔长 1 cm。');
+      return svg(a,520,244);
+    }
+    return {
+      variants:['原题','面积换成 21 cm²'],given:'每格边长 1 cm。以图中的 AB 为底，画面积为 '+area+' cm² 的平行四边形，再把它分成面积相等的两部分。',keepFig:true,
+      steps,draw:i=>picture(i<2?0:h,i<3?0:2,i===4?'A':'',i),
+      start:[0,0,''],
+      trial([d,m,k]){
+        const hint=!m?'选一个蓝圈作左上角，看看离底边有多高。':m!==h?'面积'+(m>h?'偏大，试试低一点的点。':'偏小，试试高一点的点。'):
+          !k?'高度合适！点 A 或 B，连到对面的顶点。':'两块的底和高分别相等。点另一个端点，换一条对角线。';
+        return {svg:picture(m,d,k,'play'),hint,math:k?area/2+' ＋ '+area/2+' ＝ '+area+'（cm²）':m?'7 × '+m+' ＝ '+7*m+'（cm²）':''};
+      },
+      move(s,k){
+        if(!s[2]&&/^p[024][1-4]$/.test(k)) return [+k[1],+k[2],''];
+        return s[1]===h&&(k==='A'||k==='B')?[s[0],s[1],k]:s;
+      },
+      test:['p2'+h,'A']
+    };
+  });
+
+  // 4（2）看见两个“除以 2”。先用两倍面积倒推，再各自回算，允许尝试不合适的格点。
+  register('73-02',v=>{
+    const base=v?6:7, area=2*base, lower=base-2, twice=2*area;
+    const steps=[
+      {say:'两个图形都要有 '+area+' cm²。先给三角形画一条 '+base+' cm 长的底。',next:'画底，再想一想'},
+      {say:'两个一样的三角形可以拼成平行四边形。底乘高要等于两份面积。',math:area+' × 2 ＝ '+twice+'（cm²）',next:'定顶点，连两边'},
+      {say:'从底向上量 4 格，在这一行找一点，连到底边两端。顶点左右挪，高不变。',math:twice+' ÷ '+base+' ＝ 4（cm）',next:'让梯形也高 4 格'},
+      {say:'梯形也要除以 2。高同为 4 cm，两底的和就应等于三角形的底长。',math:twice+' ÷ 4 ＝ '+base+'（cm）',next:'分给两条平行边'},
+      {say:'上底画 2 格，下底画 '+lower+' 格，连两腰。两图面积都是 '+area+' cm²。也可换成和为 '+base+' 格的两条不等长的底。',math:'（2 ＋ '+lower+'）× 4 ÷ 2 ＝ '+area+'（cm²）'}
+    ];
+    function picture(t,u,mode){
+      const play=mode==='play', x=36,z=306,y=186,p=30,ap=x+2*p,edge=x+base*p;
+      let a=grid(x,y-5*p,15,5,p);
+      if(!play&&mode===0) a+=label(261,111,'每格边长 1 cm');
+      if(t){
+        const top=y-t*p;
+        a+=poly([[x,y],[ap,top],[edge,y]],sky,blue,'fill-opacity=".66"');
+        a+=line(ap,top,ap,y,blue,2,dash)+angle(ap,y,9,-9);
+        a+=label(ap+35,(top+y)/2,t+' 格',blue);
+        if(!play) a+=label(150,231,base+' × 4 ÷ 2 ＝ '+area+'（cm²）',blue);
+      }
+      if(play||mode>=1) a+=line(x,y,edge,y,blue,4)+label((x+edge)/2,y+16,base+' 格',blue);
+      if(play||mode>=3){
+        const end=z+lower*p;
+        if(u){
+          a+=poly([[z,y],[z,y-4*p],[z+u*p,y-4*p],[end,y]],mint,teal,'fill-opacity=".72"')+label(z+u*p/2,y-4*p-23,u+' 格',teal);
+        } else a+=line(z,y-4*p,end,y-4*p,teal,2,dash);
+        a+=line(z,y-4*p,z,y,teal,3)+angle(z,y,9,-9)+label(z-22,y-2*p,'4 格',teal);
+        a+=line(z,y,end,y,teal,4)+label((z+end)/2,y+16,lower+' 格',teal);
+      }
+      if(play){
+        for(const m of [2,3,4,5]) a+=m===t?dot(ap,y-m*p,6,amber):point(ap,y-m*p,'t'+m,'把三角形画成高 '+m+' 格');
+        if(t){
+          for(let j=1;j<lower;j++) a+=j===u?dot(z+j*p,y-4*p,6,amber):point(z+j*p,y-4*p,'u'+j,'把上底画成 '+j+' 格',teal);
+          if(!u) a+=label(393,35,'上底右端',teal);
+        } else a+=label(192,87,'可选的顶点',blue);
+        a+=label(141,231,t?'三角形 '+base*t/2+' cm²':'三角形',blue)+label(385,231,u?'梯形 '+2*(u+lower)+' cm²':'梯形',teal);
+      }
+      if(!play&&mode===1){
+        a+=label(146,86,'底 × 高 ＝ '+twice+' cm²',blue);
+        const right=306+18*base;
+        const pair=poly([[270,141],[306,69],[right-36,141]],sky,blue)+poly([[306,69],[right,69],[right-36,141]],mint,teal,'class="pop"');
+        a+=rect(252,45,230,128,paper,'#b4c8d9','rx="10"')+pair+label(366,156,'两份面积相同');
+      }
+      if(!play&&mode===4) a+=peek(label(393,231,'2 ＋ '+lower+' ＝ '+base+'（格）',teal),'两条平行边的长度相加，再乘高、除以 2。');
+      return svg(a,520,252);
+    }
+    return {
+      variants:['原题','改成 12 cm²'],given:'每格边长 1 cm。平行四边形面积为 '+area+' cm²。在方格图中画一个三角形和一个梯形，使面积都与它相等。',steps,
+      draw:i=>picture(i>=2?4:0,i===4?2:0,i),start:[0,0],
+      trial([t,u]){
+        const hint=!t?'先点蓝圈，看看顶点高度怎样影响三角形的面积。':!u?'再点绿圈，把上底从左端画到那里。两图各要 '+area+' cm²。':
+          t!==4?'三角形面积'+(t<4?'偏小，顶点再升高些。':'偏大，顶点再降低些。'):u!==2?'梯形面积'+(u<2?'偏小，延长上底试试。':'偏大，缩短上底试试。'):'两个都达标。高相同，梯形的两底之和正好等于三角形的底。';
+        return {svg:picture(t,u,'play'),hint,math:u?'（'+u+' ＋ '+lower+'）× 4 ÷ 2 ＝ '+2*(u+lower)+'（cm²）':t?base+' × '+t+' ÷ 2 ＝ '+base*t/2+'（cm²）':''};
+      },
+      move(s,k){
+        if(/^t[2-5]$/.test(k))return [+k[1],s[1]];
+        return s[0]&&/^u[1-4]$/.test(k)&&+k[1]<lower?[s[0],+k[1]]:s;
+      },
+      test:['t4','u2']
+    };
+  });
+
+  // 5（1）每走 1 小时多播一段，不把千米直接乘米。每段 9000 m²，即 0.9 公顷。
+  register('73-03',v=>{
+    const hours=v?4:6, km=hours*6, metres=km*1000, area=metres*1.5, ha=area/10000;
+    const steps=[
+      {say:'从上方看，播种机一路向前，播过的地像一条宽 1.5 m 的带子。1 小时能走多远？',next:'先播 1 小时'},
+      {say:'播过的第一段长 6 km。接下来的每小时都播同样长的一段，各段不重叠。',math:'1 小时走 6 km',next:'播完另 '+(hours-1)+' 小时'},
+      {say:'把各段接在一起。宽还是 1.5 m，总长却是每小时路程的 '+hours+' 倍。',math:'6 × '+hours+' ＝ '+km+'（km）',next:'把长度换成米'},
+      {say:'1 km 是 1000 m。长和宽都用米，乘积的单位才是平方米。',math:km+' km ＝ '+metres+' m',next:'量出播种面积'},
+      {say:'这条带子的面积等于长乘宽。题目要用公顷表示，多少平方米算一公顷？',math:metres+' × 1.5 ＝ '+area+'（m²）',next:'每万平方米分一组'},
+      {say:'1 公顷是 10000 m²。这台机器工作 '+hours+' 小时可播种 '+ha+' 公顷。每小时 0.9 公顷，核对相符。',math:area+' ÷ 10000 ＝ '+ha+'（公顷）'}
+    ];
+    function tractor(cx){
+      const wheels=range(2,j=>rect(-12,10*j*3-22,17,14,ink,'none','rx="3"')+rect(11,26*j-18,10,10,ink,'none','rx="2"'));
+      return group(wheels+line(-21,-26,-21,26,amber,5)+line(-21,0,0,0,ink,4)+rect(-14,-12,36,24,'#f99e39',ink,'rx="4"')+
+        rect(-12,-11,18,22,'#ffe6a5',ink,'rx="3"')+rect(1,-8,4,16,'#6d9ab3')+
+        range(4,j=>dot(-22,-21+j*14,4,teal)) +poly('25,-6 33,0 25,6',ink,ink),'transform="translate('+cx+' 103)"');
+    }
+    function field(n,unit,play){
+      const step=60,x=(520-hours*step)/2,end=x+hours*step,cx=x+n*step;
+      const planting=play&&n<hours;
+      let a=range(hours,j=>{
+        const l=x+j*step,sown=j<n;
+        return rect(l,75,step,56,sown?mint:'#ffefce','#a37842',sown?'class="pop" style="animation-delay:'+(!play?j*.12:0)+'s"':'')+
+          range(3,k=>line(l+2,86+k*17,l+step-2,86+k*17,sown?'#73c5a2':'#d6b28c',1.5))+
+          (sown?range(3,k=>range(4,t=>dot(l+8+t*14,86+k*17,3,teal))):'')+
+          line(l,135,l,142,ink)+txt(l+step/2,155,j+1,18,sown?teal:ink);
+      });
+      a+=line(end,135,end,142,ink)+label(end+27,155,'小时');
+      a+=line(x-12,75,x-12,131,ink)+line(x-17,75,x-7,75,ink)+line(x-17,131,x-7,131,ink);
+      a+=label(x-47,103,'1.5 m',ink);
+      if(planting){
+        a+=act('sow',tractor(cx+26)+tag(cx+26,39,'播 1 小时',blue,104)+rect(cx-2,52,57,78,'transparent'));
+        a+=label(n<hours/2?end-24:x+24,39,'俯视示意图');
+      }else{
+        a+=tractor(cx+26);
+        if(!n) a+=label(260,38,'每小时播一段，长 6 km');
+      }
+      if(n){
+        const length=unit?n*6000+' m':n*6+' km';
+        a+=line(x,181,cx,181,teal)+line(x,174,x,185,teal)+line(cx,174,cx,185,teal);
+        const ruler=label((x+cx)/2,202,length,teal);
+        a+=play?ruler:peek(ruler,'每一小段都长 6 km，也就是 6000 m。');
+      }else a+=label(260,202,'宽度已放大，方便观察');
+      if(n===hours&&play&&!unit) a+=act('metres',tag(260,37,'把 '+km+' km 换成米',blue,184));
+      else if(n===hours&&unit===2&&play) a+=act('hectares',tag(260,37,'把 '+area+' m² 分组',teal,212));
+      else if(unit===2) a+=label(260,38,'播过的地共 '+area+' m²',teal);
+      else if(unit===3){
+        const left=260-30*Math.ceil(ha);
+        a+=range(Math.ceil(ha),j=>rect(left+j*60,13,55,27,paper)+rect(left+j*60,13,55*Math.min(ha-j,1),27,mint)+rect(left+j*60,13,55,27,'none',teal)+
+          txt(left+j*60+27,27,Math.min(ha-j,1).toFixed(j===Math.floor(ha)?1:0),17,ink));
+        a+=txt(260,56,'每满一格是 1 公顷',18,teal);
+      }else if(n===hours) a+=label(260,38,unit?'长和宽都用米':'每段长 6 km');
+      return svg(a,520,226);
+    }
+    return {
+      variants:['原题','工作 4 小时'],given:'一台玉米播种机播种宽度是 1.5 m，每小时行驶 6 km。工作 '+hours+' 小时可播种多少公顷？',steps,
+      draw:i=>field([0,1,hours,hours,hours,hours][i],Math.max(0,i-2),false),start:[0,0],
+      trial([n,u]){
+        if(n<hours) return {svg:field(n,u,true),hint:n?'已播 '+n+' 小时。继续点播种机，宽度会变吗？':'点播种机走 1 小时，留意它播过的绿色条带。',math:n?'6 × '+n+' ＝ '+n*6+'（km）':'',actions:n&&n<hours-1?[['rest','播完余下']]:[]};
+        return {svg:field(n,u,true),hint:!u?'全程是 '+km+' km。点蓝牌，让长和宽用同一单位。':u===2?'现在算出的是平方米。点绿牌，按每 10000 m² 一组分一分。':'末格只占 '+(ha%1).toFixed(1)+' 格。'+hours+' 小时一共播种 '+ha+' 公顷。',
+          math:!u?'6 × '+hours+' ＝ '+km+'（km）':u===2?metres+' × 1.5 ＝ '+area+'（m²）':area+' ÷ 10000 ＝ '+ha+'（公顷）'};
+      },
+      move([n,u],k){
+        if(n<hours&&k==='sow')return [n+1,u];
+        if(n>0&&n<hours-1&&k==='rest')return [hours,u];
+        if(n===hours&&!u&&k==='metres')return [n,2];
+        if(n===hours&&u===2&&k==='hectares')return [n,3];
+        return [n,u];
+      },
+      test:[...Array(hours).fill('sow'),'metres','hectares']
+    };
+  });
+
+  // 5（2）把两块梯形拼成一块田，产量只能按原来的一块算。每 1000 m² 产 1.2 吨，可另算核对。
+  register('73-04',v=>{
+    const height=v?60:80, area=350*height/2, kg=area*1.2, tons=kg/1000;
+    const steps=[
+      {say:'每平方米能收 1.2 kg。先看梯形田有多少平方米，怎样用两块同样的田拼一拼？',next:'倒转一块拼上去'},
+      {say:'拼成平行四边形。一块的上底和另一块的下底接起来，高还是 '+height+' m。',math:'150 ＋ 200 ＝ 350（m）',next:'取回原来一块'},
+      {say:'底乘高得到两块地的面积。只种原来这块，就把总面积对半分。',math:'350 × '+height+' ÷ 2 ＝ '+area+'（m²）',next:'按每平方米收稻'},
+      {say:'有 '+area+' 个 1 m²，每平方米约收 1.2 kg，就有 '+area+' 份 1.2 kg。',math:area+' × 1.2 ＝ '+kg+'（kg）',next:'将千克换成吨'},
+      {say:'1000 kg 是 1 吨。这块试验田大约能产耐盐水稻 '+tons+' 吨。',math:kg+' ÷ 1000 ＝ '+tons+'（吨）'}
+    ];
+    function rice(x,y){
+      return group(line(0,9,0,-7,teal,2)+poly('0,6 -9,-2 -5,6',teal,teal)+poly('0,5 9,-4 5,4',teal,teal)+
+        range(4,j=>dot(j*2,-9+j*1.7,2.5,'#d79416')),'transform="translate('+x+' '+y+')"');
+    }
+    function paddy(stage,play){
+      const x=64,b=171,t=b-height*1.05,l=x+26.25,r=l+157.5,j=x+210;
+      const shape1=[[x,b],[l,t],[r,t],[j,b]],shape2=[[j,b],[r,t],[r+210,t],[j+157.5,b]];
+      const crop=range(2,row=>range(6,col=>rice(106+col*25,t+(b-t)*(.3+.45*row))));
+      let a=poly(shape1,mint,teal);
+      if(stage<3) a+=crop;
+      if(stage<3){
+        a+=poly(shape2,stage===1?sky:'none',stage===1?blue:'#97a9ba',stage===1?'class="pop"':dash);
+        if(stage===1) a+=group(crop,'transform="translate('+(r+j)+' '+(b+t)+') rotate(180)"');
+      }
+      a+=line(l,t,l,b,ink,2,dash)+angle(l,b,9,-9)+label(42,(t+b)/2,height+' m');
+      a+=label((l+r)/2,t-17,'150 m',teal)+label((x+j)/2,b+18,'200 m',teal);
+      if(stage===1){
+        a+=label(r+105,t-17,'200 m',blue)+label(j+78,b+18,'150 m',blue);
+        a+=line(l,t-33,r+210,t-33,blue)+line(l,t-38,l,t-29,blue)+line(r+210,t-38,r+210,t-29,blue)+label(l+183.75,t-51,'拼好后底长 350 m',blue);
+      }
+      if(stage===0){
+        if(play) a+=act('join',poly(shape2,'transparent','transparent')+tag(352,(b+t)/2,'拼上另一块',blue,125));
+        else a+=label(352,(b+t)/2,'另一块放这里',blue);
+      }
+      if(stage===1&&play) a+=act('half',poly(shape2,'transparent','transparent')+tag(352,(b+t)/2,'移走蓝田',blue,115));
+      if(stage===2){
+        const title=label(170,35,'原田 '+area+' m²',teal);
+        a+=play?title:peek(title,'两块田的面积相同，计算产量只用原田。');
+        a+=label(351,(b+t)/2-12,'每 1 m²',amber)+label(351,(b+t)/2+12,'约收 1.2 kg',amber);
+        if(play) a+=act('reap',poly(shape1,'transparent','transparent')+tag(167,(b+t)/2,'收割这块',teal,115));
+      }
+      if(stage>=3){
+        a+=label(170,(b+t)/2,area+' m²',teal)+label(170,35,'每平方米约收 1.2 kg',teal);
+        const sack=poly('335,77 350,77 344,91 356,108 359,141 353,149 308,149 302,141 306,108 318,91 311,77',sand,'#ad772b')+
+          line(314,91,348,91,amber,4)+rice(330,122);
+        a+=sack+line(368,115,405,115,amber,2)+label(436,115,'收成',amber);
+        a+=play&&stage===3?act('ton',tag(384,181,kg+' kg 换成吨',blue,184)+rect(300,75,161,94,'transparent')):
+          label(384,182,stage===3?kg+' kg':'约 '+tons+' 吨',amber);
+        if(stage===4) a+=label(380,46,'1000 kg ＝ 1 吨',amber);
+      }
+      return svg(a);
+    }
+    const path=['join','half','reap','ton'];
+    return {
+      variants:['原题','田高改为 60 m'],given:'梯形试验田上底 150 m，下底 200 m，高 '+height+' m。耐盐水稻平均每平方米产 1.2 kg。大约可以产多少吨？',steps,
+      draw:i=>paddy(i,false),start:0,
+      trial(i){
+        const hint=['点虚线里的位置，把一块同样的田倒转过来，拼到右边。','两块拼成平行四边形。点蓝田拿开它，只留实际种稻的一块。','原田只占一半。点原田按每平方米 1.2 kg 收割。','点米袋，把收成按每 1000 kg 换成 1 吨。','每 1000 m² 约产 1.2 吨。'+area/1000+' × 1.2 ＝ '+tons+'，也能算出这份收成。'][i];
+        return {svg:paddy(i,true),hint,math:i===1?'350 × '+height+' ＝ '+area*2+'（m²）':steps[i].math||''};
+      },
+      move:(i,k)=>k===path[i]?i+1:i,test:path
+    };
+  });
+
+  // 5（3）短边 20 cm 是留下的部分。先各自补到 60 cm，用缺角和桌垫之和验算。
+  register('73-05',v=>{
+    const bottom=v?30:20, w=60-bottom, waste=40*w/2, area=3600-waste;
+    const steps=[
+      {say:'从上往下看。左下角的斜边不好量，能把桌垫补成熟悉的图形吗？',next:'延长左边和下边'},
+      {say:'三个角都是直角。补上左下角，就得到边长 60 cm 的正方形。',math:'60 × 60 ＝ 3600（cm²）',next:'量出缺角的两条边'},
+      {say:'左边已有 20 cm，缺 40 cm。下边已有 '+bottom+' cm，缺 '+w+' cm。缺的两段互相垂直。',math:v?'60 − 20 ＝ 40，60 − 30 ＝ 30（cm）':'每条直角边长 60 − 20 ＝ 40（cm）',next:'拼两块缺角'},
+      {say:'两块相同的缺角能拼满右边的长方形，所以一块只占一半。',math:w+' × 40 ÷ 2 ＝ '+waste+'（cm²）',next:'拿走补上的角'},
+      {say:'从正方形里减去补上的三角形。桌垫面积是 '+area+' 平方厘米。',math:'3600 − '+waste+' ＝ '+area+'（cm²）'}
+    ];
+    function mat(bits,stage,play){
+      const x=114,y=33,r=294,b=213,u=x+w*3,m=y+60;
+      const triangle=[[x,m],[x,b],[u,b]],shape=[[x,y],[r,y],[r,b],[u,b],[x,m]];
+      let a=poly(shape,sky,blue)+angle(x,y,10,10)+angle(r,y,-10,10)+angle(r,b,-10,-10);
+      a+=label((x+r)/2,15,'60 cm')+label(336,(y+b)/2,'60 cm')+label(73,(m+y)/2,'20 cm')+label((u+r)/2,b+19,bottom+' cm');
+      if(play||stage>0){
+        const left=bits&1,low=bits&2;
+        if(bits===3&&stage<4) a+=poly(triangle,sand,amber,'class="pop"')+angle(x,b,11,-11);
+        let vert=line(x,m,x,b,left?amber:blue,left?3:2,left?'':dash);
+        let horiz=line(x,b,u,b,low?amber:blue,low?3:2,low?'':dash);
+        if(stage<4){
+          if(play&&!left) vert+=dot(x,153,14,blue)+txt(x,153,'＋',19,'white')+rect(x-22,m,44,b-m-12,'transparent');
+          if(play&&!low) horiz+=dot((x+u)/2,b,14,blue)+txt((x+u)/2,b,'＋',19,'white')+rect(x+18,b-17,u-x-19,34,'transparent');
+          a+=play&&!left?act('left',vert,'延长左边'):vert;
+          a+=play&&!low?act('low',horiz,'延长下边'):horiz;
+        }
+        if((play||stage>=2)&&stage<4){
+          if(left) a+=label(73,154,'40 cm',amber);
+          if(low) a+=label((x+u)/2,b+19,w+' cm',amber);
+        }
+      }
+      if(stage===1) a+=label(414,73,'补成正方形',teal)+label(414,104,'3600 cm²',teal);
+      if(stage===2){
+        if(play) a+=act('pair',poly(triangle,'transparent','transparent')+dot(140,187,19,amber)+txt(140,187,'拼',20,'white'));
+        else a+=peek(label(408,178,'直角三角形',amber),'看橙色的两条直角边，刚好可以作底和高。');
+      }
+      if(stage===3){
+        const left=434-w*1.5,right=434+w*1.5;
+        a+=poly([[left,66],[right,66],[right,186]],mint,teal)+poly([[left,66],[left,186],[right,186]],sand,amber);
+        a+=angle(left,186,10,-10)+angle(right,66,-10,10)+label(434,40,'两块拼满')+label(434,207,w+' cm',amber);
+        if(play) a+=act('remove',poly(triangle,'transparent','transparent')+dot(140,187,19,amber)+txt(140,187,'取',20,'white'));
+      }
+      if(stage===4){
+        a+=label(219,96,area+' cm²',blue);
+        a+=poly([[382,72],[382,192],[382+w*3,192]],sand,amber)+label(437,49,'补上的角',amber)+label(434,214,waste+' cm²',amber);
+      }
+      return svg(a,520,255);
+    }
+    return {
+      variants:['原题','下边改为 30 cm'],given:'桌垫的上边和右边各长 60 cm，左边长 20 cm，下边长 '+bottom+' cm。左下方为斜边，其余三个角为直角。面积是多少平方厘米？',steps,
+      draw:i=>mat(i?3:0,i,false),start:0,
+      trial(s){
+        const hint=['点虚线上的加号，把两条短边分别延长。','左边还缺 40 cm。试着把下边也补到 60 cm。','下边还缺 '+w+' cm。左边再延长多少才能补齐？','补齐了！点橙色三角形，看看两个缺角能拼出什么。','长方形里只有一半是刚才补的。点左图取走缺角。','桌垫和缺角合起来正好是整块正方形，面积相加也对得上。'][s];
+        const math=['','60 − 20 ＝ 40（cm）','60 − '+bottom+' ＝ '+w+'（cm）',steps[1].math,steps[3].math,area+' ＋ '+waste+' ＝ 3600（cm²）'][s];
+        return {svg:mat(Math.min(3,s),s<3?0:s-1,true),hint,math};
+      },
+      move(s,k){
+        if(s<3&&k==='left')return s|1;
+        if(s<3&&k==='low')return s|2;
+        return (s===3&&k==='pair'||s===4&&k==='remove')?s+1:s;
+      },
+      test:['left','low','pair','remove']
+    };
+  });
+
+  // 5（4）区分原题里两个 15 m，一处是上底，一处是高。再算三角形并和梯形相加，验回 375 m²。
+  register('73-06',v=>{
+    const top=v?11:15, rose=25-top, marigolds=(top+25)*15/2, roses=rose*15/2;
+    const steps=[
+      {say:'金盏菊地是左边的梯形。已知上底和高，能从整片空地的面积找到下底吗？',next:'描出整条下底'},
+      {say:'整片空地是平行四边形。用面积除以高，求出的底也正是梯形的整条下底。',math:'375 ÷ 15 ＝ 25（m）',next:'只看金盏菊地'},
+      {say:'两块地夹在同一对平行线之间，高都是 15 m。梯形的上底长 '+top+' m，下底长 25 m。',math:top+' ＋ 25 ＝ '+(25+top)+'（m）',next:'算出梯形面积'},
+      {say:'用两底的和乘高，再除以 2。金盏菊的种植面积是 '+marigolds+' 平方米。',math:'（'+top+' ＋ 25）× 15 ÷ 2 ＝ '+marigolds+'（m²）',next:'用月季地核对'},
+      {say:'整条上边也长 25 m，月季地的底长 '+rose+' m。金盏菊占 '+marigolds+' m²，加上月季地正好是 375 m²。',math:rose+' × 15 ÷ 2 ＝ '+roses+'（m²）'}
+    ];
+    function flower(x,y,pink){
+      let head=range(pink?5:8,i=>{
+        const a=i*Math.PI*2/(pink?5:8);
+        return dot(x+7*Math.cos(a),y+7*Math.sin(a),pink?6:5,pink?'#c53761':'#e57b0d');
+      });
+      return line(x,y+5,x,y+23,teal,2.5)+poly([[x,y+20],[x-10,y+13],[x-4,y+20]],teal,teal)+head+
+        dot(x,y,5,pink?'#ffccda':'#ffe366');
+    }
+    function garden(measured,showM,showR,play,frame){
+      const x=66,y=185,u=166,t=35,r=x+250,j=u+250,d=u+10*top;
+      const mar=[[x,y],[u,t],[d,t],[r,y]],rosebed=[[d,t],[j,t],[r,y]];
+      const faded=!play&&(frame===2||frame===3);
+      let a=poly(mar,showM?sand:'#ffedc6',showM?amber:teal)+poly(rosebed,faded?'#eef2f5':'#ffdae6',faded?'#93a4b4':'#a93258');
+      a+=line(u,t,u,y,teal,2.5,dash)+angle(u,y,11,-11)+label(131,125,'15 m',teal);
+      a+=line(u,t,d,t,amber,4)+label((u+d)/2,15,top+' m',amber);
+      if(showR) a+=label((d+j)/2,15,rose+' m','#a93258');
+      if(measured) a+=line(x,y,r,y,blue,5)+label((x+r)/2,206,'25 m',blue);
+      else if(!play) a+=label((x+r)/2,205,'下底长多少？',blue);
+      const heads=flower(208,76,false)+flower(250,76,false);
+      const center=d+44;
+      let mg=heads+label(230,121,'金盏菊',amber);
+      if(showM) mg+=label(230,153,marigolds+' m²',amber);
+      let rs=flower(center,65,true)+label(437,96,'月季','#a93258')+line(center+13,71,409,95,'#a93258');
+      if(showR) rs+=label(442,124,roses+' m²','#a93258');
+      if(!faded) a+=play&&measured&&!showR?act('roses',poly(rosebed,'transparent','transparent')+rect(366,70,100,58,'transparent')+rs):rs;
+      a+=play&&measured&&!showM?act('gold',poly(mar,'transparent','transparent')+mg):mg;
+      if(play&&!measured) a+=act('base',line(x,y,r,y,blue,5,dash)+rect(x,y-15,r-x,40,'transparent')+tag(189,204,'量一量下底',blue,130));
+      if(!play&&frame===2) a+=peek(label(391,154,'共用同一个高',teal),'从上边垂直到下边，量到的距离是 15 m。');
+      if(play&&measured&&(!showR||!showM)) a+=label(410,196,'还有 '+(showR||showM?1:2)+' 块待量',teal);
+      return svg(a,520,230);
+    }
+    return {
+      variants:['原题','上底改为 11 m'],given:'高 15 m、面积 375 m² 的平行四边形分成左侧种金盏菊的梯形和右侧种月季的三角形。梯形的上底长 '+top+' m，下底是整条底边。金盏菊的种植面积是多少平方米？',steps,
+      draw:i=>garden(i>=1,i>=3,i===4,false,i),start:0,
+      trial(s){
+        const hint=['点蓝色虚线，用整片地的面积和高量出梯形的下底。','梯形和三角形共高。点任意一种花，看它占了多少地。','金盏菊占 '+marigolds+' m²。再点月季，用两块面积核对。','月季地的底是 25 − '+top+' ＝ '+rose+'（m）。再点金盏菊。','金盏菊占 '+marigolds+' m²。两块相加，正好是整片地的面积。'][s];
+        const math=['',steps[1].math,steps[3].math,steps[4].math,marigolds+' ＋ '+roses+' ＝ 375（m²）'][s];
+        return {svg:garden(s>0,s===2||s===4,s>=3,true),hint,math};
+      },
+      move(s,k){
+        if(!s&&k==='base')return 1;
+        if(k==='gold'&&(s===1||s===3))return s+1;
+        if(k==='roses'&&(s===1||s===2))return s+2;
+        return s;
+      },
+      test:['base','gold','roses']
+    };
+  });
+}
+
+;
+'use strict';
+{
+  const ink='#173657', blue='#275fc9', green='#087e72', orange='#ba4c17';
+  const sky='#dceaff', mint='#b8ebdb', gold='#ffe3b3', sea='#65bde2', chalk='#fff';
+  const palette=[sky,mint,gold,'#dcd6f6'];
+  const dash='stroke-dasharray="6 4"', pop='class="pop"';
+  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const add=([x,y],[u,v])=>[x+u,y+v];
+  const scale=([x,y],s)=>[s*x,s*y];
+  const along=(a,b,t)=>add(scale(a,1-t),scale(b,t));
+  const polar=(r,a)=>[r*Math.cos(Math.PI*a/180),r*Math.sin(Math.PI*a/180)];
+  const local=(x,y,body)=>group(body,'transform="translate('+x+' '+y+')"');
+  const mark=(x,y,t,color=ink,size=20)=>txt(x,y,t,size,color,'font-weight="700"');
+  const peek=(body,t)=>group(body,'data-peek="'+t+'"');
+  const press=(body,key)=>group(body,'data-act="'+key+'"');
+  const chip=(x,y,t,key,w=134)=>{
+    const body=rect(x-w/2,y-21,w,42,blue,'none','rx="21"')+mark(x,y,t,chalk);
+    return press(body,key);
+  };
+  const plus=(x,y,key)=>press(dot(x,y,24,blue)+mark(x,y,'＋',chalk,30),key);
+  const ring=(x,y,r,c=orange)=>dot(x,y,r,'none','stroke="'+c+'" stroke-width="3" '+dash+' pointer-events="none"');
+  const trace=(a,b)=>line(...a,...b,orange,4,'class="trace" pathLength="1" stroke-linecap="round"');
+  const point=(p,c=ink)=>dot(...p,4,c);
+  const near=(x,y,t,color=ink)=>txt(x,y,t,18,color);
+  const place=(body,index)=>group(body,pop+' style="animation-delay:'+(index*.19)+'s"');
+  const slide=(body,x,y)=>group(body+'<animateTransform attributeName="transform" type="translate" from="'+x+' '+y+'" to="0 0" dur=".68s" calcMode="spline" keySplines=".3 0 .2 1"/>');
+
+  // ① 易把白砖看作漏铺，也可能盯着外沿。抽出一条，再放回、续铺一行核验。
+  // 两条一组。每条长 4 个单位，宽 1 个单位，沿两条互相垂直的斜向量排列。
+  function weave(stage,trial=false){
+    let body='';
+    const lifted=stage===1, filled=stage===2, extra=stage===3;
+    const a=[10,-10], b=[10,10], pos=[141,93];
+    for(let j=0;j<(extra?4:3);j++)for(let i=0;i<3;i++){
+      const at=[51+i*80,53+j*40];
+      let pair='';
+      for(let n=0;n<2;n++)for(let m=0;m<2;m++){
+        const base=n?add(at,add(scale(a,2+m),scale(b,2))):add(at,scale(b,m));
+        const far=add(base,scale(n?b:a,4)), across=n?a:b;
+        const selected=!n&&m===1&&j===1&&i===1;
+        const cut=selected&&lifted;
+        const p=[base,far,add(far,across),add(base,across)];
+        const face=n===m?sea:chalk;
+        let part=poly(p,cut?gold:face,selected&&stage!==3?orange:ink,cut?dash:'');
+        if(selected){
+          if(!extra)part+=line(...along(base,far,.04),...along(base,far,.96),orange,3);
+          if(trial&&!extra)part=press(part,lifted?'fit':'lift');
+          if(!trial&&filled)part=slide(part,215,-3);
+          if(!trial)part=peek(part,'白条和蓝条一样长、一样宽。');
+        }
+        pair+=part;
+      }
+      body+=j===3?group(pair,pop):pair;
+    }
+    const mid=add(pos,[25,-5]);
+    if(!extra){
+      body+=ring(...mid,35);
+      body+=line(200,82,331,56,orange,2,'pointer-events="none"');
+    }
+    if(lifted){
+      const p=[[356,100],[396,60],[406,70],[366,110]];
+      const brick=poly(p,chalk,orange,pop);
+      body+=trial?press(brick,'fit'):slide(brick,-215,3);
+      body+=mark(384,30,'取出的白条',orange);
+    }else if(!extra)body+=mark(394,55,filled?'两边贴齐':'里面的白条',filled?green:ink);
+    if(trial)body+=chip(391,147,['取出白条','放回白条','再铺一排','收回一排'][stage],['lift','fit','row','back'][stage]);
+    else if(extra)body+=mark(399,181,'新铺的一排',green)+line(323,180,296,180,green,3);
+    else body+=near(390,135,['沿着边看','原处露了底','白条正好嵌入'][stage],lifted?orange:green);
+    return svg(body);
+  }
+  register('74-01',()=>({
+    steps:[
+      {say:'外沿有锯齿，先看里面。两条蓝砖之间的白色是空的吗？',next:'取出一根白条'},
+      {say:'取走这根白条才露出底板。对比旁边，原来的白色也是砖。',next:'沿边放回'},
+      {say:'白条刚好填回原位，边和边贴紧，没盖住旁边的砖。外沿可以怎样接？',next:'再铺一排'},
+      {say:'照着原来的方向交错排下去，外沿也能接上。图①是密铺，画“√”。'}
+    ],
+    draw:i=>weave(i),
+    start:0, test:['lift','fit','row'],
+    move(s,k){
+      if(k==='lift'&&(s===0||s===2))return 1;
+      if(k==='fit'&&s===1||k==='back'&&s===3)return 2;
+      return k==='row'&&s===2?3:s;
+    },
+    trial(s){return {svg:weave(s,true),hint:[
+      '点圈内的白条，把它取出来，看看下面。','出现了长条形空位。点右边的白条放回去。',
+      '边贴边了。试着在锯齿下再铺一排。','外面的凹口可以继续接，里面既没空隙也没重叠。'
+    ][s]};}
+  }));
+
+  // ② 左上部好几条边被截住了。局部示意只说明遮挡，不把遮住的长度当作题给数据。
+  function shingles(i,trial=false){
+    let base='';
+    for(let j=0;j<3;j++)for(let k=0;k<3;k++){
+      base+=rect(37+83*k,23+54*j,83,54,i===0?'#d9e0e9':palette[(j+k)%2],ink,'stroke-width="2"');
+    }
+    const tile=(x,y,fill)=>rect(x,y,83,54,fill,ink,'stroke-width="2"');
+    const edge=tile(79,44,'none');
+    const over=i===2, both=i===3;
+    let layer=over?tile(353,63,'#c4cfdc'):tile(79,44,i===0?'#d3dbe5':both?'#ffb15f96':gold);
+    layer+=over?mark(395,90,'上层',ink):'';
+    const shift='transform="translate(14 0) skewX(9)"';
+    if(i===1||both){
+      layer+=trace([79,44],[162,44])+trace([79,44],[79,98]);
+      layer+=point([79,77],orange)+point([120,44],orange);
+    }
+    if(i===2)base+=edge.replace('stroke="'+ink+'"','stroke="'+orange+'" '+dash);
+    if(both)layer+=line(120,44,120,98,orange,3,dash)+line(79,77,162,77,orange,3,dash);
+    const keys=['edge','raise','return','raise'];
+    if(!trial&&over)layer=slide(layer,-274,-19);
+    if(!trial&&both)layer=slide(layer,274,19);
+    const front=trial?press(layer,keys[i]):peek(layer,over?'移开的板和下面的板一样大。':'对照左侧和上方，两条边都在这块板前停住。');
+    let body=group(base+front,shift)+near(184,201,'原图左上角的局部示意');
+    if(i!==2)body+=line(188,72,333,54,orange,2,'pointer-events="none"');
+    body+=mark(403,i===2?35:52,['检查接缝','线断在板边','移开的板','两层相叠'][i],i?orange:ink);
+    if(trial)body+=chip(403,155,['描出前板','移开前板','盖回去','再移开'][i],keys[i]);
+    else body+=near(405,153,['哪条线断了？','下方有什么？','下面也有板','虚线在下面'][i],green);
+    return svg(body);
+  }
+  register('74-02',()=>({
+    steps:[
+      {say:'看左上方。灰色铺得满满的，有没有一块压着另一块？',next:'描出前面这块'},
+      {say:'两条线碰到前面这块板就断了。想象把它移开，看看下面。',next:'移开前板'},
+      {say:'沿着断开的边往里画，看看前板可能盖住了哪里。虚线框里是我们补画的部分。',next:'半透明地盖回'},
+      {say:'透过上层还能看到下层的边，同一个地方叠了两层。图②有重叠，画“×”。'}
+    ],
+    draw:i=>shingles(i),
+    start:0,test:['edge','raise','return'],
+    move(s,k){return k==='edge'&&s===0?1:k==='raise'&&(s===1||s===3)?2:k==='return'&&s===2?3:s;},
+    trial(s){return {svg:shingles(s,true),hint:[
+      '试着点左上方挡住接缝的那块板，沿边看一圈。','两个圆点处的线都断了。点这块板移开它。',
+      '下面还有板。点移开的板，半透明地盖回原处。','虚线是下层板的边。上面又铺了一块，原图有重叠。'
+    ][s]};}
+  }));
+
+  // ③ 三角形的斜边是拼缝。成对拼成一个方格，逐行铺满，再换同一格的斜线复查。
+  function grid(level,trial=false){
+    const full=level>=3, flipped=level===4;
+    let body='';
+    for(let r=0;r<3;r++)for(let c=0;c<5;c++){
+      const x=41+c*52,y=29+r*52;
+      const active=r===1&&c===2;
+      const show=full||(r===1&&level>=2)||active;
+      const [a,b,d,e]=[[x,y],[x+52,y],[x+52,y+52],[x,y+52]];
+      const split=flipped&&active;
+      const one=split?[a,b,d]:[a,b,e], two=split?[a,d,e]:[b,d,e];
+      if(show){
+        let block=poly(one,sea)+poly(two,level===0&&trial?gold:chalk,ink,level===0&&trial?dash:'');
+        if(active&&level>0)block+=rect(x,y,52,52,'none',orange,'stroke-width="4"');
+        if(active&&full&&trial)block=press(block,'flip');
+        if(!trial&&level===2&&!active)block=place(block,Math.abs(c-2)-1);
+        if(!trial&&level===3&&r!==1)block=place(block,c);
+        body+=block;
+      } else body+=rect(x,y,52,52,'#eef5fc','#7994b5',dash);
+      if(trial&&level===1&&r===1&&c!==2)body+=plus(x+26,y+26,'row');
+    }
+    if(trial&&level===0)body+=press(dot(182,118,14,blue)+mark(182,118,'＋',chalk,20)+dot(182,118,24,'transparent'),'mate');
+    if(trial&&level===2)body+=plus(171,55,'all')+plus(171,159,'all');
+    let prompt=['试拼一格','一个正方形','一排 5 格','共 3 排','换了对角线'][level];
+    if(!trial&&level===0){
+      body=gridBody()+ring(171,107,42);
+      prompt='看圈里的两片';
+    }
+    function gridBody(){
+      return seq(15,k=>local(41+k%5*52,29+Math.floor(k/5)*52,
+        poly('0,0 52,0 0,52',sea)+poly('52,0 52,52 0,52',chalk)));
+    }
+    body+=mark(404,65,prompt,level?green:ink);
+    if(trial)body+=chip(404,137,['补白色三角','铺满这排','补齐两排','换条斜线','换回原样'][level],['mate','row','all','flip','flip'][level],150);
+    else if(level===0)body+=peek(local(377,108,poly('0,0 54,0 0,54',sea)+poly('54,0 54,54 0,54',chalk)),'蓝白两片共用一条斜边。');
+    else body+=near(404,134,['','两条斜边重合','方格边贴着边','上下也没有缝'][level]);
+    return svg(body);
+  }
+  register('74-03',()=>({
+    steps:[
+      {say:'每个方格里有哪些三角形？把圈里的两片单独拿出来。',next:'拼成一个方格'},
+      {say:'蓝白两片沿斜边贴在一起，刚好拼成一个正方形。',next:'把方格排成一行'},
+      {say:'一行里，左边方格的右边正好贴住下一个方格的左边。',next:'接上另两行'},
+      {say:'行和行也能这样紧贴着排下去，没有空隙或重叠。图③是密铺，画“√”。'}
+    ],
+    draw:i=>grid(i),
+    start:0,test:['mate','row','all','flip'],
+    move(s,k){return ['mate','row','all','flip','flip'][s]===k?(s===4?3:s+1):s;},
+    trial(s){return {svg:grid(s,true),hint:[
+      '先点中间的“＋”，把白色三角形拼到蓝色三角形旁。','斜边贴齐了。点旁边的空格，把这一排铺满。',
+      '沿着上边或下边再接两排，看看行与行之间。','已经铺满。点橙框，换个方向拼其中一格。','斜线换了，方格外边没动，仍旧严丝合缝。'
+    ][s]};}
+  }));
+
+  // ④ 与①的白砖对比。相邻两列之间的菱形白处是底板。换底色，局部试补，查其余漏处。
+  function holes(stage,trial=false){
+    const board=stage>0?'#ffcc75':chalk;
+    const aimed=stage===2;
+    let body=rect(23,11,272,181,board,ink,'rx="3"');
+    const diamonds=[];
+    for(let j=0;j<3;j++)for(let k=0;k<6;k++){
+      const x=46+40*k+20*(j%2),y=46+55*j;
+      const p=[[0,-34],[20,-21],[14,0],[-14,0],[-20,-21]];
+      body+=local(x,y,poly(p,sky)+poly(p.map(([u,v])=>[u,-v]),sea));
+      if(k!==5)diamonds.push([x+20,y]);
+    }
+    const selected=[166,101];
+    const hole=(x,y,t=1)=>[[0,-21],[6,0],[0,21],[-6,0]].map(p=>add([x,y],scale(p,t)));
+    if(aimed)body+=poly(hole(...selected),mint,green,pop);
+    if(stage===3)body+=diamonds.map(p=>poly(hole(...p),gold,orange,pop)).join('');
+    body+=line(198,91,348,66,orange,2,'pointer-events="none"')+ring(...selected,30);
+    const inset=rect(351,12,112,107,aimed?mint:board,orange,'rx="8"')+
+      poly('351,12 407,12 392,65 407,119 351,119',sky)+poly('463,12 407,12 422,65 407,119 463,119',sky)+
+      line(351,65,392,65,ink)+line(422,65,463,65,ink);
+    const key=['board','patch','take','board'][stage];
+    if(trial){
+      body=press(body,key)+press(inset,key)+chip(407,159,['换块底板','试补一块','拿走补片','换回白底'][stage],key);
+    }else body+=peek(inset,'放大看，左右两列只在尖角碰到。')+near(407,156,stage===0?'放大里面一处':stage===1?'露出底色':'多处都露底',stage?orange:ink);
+    return svg(body);
+  }
+  register('74-04',()=>({
+    steps:[
+      {say:'看外沿里面的白色小菱形。它是拼片，还是两列之间的空隙？',next:'换成橙色底板'},
+      {say:'五边形没动，白色小菱形却露出底板的颜色。这里没铺到。',next:'找出同样的空隙'},
+      {say:'里面一排排都有空隙。单看图④的这种铺法，画“×”。'}
+    ],
+    draw:i=>holes([0,1,3][i]),
+    start:0,test:['board','patch','take'],
+    move(s,k){return k===['board','patch','take','board'][s]?(s===3?0:s+1):s;},
+    trial(s){return {svg:holes(s,true),hint:[
+      '点拼图，换一块橙色底板，看里面的小菱形变不变色。','小菱形露出了底板。点放大处，补一片菱形试试。',
+      '新添的菱形只补了一处，别处还露底。点补片拿走它。','原图没有这些补片，五边形之间留着一排排空隙。'
+    ][s]};}
+  }));
+
+  // 定义不只要求“盖住”。把叠放的砖搬到空缺，一次改变两处，用另一排验证可重复。
+  function definition(n,trial=false){
+    const x=65,y=43,w=61;
+    let body=rect(x,y,w*4,w*2,chalk,ink);
+    for(let j=0;j<2;j++)for(let i=0;i<4;i++){
+      if(i===2&&j===1)continue;
+      body+=rect(x+i*w,y+j*w,w,w,palette[(i+j)%2],ink,'stroke-width="2"');
+    }
+    const empty=rect(x+2*w,y+w,w,w,n>=2?gold:chalk,n>=2?ink:orange,'stroke-width="2" '+(n>=2?'':dash));
+    const a=n<2?x+22:x+122,b=n<2?y+16:y+61;
+    const tile=rect(a,b,w,w,gold,ink,'stroke-width="2"')+(n===1?line(x+w,b,x+w,b+w,orange,3,dash)+line(a,y+w,a+w,y+w,orange,3,dash):'');
+    body+=empty;
+    if(n===3)body+=group(seq(2,j=>rect(x+4*w,y+j*w,w,w,palette[j],ink,'stroke-width="2"')),pop);
+    if(trial){
+      const key=['see','fit','more','swap'][n];
+      body+=press(tile,key);
+      if(n===1)body+=plus(x+2.5*w,y+1.5*w,key);
+      if(n===2)body+=plus(x+4.5*w,y+1*w,key);
+      body+=chip(440,107,['看下面','移入空位','向右铺','再叠放'][n],key,110);
+    }else{
+      body+=peek(n===2?slide(tile,-100,-45):tile,n>=2?'橙色砖刚好占一个空位。':'把多铺的这块移到少铺的地方。');
+      if(n===1)body+=ring(x+2.5*w,y+1.5*w,35);
+      if(n===2)body+=trace([x+2*w,y+w],[x+3*w,y+w]);
+      body+=mark(439,104,['两处问题','有叠有空','一处一层','继续铺'][n],n<2?orange:green);
+    }
+    return svg(body);
+  }
+  register('74-05',()=>({
+    steps:[
+      {say:'看这个例子，橙色砖放得合适吗？看它下面，也看看右下方。',next:'透过橙砖看'},
+      {say:'左上有地方铺了两层，叫重叠。右下有地方一层也没铺，叫空隙。',next:'移到空位里'},
+      {say:'把多铺的移到少铺的地方，每处恰好铺一层。能继续铺吗？',next:'再拼一列'},
+      {say:'照这样铺满整个平面，既没有重叠也没有空隙，就叫“密铺”。',math:'填“密铺”'}
+    ],
+    draw:i=>definition(i),
+    start:0,test:['see','fit','more'],
+    move(s,k){return k===['see','fit','more','swap'][s]?(s+1)%4:s;},
+    trial(s){return {svg:definition(s,true),hint:[
+      '检查每处铺了几层。点橙色砖，看它下面藏着什么。','虚线下面已经有砖了。点空位，把多出的砖移过去。',
+      '现在每处只铺一层。点右边的“＋”，把这种铺法接下去。','按同样的办法铺满平面，既不重叠也没空隙，就是密铺。'
+    ][s]};}
+  }));
+
+  const count=mask=>mask.toString(2).replaceAll('0','').length;
+  const bits=n=>(1<<n)-1;
+  const center=ps=>scale(ps.reduce(add,[0,0]),1/ps.length);
+  const indices=n=>Array.from({length:n},(_,i)=>i);
+  function shape(n,r,a){
+    return indices(n).map(i=>polar(r,a-i*360/n));
+  }
+  function fromCorner(n,r,start){
+    const points=[[0,0]];
+    for(let j=0;j<n-1;j++)points.push(add(points[j],polar(r,start+j*360/n)));
+    return points;
+  }
+  function numbered(ps,ratio=.55){
+    return ps.map((p,i)=>mark(...along(center(ps),p,ratio),i+1,ink,18)).join('');
+  }
+  function fan(ps,split,origin=0){
+    const p=ps.slice(origin).concat(ps.slice(0,origin));
+    if(!split)return poly(ps,sky);
+    const triangles=seq(p.length-2,i=>poly([p[0],p[i+1],p[i+2]],palette[i]));
+    return triangles+seq(p.length-3,i=>trace(p[0],p[i+2]));
+  }
+  // 每块拼片都来自同一多边形旋转或平移。标号贴近拼接点；空位可任意顺序填入。
+  function patch(pieces,labels,mask,active,dist=37){
+    const all=bits(pieces.length);
+    let body=pieces.map((p,i)=>{
+      const on=mask&(1<<i), c=center(p);
+      let body=poly(p,on?palette[i%4]:'#fff',on?ink:'#6b89a7',on?'':dash);
+      if(on)body+=mark(...scale(c,dist/Math.hypot(...c)),labels[i],ink,19);
+      else if(active)body+=dot(...c,19,blue)+mark(...c,'＋',chalk,23);
+      if(active)return press(body,'piece'+i);
+      if(on&&pieces.length===4)body=place(body,i);
+      if(on&&pieces.length===6&&(mask===7||i>=3))body=place(body,i%3);
+      return on?peek(body,'这里拼入的是角 '+labels[i]+'。'):body;
+    }).join('');
+    body+=point([0,0]);
+    if(mask===all)body+=dot(0,0,17,'none','stroke="'+green+'" stroke-width="3" '+pop+' pointer-events="none"');
+    return body;
+  }
+  function align(s,k,n){
+    if(k==='rest'&&s>0)return bits(n);
+    const i=indices(n).find(i=>k==='piece'+i);
+    return i===undefined?s:s^(1<<i);
+  }
+  const finish=(s,n)=>s>0&&s<bits(n)?[['rest','补齐其余']]:[];
+
+  // 四边形有四个角，却不能假设每个都是直角。两种对角线都能切出两个三角形。
+  register('74-06',v=>{
+    const q=[[-96,-53],[-58,0],[0,0],[-9,-94]];
+    const halfTurn=mid2=>q.map(p=>add(mid2,scale(p,-1)));
+    const pieces=[q,halfTurn(q[3]),q.map(p=>add(p,scale(q[0],-1))),halfTurn(q[1])];
+    const unit=q.map(p=>add(scale(p,1.42),[182,171]));
+    function scene(mask,split,trial=false){
+      const labels=unit.map((p,i)=>mark(...add(p,[[-17,0],[-17,-1],[17,-1],[15,-4]][i]),i+1)).join('');
+      const source=fan(unit,split,v)+labels;
+      let body=trial?source:peek(source,'在同一个四边形里找齐 1、2、3、4 四个角。');
+      body+=near(115,198,split||trial?'分成 2 个三角形':'同一块拼片');
+      body+=local(350,107,patch(pieces,[3,4,1,2],mask,trial,34));
+      return svg(body);
+    }
+    return {
+      variants:['原题','换一条对角线'],
+      given:'同样的四边形，改连角 2 和角 4 的顶点。内角和是多少？四个角能围成一周吗？',
+      steps:[
+        {say:'看左边的四个角。用相同的拼片围住右边的黑点，会用到哪几个角？',next:'找齐四个角'},
+        {say:'四块相同的拼片，各送来一个不同编号的角。合起来正好是左边一块的四个角。',next:'沿对角线分开'},
+        {say:'一条对角线分出两个三角形，四个角合起来就是两个三角形的内角和。',math:'180° × 2 ＝ 360°',next:'把四块拼回去'},
+        {say:'四个角围成一周，沿边把相同拼片转半圈还能继续铺。四边形的内角和填 360°。',math:'∠1 ＋ ∠2 ＋ ∠3 ＋ ∠4 ＝ 360°'}
+      ],
+      draw:i=>scene([0,15,1,15][i],i>=2),
+      start:0,test:['piece0','piece1','piece2','piece3'],
+      move:(s,k)=>align(s,k,4),
+      trial(s){
+        return {svg:scene(s,true,true),hint:s===0?'点黑点周围的“＋”，把相同的四边形拼上去。':s===15?
+          '围着黑点正好各有角 1 至角 4。点任一块取走它，看看缺哪个角。':
+          '看已拼的角号，对照左图。再找少了的角，点空位补上。',
+          math:s===15?'180° × 2 ＝ 360°':'已拼 '+count(s)+' 个角',actions:finish(s,4)};
+      }
+    };
+  });
+
+  // 三角形只取一套角仅有半圈。三条边的向量和为零，绕边中点转半圈得到六片。
+  register('74-07',v=>{
+    const apex=v?61:36;
+    const rays=[[96,0],[apex,-77],[apex-96,-77],[-96,0],[-apex,77],[96-apex,77]];
+    const pieces=rays.map((a,i)=>[[0,0],a,rays[(i+1)%6]]);
+    const unit=[[32,158],[200,158],[32+apex*1.75,23.25]];
+    const labels=[1,3,2,1,3,2];
+    function scene(mask,trial=false){
+      let body=poly(unit,sky)+numbered(unit,.53);
+      body+=near(116,190,'三角形里的一套角');
+      let joining=patch(pieces,labels,mask,trial,39);
+      if(mask===7||mask===56)joining+=trace([-96,0],[96,0]);
+      if(mask===63)joining+=group(poly([[0,0],rays[0],rays[1],rays[2]],'none',green,'style="stroke-width:4"'),'pointer-events="none"');
+      return svg(body+local(350,108,joining));
+    }
+    return {
+      variants:['原题','顶点向右移'],
+      given:'三角形的顶点向右移，仍用相同的三角形拼。每种角各取 2 个，拼接处一共多少度？',
+      steps:[
+        {say:'左边的三个角合起来是 180°。把它们各取一次，能围住右边的黑点吗？',next:'先拼上半圈'},
+        {say:'上面各有一个角 1、角 2、角 3。两边连成一条直线，只铺了半圈。',math:'∠1 ＋ ∠2 ＋ ∠3 ＝ 180°',next:'再拼一套角'},
+        {say:'下面再来一套，正好围满一周。看绿框，两片还能拼成平行四边形，接着铺。填 360°。',math:'180° ＋ 180° ＝ 360°'}
+      ],
+      draw:i=>scene([0,7,63][i]),
+      start:0,test:indices(6).map(i=>'piece'+i),
+      move:(s,k)=>align(s,k,6),
+      trial(s){
+        const sets=[0,1,2].map(i=>count(s&((1<<i)|(1<<(i+3)))));
+        const half=sets.every(n=>n===1);
+        const hint=!s?'点“＋”拼三角形。试着先铺满黑点上半圈。':s===63?
+          '每种角都到了两次。绿框里的两片还拼成了一个平行四边形。':half?
+          '三种角各有一个，合计 180°。再添一套能围成一周吗？':
+          '看拼到黑点处的角号，点空位继续拼，点拼片可以取走。';
+        return {svg:scene(s,true),hint,math:s===63?'180° × 2 ＝ 360°':
+          [1,2,3].map(n=>'角 '+n+' 有 '+sets[n-1]+' 个').join('　'),actions:finish(s,6)};
+      }
+    };
+  });
+
+  // 正六边形区分整块的六个角与拼接处的三个角。先从一个顶点切成四个三角形，再围点计数。
+  register('74-08',()=>{
+    const hex=shape(6,78,240);
+    const pieces=indices(3).map(i=>fromCorner(6,52,120*i));
+    function scene(stage,mask,trial=false){
+      const labels=hex.map((p,i)=>mark(...add(p,[[-18,-6],[-15,0],[-18,-3],[18,-3],[15,0],[18,-6]][i]),i+1,ink,18)).join('');
+      let left=fan(hex,stage>=1)+labels;
+      if(stage>=2)left+=trace(hex[1],hex[0])+trace(hex[0],hex[5]);
+      const label=['6 个内角','4 个三角形','每个角 120°','每个角 120°'][stage];
+      let body=local(116,94,left)+near(116,199,label);
+      let right='';
+      for(let i=0;i<3;i++){
+        const on=mask&(1<<i),p=pieces[i],c=center(p);
+        let piece=poly(p,on?palette[i]:'#fff',on?ink:'#8399b1',on?'':dash);
+        if(on)piece+=mark(...c,'120°',ink,18);
+        if(trial&&!on&&stage>=2)piece+=dot(...c,20,blue)+mark(...c,'＋',chalk,23);
+        if(trial&&stage>=2)piece=press(piece,'piece'+i);
+        if(!trial&&on&&i>0)piece=place(piece,i-1);
+        right+=piece;
+      }
+      right+=point([0,0]);
+      if(mask===7)right+=dot(0,0,17,'none','stroke="'+green+'" stroke-width="3" '+pop);
+      body+=local(355,109,right);
+      if(trial&&stage<2){
+        const key=stage?'angle':'split';
+        body=press(local(116,94,left),key)+local(355,109,right)+chip(116,195,stage?'均分给 6 个角':'连对角线',key,179);
+      }
+      return svg(body);
+    }
+    return {
+      steps:[
+        {say:'看左边一整块正六边形。怎样利用三角形算出六个角的总度数？',next:'从同一顶点连线'},
+        {say:'从角 1 的顶点连到三个不相邻的顶点，分成了四个三角形。',math:'180° × 4 ＝ 720°',next:'求一个角'},
+        {say:'正六边形的六个角一样大。每块只拿一个角拼到黑点处。',math:'720° ÷ 6 ＝ 120°',next:'沿着边再拼两块'},
+        {say:'三块就围满，边也贴齐了，按蜂窝的样子还能继续铺。依次填 720、120、3、360。',math:'120° × 3 ＝ 360°'}
+      ],
+      draw:i=>scene(i,[0,0,1,7][i]),
+      start:0,test:['split','angle','piece0','piece2','piece1'],
+      move(s,k){
+        if(s<2)return k===(s===0?'split':'angle')?s+1:s;
+        return 2+align(s-2,k,3);
+      },
+      trial(state){
+        const mask=Math.max(0,state-2),s=Math.min(2,state)+count(mask);
+        return {svg:scene(Math.min(s,2),mask,true),hint:[
+          '点左边的正六边形，从角 1 的顶点连对角线。','数数分出几个三角形。点左图，把总度数平均分给六个角。',
+          '每块只用一个角围住黑点。点右边空位拼第一块。','一个角占了 120°。再拼一块，看看还剩多少。',
+          '还差 120°。点最后一个空位，看边能不能对齐。','三块的三个角刚好拼成一周。每一块本身仍有六个角。'
+        ][s],math:['','4 × 180° ＝ 720°','720° ÷ 6 ＝ 120°','120°','120° × 2 ＝ 240°','120° × 3 ＝ 360°'][s]};
+      }
+    };
+  });
+
+  // 全周必要条件。三只直角不动，只换最后的角，少 30° 与多 30° 都能在圆盘上找到。
+  function sector(a,b,r,fill,stroke=ink){
+    const A=polar(r,a),B=polar(r,b);
+    return '<path d="M0 0 L'+A+' A'+r+' '+r+' 0 0 1 '+B+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+  }
+  function wheel(angle,trial=false){
+    let disc=seq(3,i=>sector(i*90,i*90+90,94,palette[i])+
+      mark(...polar(55,45+i*90),'90°',ink,18));
+    disc+=sector(270,360,94,chalk);
+    if(angle){
+      disc+=sector(270,270+angle,94,'#74d4bb');
+      if(angle>90)disc+=sector(360,270+angle,94,'#ff9559',orange);
+      if(angle<90)disc+=sector(270+angle,360,94,'#fff0d7',orange);
+      disc+=mark(...polar(59,angle===60?300:315),angle+'°',ink,18);
+      if(angle!==90)disc+=mark(...polar(69,angle<90?345:15),'30°',orange,17);
+    }else disc+=mark(...polar(56,315),'？',blue,30);
+    disc+=point([0,0]);
+    const choose=[60,90,120].map((a,i)=>{
+      let opt=rect(-36,-33,72,79,a===angle?mint:chalk,a===angle?green:'#84a2c0','rx="11" stroke-width="2"');
+      opt+=local(0,5,sector(270-a/2,270+a/2,30,sea))+mark(0,27,a+'°',ink,18);
+      return local(278+83*i,97,trial?press(opt,'angle'+a):opt);
+    }).join('');
+    let body=local(127,110,disc)+choose+mark(360,37,trial?'点一个角，试着拼进去':'只换最后一个角');
+    if(angle)body+=mark(360,180,angle<90?'还差 30°':angle>90?'重叠 30°':'刚好一周',angle===90?green:orange);
+    return svg(body);
+  }
+  register('74-09',()=>({
+    steps:[
+      {say:'看这个例子。黑点周围已经有三个直角，再放一个角要满足什么条件？',next:'放进 60° 的角'},
+      {say:'还留着一道缝。围着黑点拼出的角太小了。',math:'270° ＋ 60° ＝ 330°',next:'换成 120° 的角'},
+      {say:'这次跨过了起始边，压住了旁边的角。要让两条边恰好碰到一起。',math:'270° ＋ 120° ＝ 390°',next:'换成 90° 的角'},
+      {say:'围在同一点的角得拼成一周，填 360°。判断能否密铺，还要看边能否接上并一直铺下去。',math:'270° ＋ 90° ＝ 360°'}
+    ],
+    draw:i=>wheel([0,60,120,90][i]),
+    start:0,test:['angle60','angle120','angle90'],
+    move(s,k){return [60,90,120].find(a=>'angle'+a===k)||s;},
+    trial(s){return {svg:wheel(s,true),hint:!s?'先看三个直角。点右边任意一个角试拼，观察两条边。':
+      s===60?'橙边中间还空着。换一个大些的角试试。':s===120?'橙色部分叠在第一个角上。换一个小些的角。':
+      '角正好围成一周。实际铺图还要看相邻的边能不能接下去。',math:s?'270° ＋ '+s+'° ＝ '+(270+s)+'°':''};}
+  }));
+
+  // 正五边形只试三块还不充分，第四块一放就会与第一块相叠。和正六边形作单变量对照。
+  register('74-10',v=>{
+    const n=v?6:5,name=v?'正六边形':'正五边形';
+    const angle=180*(n-2)/n,start=v?0:108;
+    const p=shape(n,81,v?240:90);
+    const pieces=indices(4).map(i=>fromCorner(n,54,start+i*angle));
+    function scene(stage,num,trial=false){
+      let left=fan(p,stage>0);
+      if(stage>=2)left+=trace(p[1],p[0])+trace(p[0],p[n-1]);
+      const edgeCase=stage===4&&!v;
+      if(edgeCase){
+        left=poly(fromCorner(5,54,180),sky)+poly(fromCorner(5,54,288),mint);
+        left+=line(-101,0,105,0,ink,3,dash)+sector(0,36,48,gold,orange)+point([0,0]);
+        left=peek(left,'直边旁要拼满 180°。一块只有 108°，两块却有 216°，多出 36°。');
+      }
+      let body=local(111,edgeCase?114:97,left);
+      let right='';
+      for(let i=0;i<num;i++){
+        const item=poly(pieces[i],i===3?'#f4895977':palette[i],i===3?orange:ink);
+        right+=!trial&&stage===3&&i>0?place(item,i-1):item;
+      }
+      if(num===3&&stage>1&&!v)right+=sector(72,108,53,'#ffdf9c',orange);
+      if(num===4){
+        right+=sector(108,180,51,'#fc9564',orange);
+        right+=mark(...polar(36,144),'72°',ink,17);
+      }
+      right+=point([0,0]);
+      if(trial){
+        if(num<(v?3:4)){
+          const spot=polar(46,start+num*angle+angle/2);
+          const ghost=poly(pieces[num],'#ffffff77',blue,dash)+dot(...spot,21,blue)+mark(...spot,'＋',chalk,27);
+          right+=press(ghost,'add');
+        }else{
+          right=press(right,'remove');
+        }
+      }
+      if(stage===0)body+=near(111,196,name);
+      else if(stage===1)body+=near(111,196,'分成 '+(n-2)+' 个三角形');
+      else body+=near(111,196,edgeCase?'108° × 2 ＞ 180°':'每个内角 '+angle+'°');
+      body+=local(353,110,right);
+      if(!trial&&num===3&&stage>=2&&!v)body+=mark(353,197,'差 36°',orange);
+      return svg(body);
+    }
+    const steps=[
+      {say:'把相同的'+name+'拼在一起，先算一算每个内角是多少度。',next:'从一个顶点分开'},
+      {say:'连好对角线，数出 '+(n-2)+' 个三角形。把它们的内角和加起来。',math:'180° × '+(n-2)+' ＝ '+(n-2)*180+'°',next:'平均分给每个角'},
+      {say:name+'的各个内角一样大。在黑点处，每添一块就添一个这样的角。',math:(n-2)*180+'° ÷ '+n+' ＝ '+angle+'°',next:'再添两块'}
+    ];
+    if(v)steps.push({say:'三个角正好拼满一周，相邻的边也贴齐。照蜂窝的样子接下去，正六边形能密铺。',math:'120° × 3 ＝ 360°'});
+    else steps.push(
+      {say:'三块还留着 36° 的缝。第四块的角比这条缝大，试着放进去。',math:'108° × 3 ＝ 324°',next:'试放第四块'},
+      {say:'右图第四块多出 72°。左图靠着直边拼，两块就超过 180°。相同的正五边形不能密铺。',math:'108° × 4 ＝ 432°'}
+    );
+    return {
+      variants:['原题','改用正六边形'],
+      given:'改用相同的正六边形，围着一个顶点拼。能密铺吗？为什么？',
+      steps,draw:i=>scene(i,[3,0,1,3,4][i]),
+      start:0,test:Array(v?3:4).fill('add'),
+      move(s,k){return k==='add'&&s<(v?3:4)?s+1:k==='remove'&&s?s-1:s;},
+      trial(s){
+        const done=s===(v?3:4);
+        const hint=!s?'点虚线里的“＋”，把一块'+name+'的角对准黑点。':
+          s===4?'重叠了 72°。点拼图拿掉第四块，对照三块时的空隙。':
+          s===3?v?'三个角拼满一周，三条接缝都对齐了。点拼图拿开一块。':
+          '还差 36°，够放下一块吗？点“＋”试一试。':
+          '黑点周围还差 '+(360-s*angle)+'°。点“＋”沿着边再拼一块。';
+        return {svg:scene(2,s,true),hint,math:s?angle+'° × '+s+' ＝ '+angle*s+'°':'',
+          actions:s>0&&!done?[['remove','取下一块']]:[]};
+      }
+    };
+  });
+
+  // 单独用每一种图形铺。梯形、三角形各转半圈成对拼，圆靠得再紧也有弧边空隙。
+  const options=['平行四边形','梯形','三角形','长方形','圆'];
+  const ids=['①','②','③','④','⑤'];
+  const outlines=[
+    [[-35,20],[-21,-20],[35,-20],[21,20]],
+    [[-36,20],[-22,-20],[12,-20],[36,20]],
+    [[-41,8],[8,18],[38,-20]],
+    [[-32,20],[-32,-20],[32,-20],[32,20]]
+  ];
+  function repeat(k){
+    if(k===4){
+      const r=27,h=r*Math.sqrt(3);
+      let circles=seq(2,j=>seq(4-j,i=>dot(26+j*r+2*i*r,32+j*h,r,j?mint:sky,'stroke="'+ink+'" stroke-width="2"')));
+      return circles+ring(107,32+h/3,16);
+    }
+    let base=outlines[k],second;
+    if(k===1||k===2){
+      const flip=add(base[base.length-2],base[base.length-1]);
+      second=base.map(p=>add(flip,scale(p,-1)));
+    }
+    const right=[[56,0],[106,0],[49,10],[64,0]][k],up=[[14,-40],[14,-40],[79,-28],[0,-40]][k];
+    const item=poly(base,sky)+(second?poly(second,mint):'');
+    const cols=k===1||k===2?2:3;
+    const origin=[[48,77],[37,77],[41,90],[42,77]][k];
+    const tiles=seq(2,r=>seq(cols,c=>local(...add(origin,add(scale(right,c),scale(up,r))),place(item,r*cols+c))));
+    return k===2?group(tiles,'transform="scale(.92) rotate(-11.535 0 98)"'):tiles;
+  }
+  function samples(which,seen,trial=false){
+    const row=seq(5,i=>{
+      const on=seen&(1<<i),active=i===which;
+      let tile=rect(-45,-4,90,73,active?sky:chalk,active?blue:'#91a9bd','rx="10" stroke-width="2"');
+      tile+=mark(-29,10,ids[i],ink,19);
+      if(on)tile+=mark(26,10,i===4?'×':'√',i===4?orange:green,21);
+      tile+=local(0,44,i===4?dot(0,0,19,sky,'stroke="'+ink+'" stroke-width="2"'):poly(outlines[i].map(p=>scale(p,.87)),i%2?mint:sky));
+      return local(59+100*i,10,trial?press(tile,'pick'+i):peek(tile,ids[i]+options[i]));
+    });
+    if(which<0)return svg(row+mark(260,147,trial?'用相同的拼片铺两行':'每次只用同一种拼片',blue));
+    let detail=repeat(which);
+    const labels=['边对边平移','转半圈再拼','转半圈再拼','一行行排齐','弧边留下空隙'];
+    return svg(row+local(44,97,group(detail,pop))+mark(389,128,ids[which]+options[which])+
+      near(389,171,labels[which],which===4?orange:green));
+  }
+  register('74-11',()=>({
+    steps:[
+      {say:'每次只用一种相同的图形。先找能沿着对边一行行排的图形。',next:'平移平行四边形'},
+      {say:'① 的两组对边分别平行且相等。沿边平移，再接一行，斜边也能贴齐。',next:'对齐长方形'},
+      {say:'④ 的长边贴长边，短边贴短边，也能一行行铺。梯形的两底不一样长，怎么办？',next:'转半圈拼梯形'},
+      {say:'把相同的梯形转半圈，沿腰拼到另一块旁边。两块合成平行四边形，就能接着铺。',next:'用两片三角形拼'},
+      {say:'同样，两个相同的三角形也能沿一条边拼成平行四边形，所以③也能铺。',next:'把圆靠紧'},
+      {say:'相同的圆只能在点上相碰，弯边之间留下空隙。⑤ 不能密铺。',math:'选①②③④'}
+    ],
+    draw:i=>samples([-1,0,3,1,2,4][i],[0,1,9,11,15,31][i]),
+    start:{which:-1,seen:0},test:['pick0','pick1','pick2','pick3','pick4'],
+    move(s,k){
+      const which=indices(5).find(i=>k==='pick'+i);
+      return which===undefined?s:{which,seen:s.seen|(1<<which)};
+    },
+    trial({which,seen}){
+      const notes=['平行四边形沿对边平移，旁边还能再接一排。','一正一倒的两个梯形合成平行四边形，长短底正好互补。',
+        '两片三角形先拼成平行四边形。看看绿片相对蓝片转了多少。','长方形对边相等，排好一行就能整行平移。',
+        '看圈里，三个圆两两相切，弧边之间还是空的。'];
+      return {svg:samples(which,seen,true),hint:which<0?'试着铺满地面。点任意一种图形，看看它能不能接下去。':
+        notes[which]+(seen===31?'':' 再点另一种。'),math:seen===31?'能密铺的有①②③④':'已试 '+count(seen)+' 种'};
+    }
+  }));
+}
+
+;
+'use strict';
+{
+  const navy='#173657',blue='#245bc2',green='#087466',rust='#ab4816',sky='#deebff',mint='#c6f1e4',gold='#ffe3b3';
+  const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const tap=(key,body,note='')=>group(body,key?'data-act="'+key+'"':note?'data-peek="'+note+'"':'');
+  const tag=(x,y,t,w=116,k='',bg=sky,c=navy,size=26,tip='')=>tap(k,
+    rect(x-w/2,y-26,w,52,k?blue:bg,'none','rx="12"')+txt(x,y,t,size,k?'#fff':c),tip);
+  const result=t=>group(txt(260,191,t,24,green),'class="pop"');
+  const under=(x,y,w,t,c=rust)=>line(x-w/2,y,x+w/2,y,c,3)+txt(x,y+20,t,19,c);
+  const op=(x,y,t)=>txt(x,y,t,29,navy);
+  const step=(say,next,math)=>({say,next,math});
+  const bit=(s,k,keys)=>keys.includes(k)?s^(1<<keys.indexOf(k)):s;
+  const play=(svg,hint,math='',actions=[])=>({svg,hint,math,actions});
+  const dec=n=>String(Number(n.toFixed(6)));
+  const take=(s,k)=>s<3?s|({a:1,b:2}[k]||0):s;
+
+  // 每个因数一位小数，积要缩回两位。用积小于 3.3 检查。
+  register('72-13',v=>{
+    const b=v?6:4,p=33*b,q=dec(p/100);
+    function show(s,active=false){
+      const x=s&1,y=s&2;
+      const a=tag(150,61,x?'33':'3.3',118,active&&!x?'a':'',sky,navy,30,'3.3 是 33 个十分之一')+under(150,99,100,x?'已乘 10':'一位小数');
+      const b1=tag(370,61,y?b:'0.'+b,118,active&&!y?'b':'',sky,navy,30,'0.'+b+' 是 '+b+' 个十分之一')+under(370,99,100,y?'已乘 10':'一位小数');
+      return svg(a+op(260,61,'×')+b1+(s===3?tag(260,179,p+' ÷ 100',184,active?'scale':'',gold,rust):s===7?result(p+' ÷ 100 ＝ '+q):txt(260,179,s?'还有一个因数没变':'把两个因数都变成整数',21,green)));
+    }
+    return {variants:['原题','改乘 0.6'],given:'3.3 × 0.'+b+' ＝',
+      steps:[step('两个因数都只有一位小数。把它们都变成整数，积会怎样？','先放大 3.3'),
+        step('3.3 乘 10 得 33。只改一个因数，积也跟着乘 10。','再放大另一个因数','3.3 × 10 ＝ 33'),
+        step('另一个因数也乘 10，积一共乘了 100。先算放大后的积。','把积缩回去','33 × '+b+' ＝ '+p),
+        step('要除以 100 才能得到原积。乘的数小于 1，结果确实小于 3.3。','', '3.3 × 0.'+b+' ＝ '+q)],
+      draw:i=>show([0,1,3,7][i]),start:0,
+      trial:s=>play(show(s,true),['点任一蓝色因数，试着把它变成整数。','再点另一个因数。两次放大会叠在一起吗？','再点 3.3，把它也放大。','点下方的算式，把两次放大抵消掉。'][s]||'两个因数各放大 10 倍，积就要缩小到现在的百分之一。',s===7?'原来的积是 '+q:s===3?'放大后的积是 '+p:''),
+      move:(s,k)=>k==='scale'&&s===3?7:take(s,k),test:['a','b','scale']};
+  });
+
+  // 30 中的 0 不能直接划掉。两次分组，交换次序检验。
+  register('72-14',v=>{
+    const a=v?7.2:5.4,q=dec(a/30),b=dec(a/3),c=dec(a/10);
+    function show(s,active=false){
+      const side=(x,k,t)=>tag(x,108,'÷ '+t,115,active&&s<3&&!(s&k)?String(k):'',s>=3||s&k?mint:sky,navy,26,'30 里有 3 个 10')+txt(x,151,s>=3||s&k?'已分过':'分成 '+t+' 份',18);
+      return svg(txt(260,32,s?a+' ÷ 30':a+' ÷（3 × 10）',30)+side(158,1,3)+side(362,2,10)+op(260,108,'和')+
+        (s?result(s===1?a+' ÷ 3 ＝ '+b:s===2?a+' ÷ 10 ＝ '+c:s===3?b+' ÷ 10 ＝ '+q:c+' ÷ 3 ＝ '+q):''));
+    }
+    return {variants:['原题','换成 7.2'],given:a+' ÷ 30 ＝',
+      steps:[step('30 可以拆成 3 × 10。平均分成 30 份，能不能分两次做？','先分成 3 份'),
+        step('先分成 3 大份，每大份有 '+b+'。还要把每份分成 10 小份。','每份再分成 10 份',a+' ÷ 3 ＝ '+b),
+        step('3 大份各有 10 小份，正好是 30 份。用 '+q+' × 30 能还原 '+a+'。','',b+' ÷ 10 ＝ '+q)],
+      draw:i=>show([0,1,3][i]),start:0,
+      trial:s=>play(show(s,true),s===0?'点「÷ 3」或「÷ 10」，选一次怎么分。':s<3?'再点另一张蓝卡，分完剩下的一次。':'两次都分完了。重置后换个顺序，比较最后的商。',s>=3?a+' ÷ 30 ＝ '+q:''),
+      move:(s,k)=>s===2&&k==='1'?4:s>=3?s:['1','2'].includes(k)?s|Number(k):s,test:['1','2']};
+  });
+
+  // 保留 7 个一和十分位上的 0。每点一片只减 0.01，最后加回去验算。
+  register('72-15',v=>{
+    const n=v?4:6,q=dec(7.06-n/100);
+    const count=s=>s.toString(2).replaceAll('0','').length;
+    function show(s,active=false,initial=false){
+      const a=tag(101,96,'7',94,'',sky,navy,42,'这 7 个一不动')+txt(101,34,'个位')+op(167,111,'.')+tag(224,96,'0',72,'',sky,navy,42)+txt(224,34,'十分位')+txt(386,34,'百分位');
+      const dots=seq(6,i=>{
+        const x=330+i%3*56,y=75+Math.floor(i/3)*51,off=s&(1<<i);
+        return tap(active&&(off||count(s)<n)?String(i):'',dot(x,y,23,off?'#e1e7ef':active&&count(s)<n?blue:gold)+txt(x,y,'1',20,off?navy:active&&count(s)<n?'white':rust)+(off?line(x-14,y+14,x+14,y-14,rust,3):''),'一片就是 0.01');
+      });
+      return svg(a+dots+(initial?txt(260,187,'小数点对齐，减去的是哪一位？',21):result(count(s)===n?'还剩 '+q:'已去掉 '+count(s)+' 个百分之一')));
+    }
+    return {variants:['原题','只减 0.04'],given:'7.06 − 0.04 ＝',
+      steps:[step('把 7.06 拆成 7 个一和 6 个百分之一。要去掉的是哪一部分？','划去一个百分之一'),
+        step('0.0'+n+' 里面有 '+n+' 个百分之一。先划掉 1 个，个位和十分位都不动。','划完剩下的 '+(n-1)+' 个','0.0'+n+' ＝ '+n+' × 0.01'),
+        step('百分位还剩 '+(6-n)+'。加回 0.0'+n+'，正好又是 7.06。','', '7.06 − 0.0'+n+' ＝ '+q)],
+      draw:i=>show([0,1,(1<<n)-1][i],false,i===0),start:0,
+      trial:s=>play(show(s,true),count(s)===n?'看还剩多少。点划掉的片，可以把它放回去。':'点右边的小圆片，每次去掉 0.01。要去掉 '+n+' 片。',count(s)===n?'7.06 − 0.0'+n+' ＝ '+q:'',count(s)&&count(s)<n?[['all','帮我划完']]:[]),
+      move:(s,k)=>k==='all'?[0,1,2,3,4,5].reduce((a,i)=>count(a)<n?a|(1<<i):a,s):/^[0-5]$/.test(k)&&(count(s)<n||s&(1<<k))?s^(1<<k):s,
+      test:Array.from({length:n},(_,i)=>String(i))};
+  });
+
+  // 连除要合并除数。乘回去验算。
+  register('72-16',v=>{
+    const a=v?6.8:4.52,q=dec(a/10);
+    function show(s,t=false){
+      const top=tag(88,53,a,109)+op(169,53,'÷')+tag(243,53,25,94,t&&!(s&1)?'a':'',s&1?gold:sky)+op(321,53,'÷')+tag(409,53,'0.4',108,t&&!(s&2)?'b':'',s&2?gold:sky);
+      return svg(top+(s>=3?line(190,92,465,92,rust,3)+tag(327,131,'25 × 0.4',182,t&&s===3?'join':'',mint,green,25,'验算时，两个除数都要乘回来'):txt(260,139,s?'另一个除数在哪儿？':'有两个除号，找出它们后面的数',21))+(s===7?result(a+' ÷ 10 ＝ '+q):''));
+    }
+
+    return {variants:['原题','换成 6.8'],given:a+' ÷ 25 ÷ 0.4 ＝',
+      steps:[step('连续除两次。倒过来验算，最后的商先乘几，再乘几？','找出第一个除数'),
+        step('第一次除以 25。要从这一步的商回到原数，就要乘回 25。','圈出另一个除数'),
+        step('最后的商先乘回 0.4，再乘回 25，所以可以一次除以它们的积。','把两个除数合起来','25 × 0.4 ＝ 10'),
+        step('除以 10，小数点向左移一位。乘回 10，正好是 '+a+'。','',a+' ÷ 10 ＝ '+q)],
+      draw:i=>show([0,1,3,7][i]),start:0,
+      trial:s=>play(show(s,true),s<3?'点两个除数，把它们圈在一起。':s===3?'点下面的乘法，两个除数能合成几？':'检查一下，商乘回 0.4 和 25，能还原被除数吗？',s===7?q+' × 0.4 × 25 ＝ '+a:''),
+      move:(s,k)=>k==='join'&&s===3?7:take(s,k),test:['b','a','join']};
+  });
+  // 残题只推算每个 1 里有多少个 0.05，示例不当作原数。
+  register('73-07',v=>{
+    const n=[20,5,9][v],a=v?dec(n*.05):'1';
+    function show(s,active=false){
+      const grid=seq(n,i=>{
+        const x=260-Math.min(10,n)*22.5+i%10*45,y=65+Math.floor(i/10)*45;
+        return tap(active?String(i):'',rect(x,y,42,42,i<s?mint:active?blue:sky,'white','rx="7"')+txt(x+21,y+21,i<s?i+1:'',19,green),'每格是 0.05');
+      });
+      return svg(txt(260,29,(v?'示例 '+a:'先看 1')+'　每格 0.05',24)+grid+result(s===n?(v?a+' ÷ 0.05 ＝ '+n:'□ ÷ 0.05 ＝ □ × 20'):s?'已数 '+s+' 格，合计 '+dec(.05*s):'这些小格合起来是 '+a));
+    }
+
+    return {variants:['缺数原题','示例 0.25','示例 0.45'],given:'自拟示例　'+a+' ÷ 0.05 ＝',
+      steps:[step(v?'这是自拟示例。看看 '+a+' 里有多少个 0.05。':'被除数没拍全，先保留方框。每个 1 里有多少个 0.05？','取出一小格'),
+        step('0.05 是 5 个百分之一。把两个数都乘 100，商不变。','给小格编号',a+' ÷ 0.05 ＝ '+(n*5)+' ÷ 5'),
+        step(v?'示例的商是 '+n+'，乘回 0.05 得 '+a+'。原题的被除数仍需核对。':'每个 1 里有 20 个 0.05。除以 0.05 就是乘 20。缺少被除数，无法确定原题的商。','',v?a+' ÷ 0.05 ＝ '+n:'□ ÷ 0.05 ＝ □ × 20')],
+      draw:i=>show([0,1,n][i]),start:0,
+      trial:s=>play(show(s,true),s===n?(v?'这是示例的商，不能填回缺数的原题。':'1 里有 20 格。选一个示例，再换个数试试。'):'点任意一格，数到这里。每多一格就多 0.05。',s===n?'0.05 × '+n+' ＝ '+a:'',s>0&&s<n?[['all','帮我数完']]:[]),
+      move:(s,k)=>k==='all'?n:Number.isInteger(+k)&&+k>=0&&+k<n?+k+1:s,test:['0','2','all']};
+  });
+
+  // 1.5 倍包含一整份和半份。两条带共用同一刻度。
+  register('73-08',v=>{
+    const a=v?300:500,q=a*1.5;
+    function show(s,t=false){
+      const bar=(y,len,k,on,label,value)=>tap(t?k:'',rect(88,y,len,49,on?mint:t?blue:sky,'none','rx="9"')+txt(88+len/2,y+24,on?value:label,24,on?green:t?'white':navy),label);
+      return svg(txt(260,28,'1.5 ＝ 1 ＋ 0.5',25)+bar(58,344,'whole',s&1,'一整份',a)+bar(116,172,'half',s&2,'半份',a/2)+line(260,49,260,64,rust,3)+line(260,101,260,166,rust,2,'stroke-dasharray="4 5"')+(s===3?result(a+' ＋ '+a/2+' ＝ '+q):''));
+    }
+    return {variants:['原题','改乘 300'],given:'1.5 × 300 ＝',
+      steps:[step('把 1.5 拆成 1 和 0.5。想想看，'+a+' 的一半有多少？','看一整份'),
+        step('上面的长条是一整份。虚线把这一份分成相等的两半。','再加半份','1 × '+a+' ＝ '+a),
+        step('半份是 '+a/2+'，加起来是 '+q+'。从结果中去掉半份，正好剩一整份。','', '1.5 × '+a+' ＝ '+q)],
+      draw:i=>show([0,1,3][i]),start:0,
+      trial:s=>play(show(s,true),s===3?'点半份把它拿走，积少了多少？':'点长条，把一整份和半份合在一起，看看一共是多少。',s?'已取 '+((s&1?a:0)+(s&2?a/2:0)):''),
+      move:(s,k)=>bit(s,k,['whole','half']),test:['half','whole']};
+  });
+
+  // 只移除数会破坏等值关系。故意允许单边移动，提示两数要同步。
+  register('73-09',v=>{
+    const a=v?2.32:1.52,b=dec(a*10),q=dec(a/.8);
+    function show(s,t=false){
+      const number=(x,k,a,b,f)=>tag(x,109,f?b:a,146,t?k:'',f?mint:sky,navy,32,'两个数要同时乘 10')+txt(x,57,f?'已乘 10':'原数',20,f?green:navy);
+      return svg(number(145,'p',a,b,s&1)+op(260,109,'÷')+number(375,'d','0.8',8,s&2)+(s===3?result(b+' ÷ 8 ＝ '+q):s?txt(260,177,'只变一个数，商也变了！',23,rust):''));
+    }
+    return {variants:['原题','换成 2.32'],given:'2.32 ÷ 0.8 ＝',
+      steps:[step('怎样让除数 0.8 变成整数，同时保持商不变？','只把除数乘 10'),
+        step('只把 0.8 变成 8，每份变大了，能分出的份数就变少了。','被除数也乘 10'),
+        step('两个数同时乘 10，商才不变。用 '+q+' × 0.8 还原，正好是 '+a+'。','',b+' ÷ 8 ＝ '+q)],
+      draw:i=>show([0,2,3][i]),start:0,
+      trial:s=>play(show(s,true),s===0?'点一个数，把它的小数点向右移一位。':s===3?'两个数一起乘 10，商保持不变。点一个数让它回去，再比较。':'试着让另一个数也乘 10。',s===1?'现在的商是原来的 10 倍':s===2?'现在的商是原来的十分之一':s===3?a+' ÷ 0.8 ＝ '+q:''),
+      move:(s,k)=>bit(s,k,['p','d']),test:['d','p']};
+  });
+  // 同级从左往右。允许先点乘号，保留误加括号的式子作反例。
+  register('73-10',v=>{
+    const a=v?0.5:0.2,q=dec(12*a);
+    function show(s,t=false){
+      const start=op(73,57,'4.8')+tag(166,57,'÷',67,t&&s<1?'div':'',s===-1?sky:mint)+op(260,57,'0.4')+tag(354,57,'×',67,t&&s<1?'mul':'',s===-1?gold:sky)+op(447,57,a);
+      return svg(start+(s===-1?under(354,91,250,'误加了括号')+txt(260,177,'4.8 ÷（0.4 × '+a+'）',25,rust):s>0?under(165,91,248,'先算除法',green)+tag(260,176,'12 × '+a+(s===2?' ＝ '+q:''),240,t&&s===1?'finish':'',mint,green):''));
+    }
+    return {variants:['原题','最后乘 0.5'],given:'4.8 ÷ 0.4 × 0.5 ＝',
+      steps:[step('乘法和除法的顺序一样靠前。这里没有括号，从哪边算起？','先算左边的除法'),
+        step('4.8 和 0.4 同时乘 10，就得到 48 ÷ 4。右边的乘法先照写。','再乘 '+a,'48 ÷ 4 ＝ 12'),
+        step('用 12 乘 '+a+'，积应该比 12 小。把结果除以 '+a+' 就能回到 12。','', '12 × '+a+' ＝ '+q)],
+      draw:i=>show(i),start:0,
+      trial:s=>play(show(s,true),s===0?'点你想先算的运算符。':s===-1?'先乘会把整个括号变成除数。原式没有括号，点除号看一看。':s===1?'第一步得 12。点下方乘法，算完剩下的部分。':'从左到右算，右边的乘号一直保留。',s===2?'12 × '+a+' ＝ '+q:''),
+      move:(s,k)=>k==='div'&&s<1?1:k==='mul'&&s===0?-1:k==='finish'&&s===1?2:s,test:['mul','div','finish']};
+  });
+
+  // 连续进位。点哪一列就归并哪一位，进位随之移到左列。
+  register('74-12',v=>{
+    const a=v?2:1,q=a+6;
+    function show(s,t=false){
+      const cols=seq(3,i=>{
+        const x=154+i*106,done=s>=3-i,carry=i<2&&s>=2-i;
+        const hit=t&&!done&&s===2-i;
+        return tap(hit?'add':'',rect(x-42,11,84,192,hit?sky:done?mint:'#fff',hit?blue:'#b4c6d9','rx="11"')+
+          txt(x,33,['个位','十分位','百分位'][i],19)+txt(x,79,[a,3,2][i],30)+txt(x,121,[5,6,8][i],30)+
+          (carry?group(txt(x+26,58,'1',21,rust),'class="pop"'):'')+txt(x,175,done?[q,0,0][i]:hit?'点这里':'',hit?19:30,hit?blue:green),'这一列的数字表示相同的计数单位');
+      });
+      return svg(cols+op(75,120,'＋')+line(70,148,424,148,navy,3)+[89,131,185].map(y=>dot(207,y,4,y===185?green:navy)).join(''));
+    }
+    const steps=[step('小数点排成一列，相同数位就对齐了。从最右边算起。','合并百分位'),
+      step('10 个百分之一换成 1 个十分之一，百分位写 0，向左进 1。','把进位加进来','2 ＋ 8 ＝ 10'),
+      step('别漏掉刚进来的 1。又凑成 10 个十分之一，向个位进 1。','合并个位','3 ＋ 6 ＋ 1 ＝ 10'),
+      step('个位也要加上进位。末尾两个 0 都可以省掉。','',a+'.32 ＋ 5.68 ＝ '+q)];
+    return {variants:['原题','改为 2.32'],given:'2.32 ＋ 5.68 ＝',steps,draw:i=>show(i),start:0,
+      trial:s=>play(show(s,true),['点百分位。2 和 8 合在一起能换成什么？','点十分位，别漏了右上角的小 1。','点个位，把新进来的 1 也加上。','看直式，两次进位让小数部分凑成了一个整的 1。'][s],steps[s].math),
+      move:(s,k)=>k==='add'&&s<3?s+1:s,test:['add','add','add']};
+  });
+
+  // 4 个 2.5 是 10。任意圈一排，对比一共能圈几排。
+  register('74-13',v=>{
+    const n=v?3:4,all=(1<<n)-1;
+    const count=s=>s.toString(2).replaceAll('0','').length;
+    function show(s,t=false){
+      const row=seq(n,j=>{
+        const y=34+(4-n)*20+j*42,on=s&(1<<j);
+        return tap(t?String(j):'',rect(64,y-19,392,38,on?mint:t?sky:'#fff',on?green:t?blue:'#bed1e9','rx="10"')+seq(4,k=>txt(112+68*k,y,'2.5',21,on?green:navy))+txt(405,y,on?'＝ 10':t?'圈一排':'',18,on?green:blue),'一排有 4 个 2.5');
+      });
+      return svg(row+txt(260,201,s?'圈了 '+count(s)+' 排，共 '+count(s)*10:'每排有 4 个 2.5',19,green));
+    }
+    return {variants:['原题','改乘 12'],given:'2.5 × 12 ＝',
+      steps:[step('把 '+(4*n)+' 个 2.5 每 4 个排成一排。为什么这样排？','先圈一排'),
+        step('两个 2.5 是 5，四个就凑成 10。剩下的也能这样凑。','圈出所有整十','2.5 × 4 ＝ 10'),
+        step((n*4)+' 里面有 '+n+' 个 4，一共是 '+n+' 个 10。','', '2.5 × '+n*4+' ＝ 10 × '+n+' ＝ '+n*10)],
+      draw:i=>show([0,1,all][i]),start:0,
+      trial:s=>play(show(s,true),s===all?'把一排松开，积里少了几个 2.5？':'点任意一排，把这一排的 4 个数圈在一起。',s?'4 × '+count(s)+' ＝ '+4*count(s)+'（个）':'',s&&s!==all?[['all','帮我圈完']]:[]),
+      move:(s,k)=>k==='all'?all:/^[0-3]$/.test(k)&&+k<n?s^(1<<k):s,test:Array.from({length:n},(_,i)=>String(i))};
+  });
+
+  // 对齐两种长度。连续放相同的 0.15，检验商比 1 大。
+  register('74-14',v=>{
+    const n=v?8:10,a=v?'1.2':'1.5';
+    function show(s,t=false){
+      const x=260-n*22;
+      return svg(line(x,52,520-x,52,navy,3)+line(x,42,x,63)+line(520-x,42,520-x,63)+txt(260,25,'总长 '+a,23)+
+        seq(n,i=>tap(t?String(i+1):'',rect(x+44*i,74,44,59,i<s?mint:t?sky:'white',i<s?green:blue,'rx="5"')+txt(x+44*i+22,104,i<s?i+1:t?'+':'',22,i<s?green:blue),'每段长 0.15'))+
+        line(x,145,x+44,145,rust,3)+txt(x+22,166,'0.15',19,rust)+(s?result('已铺 '+s+' 段，长 '+dec(s*.15)):''));
+    }
+    return {variants:['原题','换成 1.2'],given:'1.2 ÷ 0.15 ＝',
+      steps:[step('除数比 1 小。长 '+a+' 的一条线里，能放下几个 0.15？','先放一段'),
+        step('一段有 15 个百分之一。把总长也改用百分之一来数。','铺满整条线',a+' ＝ '+a+'0 ＝ '+(15*n)+' 个百分之一'),
+        step('看编号，一共放下 '+n+' 段。每段长 0.15，乘回去是 '+a+'。','', a+' ÷ 0.15 ＝ '+n*15+' ÷ 15 ＝ '+n)],
+      draw:i=>show([0,1,n][i]),start:0,
+      trial:s=>play(show(s,true),s===n?'每段都一样长，数到最后一个编号就是商。':'点格子，铺到你点的位置。看看还差多长。',s?'还差 '+dec(.15*(n-s)):'',s>0&&s<n?[['all','帮我铺满']]:[]),
+      move:(s,k)=>k==='all'?n:Number.isInteger(+k)&&+k>0&&+k<=n?+k:s,test:['1','5','all']};
+  });
+  // 连乘可以换顺序。任意两个因数都可配对，比较中间积。
+  register('74-15',v=>{
+    const c=v?6:4,nums=[.125,c,8];
+    function show(s,t=false){
+      const pair=nums.filter((_,i)=>s&(1<<i)),left=nums.find((_,i)=>!(s&(1<<i)));
+      const top=nums.map((a,i)=>tag(94+166*i,54,a,120,t?String(i):'',s&(1<<i)?gold:sky,navy,28,'连乘时可以交换因数的位置')+(s&(1<<i)?under(94+166*i,89,105,'已选'):'')).join('');
+      const eq=pair.length===2?pair[0]+' × '+pair[1]+' ＝ '+dec(pair[0]*pair[1]):'';
+      return svg(top+op(177,54,'×')+op(343,54,'×')+(eq?txt(260,143,eq,24,green):'')+(eq&&(t||s&8)?result(dec(pair[0]*pair[1])+' × '+left+' ＝ '+c):''));
+    }
+    return {variants:['原题','中间改乘 6'],given:'0.125 × 6 × 8 ＝',
+      steps:[step('三个数连乘，哪两个因数放在一起能凑成 1？','标出 0.125'),
+        step('0.125 是 125 个千分之一。要凑够 1000 个，需要几份？','把 8 和它配对'),
+        step('8 份正好有 1000 个千分之一。交换后两个因数，积不变。','乘上剩下的因数','0.125 × 8 ＝ 1'),
+        step('还剩中间的 '+c+'。一个数乘 1 仍等于它自己。','', '0.125 × '+c+' × 8 ＝ '+c)],
+      draw:i=>show([0,1,5,13][i]),start:0,
+      trial:s=>play(show(s,true),s===5?'这两个数正好凑成 1。再点一下可以取消配对。':[3,6].includes(s)?'这样也能算。换一对试试，哪一对能凑成 1？':'点两个因数，先把它们乘起来。再点已选的数可取消。'),
+      move:(s,k)=>/^[012]$/.test(k)?(!(s&(1<<k))&&[3,5,6].includes(s)?1<<k:s^(1<<k)):s,test:['0','2']};
+  });
+}
+
+;
+'use strict';
+{
+  const $=id=>document.getElementById(id);
+  const sheet=document.querySelector('.sheet'), nav=document.querySelector('nav');
+  const paths={
+    menu:'M3 5h18M3 12h18M3 19h18',cross:'M6 6l12 12M6 18 18 6',
+    book:'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14',
+    hand:'M9 13V4a1.75 1.75 0 0 1 3.5 0v7-2a1.6 1.6 0 0 1 3.2 0v2-1a1.6 1.6 0 0 1 3.2 0v2a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1q-3 0-5-2L3 13a2 2 0 0 1 3-2l3 3',
+    right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',
+    on:'M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q6 7 0 14',
+    off:'M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6',
+    photo:'M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM3 17l5-6 4 4 4-5 6 7M8 7h1',
+    bulb:'M9 17q0-2-2-4a6.8 6.8 0 1 1 10 0q-2 2-2 4ZM10 21h4M12 17v-6m-2-2 2 2 2-2',
+    expand:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',shrink:'M3 8h5V3m8 0v5h5M8 21v-5H3m13 5v-5h5',
+    restart:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+    replay:'M3 10a9 9 0 1 1 1 7m-1-7V5m0 5h5m2-1 5 3-5 3Z',
+    note:'M6 3h12q2 0 2 2v15H6q-2 0-2-2V5q0-2 2-2ZM8 8h8m-8 4h8m-8 4h5',
+    undo:'M9 5 3 11l6 6M3 11h10q7 0 8 8',redo:'M15 5l6 6-6 6m6-6H11q-7 0-8 8'
+  };
+  const icon=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+  for(const el of document.querySelectorAll('[data-icon]'))el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon));
+  for(const el of document.querySelectorAll('button[aria-label]'))el.title=el.ariaLabel;
+  let muted=false,ctx;
+  try{muted=localStorage.getItem('wb-muted')==='1'}catch{}
+  function soundControl(){
+    $('sound').innerHTML=icon(muted?'off':'on');
+    $('sound').title=$('sound').ariaLabel=muted?'打开音效':'静音';
+    $('sound').setAttribute('aria-pressed',String(muted));
+  }
+  function clickTone(){
+    if(muted||!window.AudioContext)return;
+    try{
+      ctx??=new AudioContext();
+      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+      const o=ctx.createOscillator(),a=ctx.createGain(),t=ctx.currentTime;
+      o.frequency.setValueAtTime(725,t);
+      o.frequency.exponentialRampToValueAtTime(320,t+.07);
+      a.gain.setValueAtTime(.043,t);a.gain.exponentialRampToValueAtTime(.0001,t+.078);
+      o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+.08);
+    }catch{}
+  }
+  $('sound').onclick=()=>{muted=!muted;try{localStorage.setItem('wb-muted',muted?'1':'0')}catch{} soundControl();clickTone()};
+  soundControl();
+
+  let index=-1,mode='learn',step=0,version=0,answer=false,page,question,learn,practice,past=[],future=[],state;
+  const pressed=(el,flag)=>el.setAttribute('aria-pressed',String(flag));
+  const show=(id,b)=>$(id).hidden=!b;
+  const indexOf=id=>questions.findIndex(q=>q.id===id);
+  const narrow=matchMedia('(max-width:900px)');
+  function menu(open){
+    document.body.classList.toggle('open',open);
+    show('shade',open);
+    $('menu').setAttribute('aria-expanded',String(open));
+    document.querySelector('main').inert=open;
+    if(open){list(question.page,true);$('closeMenu').focus()}
+  }
+  $('menu').onclick=()=>menu(true);
+  $('closeMenu').onclick=$('shade').onclick=()=>{menu(false);$('menu').focus()};
+  narrow.onchange=()=>menu(false);
+
+  function list(p,reveal=false){
+    if(page!==p){
+      page=p;
+      $('pages').innerHTML=[72,73,74].map(n=>`<button data-page="${n}">${n} 页</button>`).join('');
+      for(const el of $('pages').children){
+        pressed(el,+el.dataset.page===page);
+        el.onclick=()=>{list(+el.dataset.page);$('pages').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+      }
+      let prev='';
+      nav.innerHTML=questions.filter(q=>q.page===p).map(q=>{
+        let label=q.type;
+        if(p===74&&label!=='口算')label=q.no[0]==='1'?'观察图案':q.no[0]==='2'?'拼接处的角':'想一想';
+        const title=prev===label?'':`<p>${label}${label===q.type?'题':''}</p>`;
+        prev=label;
+        const no=q.no.replace('口算 ','').replace(' · ',' ').replace('我发现','小结').replace('图','').replace('（','.').replace('）','');
+        return title+`<button data-id="${q.id}" title="第 ${q.page} 页　${esc(q.no)}"><span>${esc(no)}</span>${esc(q.title)}${q.review?'<small>待核</small>':''}</button>`;
+      }).join('');
+      nav.scrollTop=0;
+    }
+    for(const el of nav.querySelectorAll('button')){
+      const current=el.dataset.id===question.id;
+      el.setAttribute('aria-current',String(current));
+      if(current&&reveal){
+        const r=el.getBoundingClientRect(), box=nav.getBoundingClientRect();
+        if(r.bottom>box.bottom||r.top<box.top)nav.scrollTop+=r.top-box.top-40;
+      }
+    }
+  }
+  nav.onclick=e=>{
+    const b=e.target.closest('[data-id]');if(!b)return;
+    menu(false);select(indexOf(b.dataset.id),mode);
+  };
+  function zoom(on){
+    sheet.classList.toggle('zoom',on);show('shrink',on);
+    document.querySelector('header').inert=document.querySelector('aside').inert=on;
+  }
+  $('expand').onclick=()=>{zoom(true);$('shrink').focus()};
+  $('shrink').onclick=()=>{zoom(false);$('expand').focus({preventScroll:true})};
+  function original(figure){
+    $('originalLabel').textContent=`第 ${question.page} 页　${question.no}${figure?' · 配图':' · 原题'}`;
+    $('original').querySelector('img').src=figure?question.fig:question.crop;
+    $('original').showModal();
+  }
+  $('figure').onclick=()=>original(true);
+  $('source').onclick=()=>original(false);
+  $('original').onclick=e=>{if(e.target===$('original'))$('original').close()};
+  $('close').onclick=()=>$('original').close();
+
+  const format=t=>esc(t).replace(/(\d+(?:\.\d+)?(?:\s?(?:c?m²?|dm²?|km|kg|°))?|□|AB)/g,'<b>$1</b>');
+  function heading(){
+    const q=question, changed=mode==='try'&&version!==0;
+    $('location').textContent=`第 ${q.page} 页　${q.no}`;
+    $('kind').textContent=q.type+'题';
+    $('condition').textContent=changed?'对照题':q.review?'待核对':'';
+    show('condition',changed||q.review);
+    const [stem,...choices]=changed?practice.given.split(/[　 ]?[A-D]\. /):[q.text,...(q.options||[])];
+    let text=format(stem);
+    if(choices.length)text+='<div class="opts">'+choices.map((o,i)=>`<span>${'ABCD'[i]}. ${esc(o)}</span>`).join('')+'</div>';
+    if(q.review&&!changed)text+='<div class="review">'+esc(q.review)+'</div>';
+    $('prompt').innerHTML=text;
+    show('figure',q.fig&&(!changed||practice.keepFig));
+    if(q.fig)$('figure').querySelector('img').src=q.fig;
+    $('ordinal').textContent=String(index+1).padStart(2,'0');
+    $('prev').disabled=index===0;$('next').disabled=index===questions.length-1;
+    document.title=q.page+' 页 '+q.no+' · '+q.title+' | 图解练习册';
+    pressed($('learn'),mode==='learn');pressed($('try'),mode==='try');
+    show('guide',mode==='learn');show('practice',mode==='try');
+    show('play',!answer);show('solution',answer);
+    const variants=learn.variants||[];
+    show('variations',variants.length>1);
+    $('variant').replaceChildren(...variants.map((t,i)=>new Option(t,i)));
+    $('variant').value=version;
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function paint(html){
+    show('observation',false);
+    const host=$('figureArea'), old=document.activeElement;
+    const lastKey=host.contains(old)?old.getAttribute('data-act'):null;
+    host.innerHTML=html;
+    if(reduced.matches)host.querySelector('svg').setCurrentTime(999);
+    for(const el of host.querySelectorAll('[data-act],[data-peek]')){
+      const key=el.dataset.act;
+      el.setAttribute('role','button');el.setAttribute('tabindex','0');
+      if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.dataset.peek||el.textContent.trim()||key);
+      if(key&&key===lastKey)el.focus({preventScroll:true});
+    }
+  }
+
+  function render(){
+    const studying=mode==='learn';
+    const t=studying?learn.steps[step]:practice.trial(state);
+    paint(studying?learn.draw(step):t.svg);
+    $('words').textContent=studying?t.say:t.hint;
+    $('math').textContent=t.math||'';
+    $('actions').innerHTML=(t.actions||[]).map(([k,s])=>`<button data-act="${esc(k)}">${esc(s)}</button>`).join('');
+    if(studying){
+      const n=learn.steps.length;
+      $('back').disabled=!step&&!index;
+      $('restart').disabled=step===0;
+      $('forward').innerHTML=esc(step===n-1?'试一试':t.next)+icon('right');
+      $('progress').textContent=`${step+1} / ${n}`;
+      const focused=$('dots').contains(document.activeElement);
+      $('dots').innerHTML=learn.steps.map((_,i)=>`<button class="${i<step?'done':''}" data-step="${i}" aria-current="${step===i}" aria-label="第 ${i+1} 步"></button>`).join('');
+      if(focused)$('dots').children[step].focus({preventScroll:true});
+    }else{
+      $('undo').disabled=!past.length;$('redo').disabled=!future.length;
+      $('reset').disabled=!past.length&&!future.length;
+    }
+  }
+  function update(){
+    $('returnHome').href='index.html#workbook/'+question.page;
+    const hash='#'+question.id+(mode==='try'?'/try':'');
+    if(location.hash!==hash)history.replaceState(null,'',hash);
+    heading();render();
+  }
+  function reset(v){
+    version=v;practice=lessons.get(question.id)(v);state=practice.start;past=[];future=[];
+  }
+  function select(n,target='learn',last=false){
+    if(!questions[n])return;
+    zoom(false);index=n;question=questions[n];answer=false;mode=target;
+    learn=lessons.get(question.id)(0);reset(0);
+    step=last?learn.steps.length-1:0;
+    list(question.page,true);update();window.scrollTo(0,0);
+  }
+  function route(){
+    const [id,m]=location.hash.slice(1).split('/');
+    select(Math.max(0,indexOf(id)),m==='try'?'try':'learn');
+  }
+  window.onhashchange=route;
+  function switchMode(m){
+    mode=m;answer=false;zoom(false);update();
+  }
+  $('learn').onclick=()=>switchMode('learn');
+  $('try').onclick=()=>switchMode('try');
+  $('prev').onclick=()=>select(index-1,mode);
+  $('next').onclick=()=>select(index+1,mode);
+  function go(n){
+    if(n<0){select(index-1,'learn',true);return}
+    if(n>=learn.steps.length){switchMode('try');return}
+    step=n;render();
+  }
+  $('forward').onclick=()=>go(step+1);
+  $('back').onclick=()=>go(step-1);
+  $('restart').onclick=()=>go(0);
+  $('replay').onclick=render;
+  $('dots').onclick=e=>{const b=e.target.closest('[data-step]');if(b)go(+b.dataset.step)};
+  function act(key){
+    const next=practice.move(state,key);
+    if(next===undefined||JSON.stringify(next)===JSON.stringify(state))return;
+    past.push(state);future=[];state=next;clickTone();render();
+  }
+  function operate(target){
+    const item=target.closest('[data-act],[data-peek]');
+    if(item?.dataset.act){if(mode==='try')act(item.dataset.act);return}
+    if(item?.dataset.peek){
+      const was=item.classList.contains('lit');
+      for(const el of $('figureArea').querySelectorAll('.lit'))el.classList.remove('lit');
+      item.classList.toggle('lit',!was);
+      $('observation').textContent=item.dataset.peek;show('observation',!was);return;
+    }
+    if(!$('observation').hidden){
+      show('observation',false);$('figureArea').querySelector('.lit')?.classList.remove('lit');return;
+    }
+    if(mode==='learn'&&step<learn.steps.length-1&&!sheet.classList.contains('zoom'))go(step+1);
+  }
+  $('paper').onclick=e=>{if(!e.target.closest('button'))operate(e.target)};
+  $('actions').onclick=e=>{if(e.target.closest('[data-act]'))operate(e.target)};
+  $('variant').onchange=()=>{
+    const v=Number($('variant').value);
+    if(!Number.isInteger(v)||!learn.variants?.[v]){$('variant').value=version;return}
+    reset(v);heading();render();
+  };
+  $('undo').onclick=()=>{if(past.length){future.push(state);state=past.pop();render()}};
+  $('redo').onclick=()=>{if(future.length){past.push(state);state=future.pop();render()}};
+  $('reset').onclick=()=>{reset(version);render()};
+  let returnY=0;
+  $('answer').onclick=()=>{
+    returnY=scrollY;answer=true;heading();
+    const el=$('reasoning');
+    el.innerHTML=practice.draw(practice.steps.length-1)+'<ol>'+practice.steps.map(t=>'<li>'+esc(t.say)+(t.math?'<strong>'+esc(t.math)+'</strong>':'')+'</li>').join('')+'</ol>';
+    el.querySelectorAll('[data-act],[data-peek]').forEach(n=>{n.removeAttribute('data-act');n.removeAttribute('data-peek')});
+    el.querySelector('svg').setCurrentTime(999);
+    el.scrollTop=0;window.scrollTo(0,0);$('return').focus({preventScroll:true});
+  };
+  $('return').onclick=()=>{answer=false;heading();window.scrollTo(0,returnY);$('answer').focus({preventScroll:true})};
+  window.addEventListener('keydown',e=>{
+    if($('original').open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='Escape'){
+      if(document.body.classList.contains('open'))$('closeMenu').click();
+      else if(sheet.classList.contains('zoom'))$('shrink').click();
+      else if(answer)$('return').click();
+      return;
+    }
+    if(document.body.classList.contains('open')||e.target.closest('select')||answer)return;
+    if(['Enter',' '].includes(e.key)){
+      if(e.repeat){e.preventDefault();return}
+      if(e.target.closest('[data-act],[data-peek]')){e.preventDefault();operate(e.target)}
+      return;
+    }
+    if(mode==='learn'&&!sheet.classList.contains('zoom')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();if(!e.repeat)go(step+(e.key==='ArrowRight'?1:-1));
+    }
+  });
+  route();
+}
+
+</script>
+</body>
+</html>
