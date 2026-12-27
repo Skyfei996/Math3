@@ -4,21 +4,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多边形的面积 · 逐步讲解</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#17364a;background:#f7f4e9;font:18px/1.6 "Microsoft YaHei",sans-serif}main{width:min(1310px,96%);margin:auto;height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:17px 0}
-header,footer,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.brand{font-weight:bold;display:flex;align-items:center;gap:12px;white-space:nowrap}strong,.tag{font-size:15px;letter-spacing:1px;color:#087461}strong{background:#d7ede2;padding:4px 11px;border-radius:8px}header svg{width:37px}
-select,button,input{font:inherit;color:inherit;background:#fffdf8;border:1px solid #d5dacd;border-radius:12px;padding:9px 16px;cursor:pointer}select{font-size:16px;max-width:60%;width:550px}button:hover:not(:disabled){background:#e5efeb}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #e29b19}
-button.primary{background:#087461;color:white;border:1px solid #087461;min-width:138px}button.primary:hover:not(:disabled){background:#065046}
-#prompt{padding:15px 25px;border:1px solid #e3e3d6;border-radius:19px;background:#fffdf8}h1{font-size:23px;margin:0}#q{font-size:20px;margin-top:5px;line-height:1.55}.small{font-size:15px;color:#5b706c}
-#stage{min-height:0;display:grid;grid-template-columns:58% 42%;border-radius:24px;overflow:hidden;border:1px solid #e3e3d6;cursor:pointer;background:#fffdf8}
-#graph{display:flex;align-items:center;position:relative;background-image:radial-gradient(#dbe8df .9px,transparent 1px);background-size:18px 18px;min-height:0}
-#view{width:100%;height:100%;min-height:0;display:block}
-#board{display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,52px);background:#e4f0e9;border-left:1px solid #dbe8df;gap:15px}
-#action{font-weight:bold;color:#147361;font-size:19px;letter-spacing:2px}h2{font-size:clamp(25px,2.1vw,34px);line-height:1.45;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#why{font-size:20px;line-height:1.75;color:#345563}#board.end{background:#fff0c9}
-footer{padding:0 6px}#pos{min-width:86px;text-align:center;font-weight:bold}#steps{display:flex;gap:5px}#steps i{width:24px;height:7px;background:#d3dcd4;border-radius:4px}#steps .done{background:#087461}#steps .now{background:#e18b29}
-dialog{border:none;border-radius:22px;padding:26px;width:min(470px,94%);color:inherit}dialog::backdrop{background:#13344766}label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0}input{width:142px;cursor:text}#error{min-height:28px;color:#a3411c;font-size:16px}
-@media(max-height:780px){main{gap:9px;padding:11px 0}#prompt{padding:12px 20px}#board{padding:28px}}
-@media(max-width:850px){body{font-size:16px}main{height:auto;min-height:100dvh}header,footer,.row{flex-wrap:wrap}select{max-width:100%;width:100%}#stage{grid-template-columns:1fr}#view{height:auto;aspect-ratio:2/1}#board{padding:18px;gap:6px;min-height:190px}#q,#why{font-size:17px}h1{font-size:19px}#steps,footer .small{display:none}footer{position:sticky;bottom:0;background:#f7f4e9;padding:7px 0;gap:5px}button{padding:7px 10px}button.primary{min-width:auto}#pos{min-width:53px}#prompt{padding:12px}}
+*{box-sizing:border-box}
+:root{color:#203b3a;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;background:#f6f5ee;--teal:#086f62;--soft:#dae5df;--amber:#ac491d}
+body{margin:0}main{width:min(94%,1280px);margin:auto}header,footer,.row,.brand,#choices,#steps{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}
+header{height:clamp(68px,10vh,96px)}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.brand strong,.tag,#action{font-size:15px;letter-spacing:1px;color:var(--teal);font-weight:bold}
+.brand strong,#action{background:#dff1e7;border-radius:9px;padding:5px 11px}
+header svg{width:37px}
+button,input,select{font:inherit;font-weight:600;color:inherit;cursor:pointer;background:#fffefa;border:1px solid #ccd8cd;border-radius:12px;padding:11px 16px}
+select{max-width:60%;width:530px;font-size:16px;text-overflow:ellipsis}
+button:hover:enabled,select:hover{background:#e2eee6}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08b36;outline-offset:2px}
+.primary{min-width:132px;color:white;background:var(--teal)}
+.primary:hover:enabled{background:#075548}
+#prompt,#stage{background:#fffefa;border:1px solid #dfe3d8;overflow:hidden}
+#prompt{border-radius:24px 24px 0 0;padding:16px 27px;border-bottom:0}
+h1,#tag{font-size:15px;line-height:1.55;font-weight:600;color:#52756b;margin:0}
+#q{font-size:clamp(20px,1.66vw,26px);font-weight:700;line-height:1.48;padding-top:7px;text-wrap:pretty}
+#edit{color:var(--teal);font-size:16px;padding:5px 13px}
+#stage{display:grid;grid-template-columns:61% 39%;min-height:clamp(406px,calc(100dvh - 321px),595px);border-radius:0 0 24px 24px;box-shadow:0 6px 25px #294b3610}
+#graph{background:radial-gradient(#afc7b64d .9px,transparent 1px) 0 0/19px 19px,linear-gradient(155deg,#f8fbf2,#ebf3eb);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;user-select:none;touch-action:manipulation;min-width:0}
+#view{display:block;width:100%;height:auto;max-height:448px}
+#view text{font-weight:700}
+#formula{display:flex;align-items:center;justify-content:center;font-size:clamp(20px,1.8vw,28px);color:var(--teal);font-weight:700;line-height:1.5;text-align:center;padding:6px 15px;min-height:64px;width:100%}
+#formula:empty{opacity:0}
+#board{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:clamp(22px,2.1vw,38px);border-left:1px solid var(--soft);min-width:0}
+h2{font-size:clamp(23px,1.94vw,31px);line-height:1.44;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+#why,#response{font-size:clamp(17px,1.4vw,21px);line-height:1.7;color:#415853;text-wrap:pretty;overflow-wrap:anywhere}
+#choices{gap:9px;flex-wrap:wrap}
+#choices:empty,#response:empty{display:none}
+#choices button{font-size:17px;padding:9px 13px}
+#choices .yes,#choices button:hover{border-color:var(--teal);color:var(--teal);background:#e6f4ea}
+#choices .no{border-color:var(--amber);color:var(--amber);background:#fff1df}
+#response{font-weight:600;font-size:17px;color:var(--amber)}
+#response.good,#board.end h2,b{color:var(--teal)}strong{color:var(--amber)}em{color:#2263ad;font-weight:bold;font-style:normal}
+footer{padding:18px 0}
+#pos{min-width:57px;text-align:center;font-weight:700}
+footer button{padding:13px 22px;font-size:18px}
+#restart{font-size:16px;color:#526960;background:none;border-color:transparent;padding-left:9px}
+.small{font-size:14px;color:#627971}
+#steps{gap:6px}#steps button{width:24px;height:32px;background:transparent;padding:0;border:none;display:grid;place-items:center}
+#steps button:before{content:"";height:7px;width:100%;border-radius:7px;background:#d3dcd4}
+#steps .done:before{background:#489286}#steps .now:before{height:10px;background:#e28b38}
+dialog{border:none;border-radius:20px;padding:21px;width:min(470px,94%);color:inherit}dialog::backdrop{background:#13344766}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}input{width:124px;cursor:text}
+#error{min-height:26px;color:#a3411c;font-size:15px}
+.moving{transition:transform .28s ease-out}
+.off,[data-answer]{opacity:0}
+[data-stepchoice="0"] [data-answer="0"],[data-stepchoice="1"] [data-answer="1"]{opacity:1}
+@media(max-height:815px) and (min-width:851px){
+#prompt{padding:11px 23px}#q{font-size:20px}header{height:62px}#view{max-height:355px}#board{padding:20px 25px;gap:10px}#why{font-size:18px}h2{font-size:24px}footer{padding:13px 0}#formula{min-height:51px}}
+@media(max-width:1110px){footer .small{display:none}#stage{grid-template-columns:56% 44%}#steps button{width:19px}}
+@media(max-width:850px){
+ main{width:min(96%,660px)}header{height:60px}.brand{font-size:16px;gap:5px}.brand svg{width:23px}.brand strong,.small:not(dialog .small),#steps,#name{display:none}
+ select{font-size:14px;padding:8px;max-width:56%}
+ #prompt{border-radius:17px 17px 0 0;padding:10px 15px}#tag{font-size:12px;letter-spacing:0}#q{font-size:18px;padding-top:3px}
+ #stage{display:block;min-height:0;border-radius:0 0 17px 17px}#view{max-height:320px}#formula{font-size:19px;min-height:45px;padding:5px 9px}
+ #board{gap:9px;padding:15px 18px;min-height:185px;border-left:none;border-top:1px solid var(--soft)}
+ #action{font-size:14px}h2{font-size:21px}#why,#response{font-size:16px;line-height:1.52}#choices{gap:7px}#choices button,#edit{font-size:15px;padding:8px 11px}
+ footer{position:sticky;bottom:0;background:#f6f5eef7;padding:9px 0;gap:0}footer button,#restart{padding:11px 9px;font-size:15px}#pos{min-width:39px;font-size:14px}.primary{min-width:88px}.row{gap:6px}dialog button{padding:8px 6px;font-size:14px}
+}
+@media(max-width:370px){#formula:empty{display:none}header{height:45px}.brand{font-size:14px}select{font-size:13px;padding:5px}#prompt{padding:6px 12px}#q{font-size:16px;line-height:1.42}#formula{min-height:38px;font-size:16px}#board{min-height:0;gap:6px;padding:10px 13px}h2{font-size:18px}#why,#response{font-size:15px;line-height:1.42}#choices button,#edit{font-size:14px;padding:6px 8px}footer button,#restart{padding:10px 5px;font-size:14px}.primary{min-width:74px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <main>
 <header>
@@ -29,17 +79,161 @@ dialog{border:none;border-radius:22px;padding:26px;width:min(470px,94%);color:in
 <div class="row"><h1 id="name"></h1><div class="row"><span id="tag" class="tag"></span><button hidden id="edit">填实测值</button></div></div>
 <div id="q"></div>
 </section>
-<section id="stage" aria-label="点空白处翻到下一步">
-<div id="graph"><svg id="view" viewBox="0 -12 680 350" role="img" aria-label="随步骤变化的数学示意图"></svg></div>
-<div id="board" aria-live="polite"><div id="action"></div><h2 id="math"></h2><div id="why"></div></div>
+<section id="stage" aria-label="点示意图翻到下一步">
+<div id="graph" data-scene><svg id="view" viewBox="0 -12 680 350" role="img" aria-label="随步骤变化的数学示意图"></svg><div id="formula"></div></div>
+<div data-teach id="board" aria-live="polite"><div id="action"></div><h2 id="math"></h2><div id="why"></div><div id="choices"></div><div role="status" id="response"></div></div>
 </section>
 <footer>
-<button id="restart">重新开始</button><span class="small">图形示意 · 点画面或按左右键翻步</span>
-<div id="steps"></div><div class="row"><button id="prev">← 上一步</button><span id="pos"></span><button class="primary" id="next">下一步 →</button></div>
+<button id="restart" data-restart>↺ 重来</button><span class="small">图形示意 · 点图或按 ← → 翻步</span>
+<div id="steps"></div><div class="row"><button id="prev" data-prev>← 上一步</button><span id="pos"></span><button class="primary" id="next" data-next>下一步 →</button></div>
 </footer>
 </main>
 <dialog id="modal"><form id="form"><h2 id="dialogTitle"></h2><p id="limit" class="small"></p><div id="fields"></div><div id="error" role="alert"></div><div class="row"><button id="cancel" type="button">取消</button><button type="button" id="example">用原数据</button><button class="primary">应用</button></div></form></dialog>
 <script>
+function illustrations(){
+ const bloom=(id,color,leaf)=>'<pattern id="'+id+'" width="35" height="35" patternUnits="userSpaceOnUse"><rect width="35" height="35" fill="'+leaf+'"/><g transform="translate(17 18)"><path d="M0 5Q-16 7 -14 -10Q-1 -8 0 5M0 7Q5 -8 15 0Q15 12 0 7" fill="#579254"/>'+Array.from({length:6},(_,i)=>'<ellipse transform="rotate('+60*i+')" cy="-6" rx="3.8" ry="5.6" fill="'+color+'"/>').join('')+'<circle r="3.6" fill="#cd6e25"/></g></pattern>'
+ return '<defs>'+
+ bloom('yellowFlower','#ffe759','#cfe6a2')+bloom('redFlower','#f95f5c','#b6dd93')+bloom('flowers','#fff9ec','#95ca82')+
+ '<pattern id="woodGrid" width="14" height="14" patternUnits="userSpaceOnUse" x="110" y="55"><rect width="14" height="14" fill="#d5efdc" stroke="#90b891" stroke-width=".8"/></pattern>'+
+ '<pattern id="grass" width="29" height="25" patternUnits="userSpaceOnUse"><rect width="29" height="25" fill="#b8db87"/><path d="M10 15l-4 -5m4 5l1 -9m-1 9l5 -5m8 13l-2 -5m2 5l3 -4" stroke="#639750" stroke-width="2"/></pattern>'+
+ '<pattern id="gardenPlants" width="48" height="40" patternUnits="userSpaceOnUse"><rect width="48" height="40" fill="#d9c29c"/><path d="M0 7H48" stroke="#b8996d" stroke-width="3"/><g transform="translate(20 23)" fill="#538e46" stroke="#346643"><ellipse rx="15" ry="7"/><ellipse rx="8" ry="14"/><circle r="7" fill="#84b85f"/></g></pattern>'+
+ '<pattern id="waveFill" width="49" height="25" patternUnits="userSpaceOnUse"><rect width="49" height="25" fill="#90dbf0"/><path d="M2 12q12 -10 23 0t23 0" fill="none" stroke="#ddf7ff" stroke-width="3"/></pattern>'+
+ '<pattern id="orchard" width="42" height="38" patternUnits="userSpaceOnUse"><rect width="42" height="38" fill="#f3e5b7"/><g transform="translate(20 17)"><rect x="-3" y="6" width="6" height="12" fill="#875637"/><circle r="12" fill="#569a4b"/><circle cx="-6" cy="-2" r="8" fill="#72b350"/><circle cx="7" cy="3" r="4" fill="#e66330"/><circle cx="-5" cy="-6" r="3" fill="#faab3c"/></g></pattern>'+
+ '<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#6cbfda"/><stop offset=".45" stop-color="#caedf8"/><stop offset=".46" stop-color="#fafefe"/><stop offset=".56" stop-color="#ecfcff"/><stop offset=".57" stop-color="#b4e8f9"/><stop offset="1" stop-color="#6ab2d5"/></linearGradient>'+
+ '<linearGradient id="steel"><stop stop-color="#809ba9"/><stop offset=".6" stop-color="#dce8e7"/><stop offset="1" stop-color="#a1b9c9"/></linearGradient>'+
+ '<linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#f9968e"/><stop offset="1" stop-color="#de4a3f"/></linearGradient>'+
+ '</defs>'
+}
+function shapePath(d,c,w=4,fill='none'){
+ return '<path d="'+d+'" stroke="'+c+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+w+'" fill="'+fill+'"/>'
+}
+function autoGlass(pts,x,y,w,H){
+ const l=x-34,r=x+w+61,t=y-H-27
+ return '<g data-last="1">'+shapePath('M'+l+' '+(y+18)+'H'+r+'Q'+r+' '+(y-68)+' '+(x+w+32)+' '+(y-83)+'L'+(pts[4]+31)+' '+(t+9)+'Q'+pts[4]+' '+(t-6)+' '+(pts[6]-2)+' '+t+'L'+l+' '+(y-11)+'Z','#206057',4,'#67b6a1')+shapePath('M'+(x+10)+' '+(y+10)+'h43','#204c4b',6)+'</g>'+ '<polygon points="'+pts+'" fill="url(#glass)" stroke="#22454c" stroke-width="6" stroke-linejoin="round"/>'
+}
+function illustrateArea(q,title,pts,tri,trap,x,y,w,H,X,Y){
+ let behind='',over='',fill=''
+ if(q===-86)fill='url(#flowers)'
+ if(q===-90){
+   fill='url(#cloth)'
+   over='<g data-last="2">'+shapePath('M82 251L220 159L359 251','#ffe3cc',3)+'</g>'
+ }
+ if(q===80){
+   fill='#ffda78'
+   over='<g data-last="2">'+shapePath('M136 167V217H214Z','#be883b',3,'#fffdf8')+
+   Array.from({length:26},(_,j)=>shapePath('M'+(108+j*9)+' 252v-'+(j%5===0?15:7),'#95631c',1.8)).join('')+'</g>'
+ }
+ if(q===81){
+   fill='url(#steel)'
+   over='<g data-last="2">'+shapePath('M136 239L276 118L336 239Z','#f4f9fa',3)+'</g>'
+ }
+ if(q===82){
+   fill='#ffda63'
+   over='<g data-last="1">'+shapePath('M119 244L210 84L302 244Z','#283e41',9)+shapePath('M210 136v56','#253c40',14)+'<circle cx="210" cy="217" r="8" fill="#253c40"/>'+
+   ['<rect x="-13" y="-25" width="26" height="65" rx="6" fill="#33464b"/><circle cy="-14" r="8" fill="#f4584e"/><circle cy="7" r="8" fill="#fed85e"/><circle cy="28" r="8" fill="#6ece8a"/>',
+    '<circle cy="-21" r="7" fill="#233d44"/>'+shapePath('M0 -10l-6 15l-11 13m11 -13l15 13M-4 -6l-12 8m16 -12l12 11M-25 31h9m11 0h9m11 0h9','#233d44',5),
+    shapePath('M-17 32V16Q-17 4 0 4H8Q12 4 12 -4V-17M4 -8l8 -12l8 12','#233d44',7)
+   ].map((e,i)=>'<g transform="translate('+(i===2?525:455+i*141)+' '+(i===2?246:91)+')">'+shapePath('M-67 50L0 -66L67 50Z','#233d44',6,'#ffda63')+e+'</g>').join('')+'</g>'
+ }
+ if(q===85){
+  fill='url(#grass)'
+  behind='<g data-last="2">'+shapePath('M76 58V280H438L76 58','#748485',26)+shapePath('M76 58V280H438L76 58','#fff3b1',2)+'</g>'
+ }
+ if(q===86)fill='url(#glass)'
+ if(q===-94){
+  fill='url(#steel)'
+  behind='<g data-last="2">'+shapePath('M0 76H62V254H0Z','#468ba8',2,'url(#waveFill)')+shapePath('M10 261H382','#87775f',12)+'</g>'
+ }
+ if(q===92){
+  behind=autoGlass(pts.flat(),x,y,w,H)
+  fill='url(#glass)'
+ }
+ if(q===93){
+  fill='url(#waveFill)'
+  behind='<g data-last="2">'+shapePath('M4 115H28L117 269H302L390 115H442','#b28556',21)+'</g>'
+ }
+ if(q===101){
+  fill='#ffc989'
+  over='<g data-last="2">'+shapePath('M231 182h98M226 201h71M221 220h122','#c07643',4)+'</g>'
+ }
+ if(q===102)fill='url(#orchard)'
+ return {behind,over,fill}
+}
+function illustrate(id,svg){
+ const tag=(d,c,w)=>shapePath(d,c,w)
+ const intro=s=>'<g data-last="0">'+s+'</g>'
+ if(id.startsWith('E085'))return svg.replace('fill="#97dfcd"','fill="url(#flowers)"').replace('fill="#ffd871"','fill="url(#yellowFlower)"')
+ if(id==='E089-02')return svg.replace('fill="#97dfcd"','fill="url(#cloth)"')
+ if(id==='Q096-01')return svg.replace('fill="#97dfcd"','fill="url(#steel)"')+intro(shapePath('M314 68Q332 12 350 68V249L380 269V280H284V269L314 249Z','#517781',3,'#e9f4f7')+tag('M320 75Q332 64 344 75','#397181',7))
+ if(id==='Q098-01')return svg.replace('fill="#97dfcd"','fill="url(#redFlower)"')+intro('<g transform="rotate(-7.45 99 119)">'+Array.from({length:19},(_,i)=>tag('M'+(105+i*23)+' 112v14','#e6c8a9',3)).join('')+'</g>'+tag('M139 119V254H499V72','#925f32',5)+[139,499].map(x=>Array.from({length:6},(_,i)=>tag('M'+(x-8)+' '+(132+i*22)+'h16','#986440',6)).join('')).join('')+Array.from({length:15},(_,i)=>tag('M'+(148+i*24)+' 246v16','#986440',6)).join(''))
+ if(id==='E097-01'||id.startsWith('Q105'))return tag('M125 36V310','#96612e',8)+svg.replace('fill="#ffad98"','fill="url(#cloth)"')
+ if(['E097-02','E097-06','E097-07'].includes(id))return svg+intro(shapePath('M213 90L325 1L437 90','#94462e',8)+shapePath('M307 282V199H353V282','#644a36',3,'#b77949')+[252,352].map(x=>shapePath('M'+x+' 114h46v50h-46Z','#4a7779',4,'#d7f0f7')+tag('M'+(x+23)+' 114v50M'+x+' 139h46','#4a7779',3)).join(''))
+ if(id==='E097-03')return svg+tag('M320 294q58 45 129 1t99 -60','#a25f24',3)+shapePath('M424 298l17 14l-25 11Z','#93444a',2,'#ee7777')
+ if(id==='E097-05')return tag('M241 240v76','#a67042',18)+svg
+ if(id.startsWith('E098'))return svg.replace('#fbedbd','#b7dca0')+intro(tag('M180 292L300 185L466 55M294 191L286 99M353 144L350 87M352 144L413 138M287 196L369 194','#679448',3))
+ if(id==='Q106-01')return svg.replace('#97dfcd','#d8c090')+intro(shapePath('M215 61H423V269H215Z','#f4e3bf',5))
+ if(id==='Q107-01')return svg.replace('#97dfcd','url(#grass)').replace('#e1edf6','url(#waveFill)')
+ if(id==='Q110-01')return svg.replace('#97dfcd','url(#grass)')
+ if(id==='Q112-01')return svg.replace('#fbedbd','url(#waveFill)')
+ if(id.startsWith('Q114'))return svg.replace('#c7e595','url(#grass)').replaceAll('#ffad98','url(#redFlower)').replaceAll('#ffd871','url(#yellowFlower)')
+ return svg
+}
+
+function flowerGarden(){
+const ink='#203b3a',teal='#087566',orange='#af4d1f',blue='#2263ad'
+const quiz=(answers,correct,yes,no)=>({answers,correct,yes,no})
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const at=(x,y,body)=>`<g transform="translate(${x} ${y})">${body}</g>`
+const show=(a,b,body)=>`<g data-show="${a} ${b}">${body}</g>`
+const hint=(choice,body)=>`<g data-answer="${choice}">${body}</g>`
+const txt=(x,y,label,size=27,fill=ink,sty='')=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}" font-size="${size}" ${sty}>${label}</text>`
+const path=(d,c=ink,w=4,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" ${extra}/>`
+const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const grad=(id,a,b,across=false)=>`<linearGradient id="${id}" x2="${across?1:0}" y2="${across?0:1}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+const defs=`<defs>
+<filter id="shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="1" dy="6" stdDeviation="5" flood-color="#213e33" flood-opacity=".17"/></filter>
+${grad('cover','#a9dfca','#72c1b6')}${grad('metal','#367d76','#173f42')}${grad('wood','#ecc084','#ae6939')}${grad('chalk','#235047','#143a36')}
+${grad('weight','#80949b','#324b55',true)}${grad('gold','#f9d784','#bc7730')}${grad('water','#85d7fc','#399ade')}
+</defs>`
+function garden(){
+ const border='M94 331H512L646 87H228Z'
+ const flower=(x,y,n)=>at(x,y,`<g transform="rotate(${n*23%90})">
+ ${many(5,i=>`<ellipse transform="rotate(${i*72})" cy="-14" rx="9" ry="18" fill="${i%2?'#37763f':'#599747'}"/>`)}
+ ${many(6,i=>`<ellipse transform="rotate(${i*60})" cy="-9" rx="6.8" ry="10" fill="${['#ffe181','#fff9ec','#ff9983','#ffc7ce'][n%4]}"/>`)}
+ <circle r="6.5" fill="#c67b22"/><circle r="4" fill="#ffbf3e"/></g>`)
+ const dot=(x,y,label,dx,dy)=>at(x,y,`<circle r="6" fill="${ink}"/>`+txt(dx,dy,label,27,ink,'stroke="#fff9ee" stroke-width="6"'))
+ const ruler=`<g class="moving" id="ruler">
+ <path d="M94 331V56L369 331Z M139 286V165L260 286Z" fill-rule="evenodd" fill="#ffe393" fill-opacity=".72" stroke="#916619" stroke-width="3"/>
+ ${many(15,i=>path('M'+(114+i*16)+' 327v-'+(i%5===0?17:9),'#906439',2))}
+ ${path('M94 331V56',blue,4,'stroke-dasharray="8 8"')}</g>`
+ return `<defs><pattern id="brick" width="104" height="56" patternUnits="userSpaceOnUse"><path fill="#eee7d6" d="M0 0H104V56H0Z"/>${path('M0 1H104M0 29H104M52 0V29M1 29V56','#fffaf0',2)}</pattern></defs>
+ <rect x="22" y="13" width="696" height="406" rx="28" fill="url(#brick)"/>
+ <path d="${border}" fill="#98bf72" stroke="#a1977c" stroke-width="22" filter="url(#shadow)"/>
+ ${path(border,'#fff0c8',16,'stroke-dasharray="36 3"')}
+ <g class="moving" id="flowers">${many(4,j=>many(7,i=>flower(241+54*i-29*j,129+53*j,i+j*3)))}</g>
+ ${show(1,1,path(border,teal,7,'id="outline"'))}
+ ${show(2,6,path('M94 331H512',teal,8)+txt(370,383,'底 AB',28,teal))}
+ ${show(3,4,ruler)}
+ ${show(3,3,hint(0,path('M94 331V87',blue,6))+hint(1,path('M94 304H121V331',blue,4)))}
+ ${show(3,6,path('M94 331L228 87',orange,7))}
+ ${show(4,6,path('M228 87V331',blue,6)+path('M228 308H251V331',blue,4)+dot(228,331,'H',0,35))}
+ ${show(5,6,rect(245,179,67,42,12,'#fffdf5')+txt(278,209,'高',25,blue)+rect(86,178,66,42,12,'#fffdf5')+txt(119,208,'斜边',23,orange)+txt(286,316,'90°',22,blue,'stroke="white" stroke-width="5"'))}
+ ${dot(94,331,'A',-20,31)+dot(512,331,'B',17,31)+dot(646,87,'C',16,-18)+dot(228,87,'D',-11,-20)}`
+}
+return {defs,lesson:{code:'E084-01',title:'花坛',scene:garden,
+question:'图中是从正上方看的平行四边形花坛。请描出占地边界。以 AB 为底，斜边 AD 能当高吗？',
+steps:[
+['看俯视图','花坛占了地上的哪一块？','想象从正上方往下看。沿着花坛和石板路交界的地方，从 A 出发绕一圈，手指会经过哪些点？'],
+['描边界','绕一圈回到哪里？','从 A 沿边走到 B，再到 C、D，最后回到 A。这一圈围住的整块地，就是花坛的占地。','A → B → C → D → A'],
+['选底','从 D 量到哪条边？','选下面的 <b>AB</b> 作底。要量花坛两条平行边之间的距离，就要从上边的 D 量到这条底。','底是 <b>AB</b>'],
+['试一试','沿着左边量，行吗？','看看 <strong>AD</strong> 和 <b>AB</b> 相交的角。把三角尺的直角顶点放在 A，一条直角边贴住底。','',quiz(['AD 能当高','AD 不能当高'],1,'对，AD 没有贴住另一条直角边。','沿 A 处的竖虚线往上看。斜边 AD 和它重合了吗？')],
+['平移三角尺','怎样找到正确的方向？','让尺子紧贴底边向右滑，直到另一条直角边经过 D。把它和底边相交的点记作 H。','<em>DH</em> 与 <b>AB</b> 垂直'],
+['对照','同样从 D 出发，差在哪儿？','沿 AD 走，既向下又向左。沿 <em>DH</em> 走，刚好垂直到底。H 旁的小方角表示 90°。','<strong>AD 是斜边</strong>，<em>DH 是高</em>。'],
+['检验与作答','从校门口看，能凭外观判断吗？','不能。换个位置，边看起来可能会变斜。要看它和选定的底是否垂直。图中 AD 与 AB 不垂直。','以 <b>AB</b> 为底，<em>DH</em> 是高。']
+]},
+}
+}
+
 function chapter(links,custom={}){
 const out=[],num=n=>String(n).padStart(3,'0'),f=x=>+x.toFixed(7)
 const ink='#193952',green='#087461',red='#b34820',blue='#2f61ac',gold='#ffd871',aqua='#97dfcd',pink='#ffad98',paper='#fffdf8',pale='#e1edf6'
@@ -59,9 +253,111 @@ const seq={}
 function add(q,title,question,scene,steps,check,answer,opt={}){
  const isQ=q>0, page=isQ?(q<79?88:q<82?90:q<87?91:q<92?92:q<93?94:q<98?95:q<104?96:q<110?99:100):-q
  const group=(isQ?'Q':'E')+num(Math.abs(q)), id=group+'-'+String(seq[group]=(seq[group]||0)+1).padStart(2,'0')
- const label=!isQ?'':q<79?'练习十九 · 第 '+(q-67)+' 题':q<82?'做一做 · 第 '+(q-78)+' 题':q<92?'练习二十 · 第 '+(q-81)+' 题':q===92?'做一做':q<104?'练习二十一 · 第 '+(q-92)+' 题':'练习二十二 · 第 '+(q-103)+' 题'
- const meta={id,group:isQ?group:id,page,title:(label?label+' · ':'')+title,keys:isQ?links[group]:opt.keys.map(k=>'K'+k),href:'areas.html#'+id,status:opt.block?'blocked':'ready',note:opt.note||'',...(opt.inferred?{inferred:true}:{})}
- out.push({meta,question,edit:opt.edit,steps:[['读题','先看图，说一说。','哪些量已经知道？题目要你找什么？',scene],...steps,['核对','换个角度检查',check],['作答',answer,opt.end||'回到原图，指着关键的线或色块，说出你的理由。']]})
+  const meta=links[id]
+ if(!meta||meta.page!==page)throw Error('Missing '+id)
+ const record={meta,question,edit:opt.edit,steps:[]}
+ if(id==='E084-01'){
+   const pilot=flowerGarden(), demo=pilot.lesson
+   record.pilot=pilot
+   record.question=demo.question
+   record.steps=demo.steps.map(([action,ask,why,caption,quiz])=>[action,ask,why,'',quiz,caption])
+   record.design={id,trap:'看见斜边连接两底，就把 AD 当高。',evidence:'把三角尺沿 AB 从 A 滑到 H，使直角边通过 D。',check:'DH 与 AB 成直角，AD 与 AB 不垂直。'}
+   out.push(record)
+   return
+ }
+ const [slot,start,ask,bad,good,hint,reason,points]=focus[id]
+ const initial=illustrate(id,scene)
+ if(id==='E085-03'){
+   steps=[
+   ['描底','两条底都跨 6 格','数左图最下方的整段，不要把伸到最右边的上角算进来。',line(54,241,282,241,green)+line(396,241,624,241,green)],
+   ['同高','都夹在同两条线上','在两幅图之间接上虚线，比较上下的距离。两个花坛都高 4 m。',dotted(358,89,396,89)+dotted(282,241,396,241)+line(130,89,130,241)+right(130,241)+line(396,89,396,241)+right(396,241)],
+   ['剪开','沿高取下左角','现在只平移这块三角形，不要转动它。',poly([54,241,130,89,130,241],gold)],
+   ['移补','两个长方形一样大','从左边拿走的三角形正好补到右边，两个长方形都长 6 m、宽 4 m。',poly([54,241,130,89,130,241],paper,paper)+move(-228,0,poly([282,241,358,89,358,241],gold))+grid(282,89,2,4,38)],
+   ['比较','6 × 4 ＝ 24 m²','每块花坛都能铺满 24 块 1 m² 的地砖。',box(130,89,228,152,'none',green)+box(396,89,228,152,'none',green)]]
+ }
+ if(id==='Q073-03'){
+   steps[1]=['借高','左图的高可以借来用吗？','把左图的垂线平移到右边。两条上边在同一直线上，下端又在同一条底边上。',line(94,80,574,80,blue)+move(-240,0,line(454,80,454,244)+right(454,244,-13))+txt(506,151,'1.5 cm',red)]
+ }
+ if(id==='Q114-03'){
+   steps=[
+    ['围出整块','18 × 12 ＝ 216 m²','想一想，把整块空地横竖各分成两半，会出现几个小长方形？',dotted(132,162,546,162)+dotted(339,24,339,300)],
+    ['四个角','每个角都占小长方形的一半','大菱形的四条边分别是四个小长方形的对角线。另一半正好属于中央大菱形。',poly([132,24,339,24,132,162],aqua)+poly([339,24,546,24,546,162],aqua)+poly([132,162,132,300,339,300],aqua)+poly([339,300,546,300,546,162],aqua)],
+    ['花的面积','216 ÷ 2 ＝ 108 m²','四个小长方形都取一半，合起来也占整块的一半。',poly([132,162,339,24,546,162,339,300],'none',green)],
+    ['红花所占','4 块里取 2 块','左右两块与上下两块一样大。把红花涂色的区域分别圈起来。',[[132,162,235.5,93,339,162,235.5,231],[339,162,442.5,93,546,162,442.5,231]].map(a=>poly(a,'url(#redFlower)',red)).join('')],
+    ['取一半','108 ÷ 2 ＝ 54 m²','花地的一半用于种红花，另一半用于种黄花。']]
+ }
+ if(id==='Q087-05'){
+   steps.splice(2,0,['分段','把高 16 cm 拆为 8 cm 和 8 cm','沿平行于底的方向把高度平分，两条带都有同样长的底。',until(3,line(136,159,396,159,blue)+txt(327,114,'8 cm')+txt(327,208,'8 cm'))])
+   steps[3][3]=until(4,poly([100,254,172,64,172,254],gold))
+   steps[5]=['两条合并','12.5 × 8 × 2 ＝ 200 cm²','长方形的一半是 100 cm²，上下两块合起来就是整块的面积。',line(172,159,432,159,blue)]
+ }
+ if(id==='Q087-06'){
+   steps[4]=['整段与零头','936 ＋ 46.8 ＝ 982.8 cm²','把 12.6 拆成 12 和 0.6。78 × 12 ＝ 936，78 × 0.6 ＝ 46.8，两部分相加。',line(172,251,432,251,blue,3)]
+ }
+ if(id==='E090-01')steps[4][2]='两条红领巾合起来是 4776 cm²。平分后，每条占 2388 cm²。'
+ if(id==='Q080-01')steps[4][2]='两块拼出一个长方形。把长方形的面积平分，得到外轮廓围成的三角形面积。'
+ if(id==='Q081-01')steps[3][2]='两个三角形零件沿同一条斜边拼合，两块合起来是 22.4 cm²。'
+ if(id==='Q085-01')steps[5][3]=box(130,203,16,16,gold)+txt(484,164,'1 m² 要 20 元',green)
+ if(id==='Q087-01')steps[4][2]='把底 8 cm 先减半为 4 cm，4 × 3.5 也能得到 14 cm²。'
+ if(id==='Q087-02')steps[3][2]='62 × 48 ＝ 2976。两个因数各缩小到十分之一，乘积要缩小到百分之一。'
+ if(id==='Q087-03')steps[4][2]='先把高 16 cm 减半，25 × 8 ＝ 200，和直接把 400 平分的结果相同。'
+ if(id==='Q092-01')steps[4][2]='40 × 111 是两块左窗的面积。别把另一扇尺寸不同的车窗算进来。'
+ if(id==='Q092-02')steps[5][2]='也可以先把 110 平分为 55，再乘高 40，得到同样的 2200 cm²。'
+ if(id==='Q093-01')steps[5][2]='渠口和渠底的平均宽度是 2.1 m，乘渠深 1.2 m 正好也得到 2.52 m²。'
+ if(id==='Q102-01')steps[6][3]=txt(480,95,'每棵 10 m²',green)
+ if(id==='Q114-04'){
+   steps[3][3]=box(339,24,207,138,'url(#redFlower)')+txt(442,93,'红花')
+   steps[4][3]=box(339,162,207,138,'url(#yellowFlower)')+txt(442,231,'黄花')
+ }
+ if(id==='Q086-01')steps[5][3]=box(484,130,137,137,pale)+grid(484,130,10,10,13.7)+txt(552,105,'1 m²')
+ if(id==='Q075-01'||id==='Q075-02')steps[0][1]='先找到 18 cm 的长边'
+ if(id==='Q089-02')steps[2][3]+=txt(327,206,'公共部分')
+ if(id==='Q090-01')steps[2][3]+=shapePath('M211 216l11 -10l10 11',red,3)
+ if(id==='Q099-01'){
+   steps[2][3]=until(3,txt(537,67,'两份面积',blue)+txt(537,99,'30 cm²',blue))
+   steps[3][3]=until(4,txt(550,105,'两底合计',green)+txt(550,137,'10 cm',green))
+ }
+ if(id==='Q087-02')check='6 × 5 ÷ 2 约为 15，14.88 与它接近。再用 14.88 × 2 ÷ 6.2，得到 4.8。'
+ if(id==='Q087-04')check='9.6 × 6 ＝ 57.6，再加 9.6 × 0.3 ＝ 2.88，合计 60.48 cm²。'
+ if(id==='Q087-03')check='200 × 2 ＝ 400，正好是 25 × 16，即两个相同三角形拼成的面积。'
+ if(id==='Q087-05')check='200 ÷ 12.5 ＝ 16 cm，和表格给出的高一致。'
+ if(id==='Q114-04')check='108 ＋ 54 ＋ 54 ＝ 216 m²，正好等于整块地的面积。只要没有遗漏和重叠，也可以有别的分法。'
+ if(id==='Q114-03')check='每一块红花沿水平线切开，得到两个底为 9 m、高为 3 m 的三角形。两块共有 4 个这样的三角形，合计 54 m²。'
+ const rows=[['读图',start,'',initial],...steps,['复核',check,''],['作答',answer,reason]]
+ const target=+slot
+ if(target>=rows.length-2)throw Error('Late question '+id)
+ const correct=out.length%2
+ const qz={answers:correct?[bad,good]:[good,bad],correct,yes:reason,no:hint,points:opt.mark||points}
+ for(const [n,row] of rows.entries()){
+   let [action,math,why,svg='']=row
+   let caption=n>0&&n<rows.length-2?math:''
+   if(n===0){
+     const sentences=start.split(/(?<=[。！？])/)
+     math=sentences[0]
+     why=sentences.slice(1).join('')
+   }else if(n===rows.length-2){
+     math=math.length<35?check:'核对'+title.split(' · ').at(-1)
+     why=check===math?reason:check
+   }else if(n===rows.length-1){
+     why=opt.end||reason
+   }
+   if(n>0&&n<rows.length-2){
+     if(math.includes('＝')||math.includes('×')||math.includes('÷')){
+       const names={'左边':'左图用哪条高？','右边':'右侧三角形的高在哪里？','合并':'两块加起来有多大？','找关系':'哪两个量相乘？','算两份':'现在有几份？','底乘高':'长和宽各对应什么？','还原一份':'题目要几份？','合底':'把两条平行边接起来','合起来':'拼合后要算多少块？','作高':'高有多长？','算钱':'要付多少份单价？','换单位':'先把两种面积单位对齐','分周长':'一条边怎样求？','算棵数':'够分给几棵树？','两堆':'数的是一堆还是两堆？','合算两份':'两个三角形都要除以 2 吗？'}
+       math=names[action]||action
+     }else caption=''
+   }
+   const frame=[action===math?'推算':action,math,why,svg,null,caption]
+   frame.base=n
+   record.steps.push(frame)
+   if(n===target){
+     const challenge=['先想一想',ask,'',null,qz,'']
+     challenge.base=n
+     record.steps.push(challenge)
+   }
+ }
+ record.design={id,trap:ask+' 易误选“'+bad+'”。',evidence:hint+reason,check}
+ out.push(record)
 }
 // The coloured strokes trace bases and perpendiculars before a second copy is moved into place.
 function area(q,title,question,kind,a,h,u,opt={}){
@@ -71,14 +367,14 @@ function area(q,title,question,kind,a,h,u,opt={}){
  if(edit){[a,h,b]=vals.length?vals:[a,h,b];if(!trap)b=a}
  const sum=f(trap?a+b:a),whole=f(sum*h),s=f(whole/(par?1:2)),unit=u+'²'
  const name=tri?'三角形':trap?'梯形':'平行四边形',label=edit?(vals.length?'你量的长度':'演示数据'):'题中数据'
- let w=opt.w||260,top=trap?w*a/b:0
- if(trap&&top>260){w*=260/top;top=260} if(trap&&edit){w=Math.max(w,82);top=Math.max(top,82)}
+ let w=opt.w||(edit&&trap?240:260),top=trap?w*a/b:0
+ if(trap&&top>248){w*=248/top;top=248} if(trap&&edit){w=Math.max(w,82);top=Math.max(top,82)}
  const x=opt.x??(trap?62:100),y=254,H=opt.H||160,Y=y-H
  const d=opt.d??(trap?(w-top)/2:tri?90:72),X=x+d
  const A=[x,y],B=[x+w,y],C=[X+(par?w:top),Y],D=[X,Y]
  const pts=tri?[A,B,D]:[A,B,C,D]
  const origin=tri?D:C
- let L=opt.L??(d===w?-1:1)
+ let L=opt.L??(d===w||opt.foot>x+w? -1:1)
  const vert=opt.vert
  const wrap=s=>vert?'<g transform="translate(480 -20) rotate(90)">'+s+'</g>':s
  const base=wrap(line(...A,...B,green)+(trap?line(...D,...C,green):''))
@@ -87,47 +383,55 @@ function area(q,title,question,kind,a,h,u,opt={}){
  const dims=vert?txt(180,x+w/2-20,b+' '+u,green)+(trap?txt(403,X+top/2-20,a+' '+u,green):''):txt(x+w/2,y+26,b+' '+u,green)+(trap?txt(X+top/2,Y-24,a+' '+u,green):'')
  const hmark=vert?txt(298,foot-48,h+' '+u,red):txt(foot+(L>0?42:-42),y-H/2,h+' '+u,red)
  const copy=par?move(-w,0,poly([x+w,y,X+w,Y,X+w,y],gold)):spin((origin[0]+x+w)/2,(y+Y)/2,poly([B,origin,[x+w+origin[0]-x,Y],...(trap?[[x+w+top,y]]:[])],gold))
- let scene=(opt.under||'')+wrap(poly(pts))+(!edit&&!opt.count?dims+wrap(dotted(foot,Y,foot,y))+hmark:'')+(opt.over||'')
+ const art=illustrateArea(q,title,pts,tri,trap,x,y,w,H,X,Y)
+ const join=(opt.before||[]).length+(par?4:3)+(q===87&&a===12.5?1:0)
+ const labels=until(join-1,hmark)
+ let scene=(opt.under||'')+art.behind+wrap(poly(pts,art.fill||aqua))+art.over+(!edit&&!opt.count?(q===82?'<g data-first="2">':'')+(par?dims:until(join+(trap?2:1),dims))+wrap((foot>x+w?dotted(x+w,y,foot,y):'')+dotted(foot,Y,foot,y))+labels+(q===82?'</g>':''):'')+(opt.over||'')
  const steps=[...(opt.before||[])]
  if(opt.angle){
  const cx=x+w/2,cy=y-H/2
- scene=until(0,'<g transform="translate(338 164) rotate('+opt.angle+') translate('+-cx+' '+-cy+')">'+wrap(poly(pts))+dotted(foot,Y,foot,y)+right(foot,y)+'</g>')+'<g data-first="1" data-tilt="'+[opt.angle,cx,cy].join(' ')+'">'+scene+'</g>'
+ scene=until(0,'<g transform="translate(338 164) scale(.8) rotate('+opt.angle+') translate('+-cx+' '+-cy+')">'+wrap(poly(pts))+dotted(foot,Y,foot,y)+right(foot,y)+'</g>')+'<g data-first="1" data-tilt="'+[opt.angle,cx,cy].join(' ')+'">'+scene+'</g>'
  }
  const pref=edit?(vals.length?'实测':'示例')+' · ':''
- steps.push([edit?'量底':'找底',opt.base||((trap?'两条平行边':'底边')+'在哪里？'),(edit?'用直尺的零刻线对准端点。':'')+(opt.baseWhy||(trap?'先找互相平行的两条边，斜放或竖放都可以。':'把绿色这条边当作底，接下来找和它配对的高。')),base+(edit||opt.count?dims:'')])
- steps.push([edit?'作高再量':'看直角',opt.high||'找垂直距离',opt.highWhy||(tri?'从对面顶点向底所在的直线作垂线，红色线段就是高。':'量两条平行线之间最短的距离。斜边不能直接当作高。'),high+(edit||opt.count?hmark:'')])
+ steps.push([edit?'量底':'找底',opt.base||((trap?'两条平行边':'底边')+'在哪里？'),(edit?'用直尺的零刻线对准端点。':'')+(opt.baseWhy||(trap?'先找互相平行的两条边，斜放或竖放都可以。':'把绿色这条边当作底，接下来找和它配对的高。')),base+(edit||opt.count?(par?dims:until(join+(trap?2:1),dims)):'')])
+ steps.push([edit?'作高再量':'看直角',opt.high||'找垂直距离',opt.highWhy||(tri?'从对面顶点向底所在的直线作垂线，红色线段就是高。':'量两条平行线之间最短的距离。斜边不能直接当作高。'),high+(edit||opt.count?labels:'')])
  if(par)steps.push(['分割','沿红色的高剪开','左边的三角形可以补到另一边。',wrap(until(steps.length+1,poly([A,D,[X,y]],gold)))])
- if(!vert)steps.push([par?'平移':'拼一拼',par?'左边移到右边':'再拼上相同的一块',par?'沿底平移，左边空出，右边补齐。拼成长方形，面积不变。':trap?'绕右腰中点转半圈。下底接上另一个梯形的上底，高不变。':'绕一条边的中点转半圈。两块拼出一个平行四边形，底和高都没变。',par?poly([A,D,[X,y]],paper,paper)+copy+high+line(X,y,X+w,y,green)+hmark:copy+high+hmark])
- if(vert)steps.push(['分割','沿对角线分开','两个三角形分别取左、右竖边作底，公用两条平行边间的距离作高。',wrap(poly([A,C,D],gold)+line(...A,...C,blue))+high+hmark])
+ if(!vert)steps.push([par?'平移':'拼一拼',par?'左边移到右边':'再拼上相同的一块',par?'沿底平移，左边空出，右边补齐。拼成长方形，面积不变。':trap?'绕右腰中点转半圈。下底接上另一个梯形的上底，高不变。':'绕右边的中点把副本转半圈。两块拼出的平行四边形和原三角形等底等高。',par?'':until(join+(trap?2:1),copy+high+hmark+(trap?line(...B,x+w+top,y,green)+txt(x+w+top/2,y+26,a+' '+u,green):''))])
+ if(vert)steps.push(['分割','沿对角线分开','两个三角形分别取左、右竖边作底，公用两条平行边间的距离作高。',until(join+2,wrap(poly([A,C,D],gold)+line(...A,...C,blue))+high+hmark)])
  if(trap)steps.push(['合底',a+' ＋ '+b+' ＝ '+sum+' '+u,vert?'两部分的高都相同，先把两条底的长度加起来。':'看拼成的长底，它等于原来两条平行边的长度之和。'])
  steps.push([par?'底乘高':vert?'合算两份':'算两份',sum+' × '+h+' ＝ '+whole+' '+unit,par?'长方形的长对应原来的底，宽对应原来的高。':vert?'两个三角形都还没有除以 2。这个数是原梯形面积的两倍。':'刚才拼出的是两份，别急着把它当作一份。'])
- if(!par)steps.push(['还原一份',whole+' ÷ 2 ＝ '+s+' '+unit,'只取原来的'+name+'，所以总面积要平分。',wrap(poly(pts,aqua,ink,.88))+base+high+dims+hmark])
+ if(!par)steps.push(['还原一份',whole+' ÷ 2 ＝ '+s+' '+unit,'只取原来的'+name+'，所以总面积要平分。',wrap(poly(pts,art.fill||aqua,ink,.88))+base+high+dims+hmark])
  if(opt.after)steps.push(...opt.after)
- const shown=edit?'图形示意，不能按屏幕量。'+label+'为'+(trap?'两底 '+a+'、'+b:'底 '+a)+' '+u+'，高 '+h+' '+u+'。':''
- add(q,title,question+shown,scene,steps,opt.check||((par?s:s+' × 2')+' ÷ '+h+' ＝ '+sum+' '+u+'，与'+(trap?'两底之和':'底长')+'相符。'),opt.answer||pref+'面积'+(opt.approx?'约':'是')+' '+s+' '+unit+'。',{...opt,edit:edit?{key:q+'-'+title,labels:trap?['上底','高','下底']:['底','高'],values:trap?[a,h,b]:[a,h],unit:u}:null,end:edit?'示例仅演示量法。点击“填实测值”，换成你在原书或实物上量到的长度。':opt.end})
+ if(edit&&trap)opt.mark=title.startsWith('右图')?[x,y,x+w,y].join(' '):[foot,Y,foot,y].join(' ')
+ if(par){
+   scene=until(join-1,scene)
+   steps[0][3]=until(join-1,steps[0][3])
+   steps[3][3]=poly([[X,y],B,C,D],art.fill||aqua)+copy+high+line(X,y,X+w,y,green)+txt(X+w/2,y+26,b+' '+u,green)+txt(X-49,y-H/2,h+' '+u,red)
+ }
+ if(q===-86)steps[4][3]=range(5,i=>line(172+(i+1)*260/6,94,172+(i+1)*260/6,254,green,1.4))+range(3,i=>line(172,134+i*40,432,134+i*40,green,1.4))
+ const shown=edit?'图不按比例，不能按屏幕量。'+label+'为'+(trap?'两底 '+a+'、'+b:'底 '+a)+' '+u+'，高 '+h+' '+u+'。':''
+ add(q,title,question+shown,scene,steps,opt.check||((par?s:s+' × 2')+' ÷ '+h+' ＝ '+sum+' '+u+'，与'+(trap?'两底之和':'底长')+'相符。'),opt.answer||pref+'面积'+(opt.approx?'约':'是')+' '+s+' '+unit+'。',{...opt,edit:edit?{key:q+'-'+title,labels:trap?['上底','高','下底']:['底','高'],values:trap?[a,h,b]:[a,h],unit:u}:null,end:edit?'用纸上或实物的测量值时，按“填实测值”更换数据。':opt.end})
 }
 
 const garden=poly([54,241,282,241,358,89,130,89])+box(396,89,228,152,gold)
 const tiles=grid(54,89,8,4,38)+grid(396,89,6,4,38)
-add(-84,'校园观察 · 花坛占地','在校园里找一找花坛的占地边界。站在校门口看到的斜边，能直接当作高吗？',garden+txt(191,165,'花坛甲')+txt(510,165,'花坛乙'),
-[['观察','从正上方看','把花坛的外沿描出来。这里用俯视示意图代替校园照片。',line(54,241,282,241)+line(396,241,624,241)],['比较','换个方向量','底边相同，沿斜边量和垂直量，结果会相同吗？',line(54,241,130,89,blue)],['作高','找到直角','从上边直直落到底边，这条垂线段才是高。',line(130,89,130,241)+right(130,241)]],
-'看周围景物的透视图会有近大远小的现象，只有从实地或标明尺寸的图中才能确定长度。','沿边界认形，垂直到底量高。',{keys:[19]})
+add(-84)
 for(const i of [0,1,2]){
  const a=i===1?396:54
  add(-85,['填表 · 平行四边形花坛','填表 · 长方形花坛','探究 · 两个花坛谁大'][i],
- '图中每格代表 1 m²。不满一格按半格计。'+['数出左图的底、高、面积。','数出右图的长、宽、面积。','比较两个花坛的面积。能不用数方格吗？'][i],garden+tiles,
- [['数列','每格边长是 1 m','从左往右数，绿色线段跨过 6 个小格。',line(a,241,a+228,241,green)+txt(a+114,274,'6 m')],['数行','直着数 4 格','沿垂直的方向数，不能顺着斜边数。',line(a+76,89,a+76,241)+right(a+76,241)+txt(a+116,166,'4 m')],
- ...(i===1?[['看一排','每排 6 个整格','每个方格的面积都是 1 m²。',range(6,j=>box(396+38*j,203,38,38,aqua))]]:[['看边缘','20 个满格，8 个边格','每行有 5 个整格、2 个边格。沿红色的高剪开左角。',poly([54,241,130,89,130,241],gold)+grid(54,89,2,4,38)],['拼齐','8 ÷ 2 ＝ 4 格','把三角形移到右边，斜边两侧的零头刚好拼满。',poly([54,241,130,89,130,241],paper,paper)+move(-228,0,poly([282,241,358,89,358,241],gold))+grid(282,89,2,4,38)]]),
+ '两座花坛的俯视图中，每个正方形小格边长 1 m，面积 1 m²。不满一格按半格计。'+['数出左图的底、高、面积。','数出右图的长、宽、面积。','比较两个花坛的面积。能不用数方格吗？'][i],garden+tiles,
+ [['数列','每格边长是 1 m','数有颜色的底边，从左端到右端共有 6 个间隔。',line(a,241,a+228,241,green)+txt(a+114,274,'6 m')],['数行','直着数 4 格','沿垂直的方向数，不能顺着斜边数。',line(a+76,89,a+76,241)+right(a+76,241)+until(3,txt(a+119,166,'4 m'))],
+ ...(i===1?[['看一排','每排 6 个整格','每个方格的面积都是 1 m²。',range(6,j=>box(396+38*j,203,38,38,aqua))]]:[['看边缘','20 个满格，8 个边格','每行有 5 个整格、2 个边格。4 行合起来是 20 个整格、8 个边格。',poly([54,241,130,89,130,241],gold)+grid(54,89,2,4,38)],['拼齐','20 ＋ 8 ÷ 2 ＝ 24 格','沿高剪开，左角平移填满右边。每行两块零头正好补成一格，四行共补了 4 格。',poly([54,241,130,89,130,241],paper,paper)+move(-228,0,poly([282,241,358,89,358,241],gold))+grid(282,89,2,4,38)]]),
  ['数面积','6 × 4 ＝ 24 m²','每排 6 格，4 排恰好 24 格。',box(a+(i===1?0:76),89,228,152,'none',green)]],
  '把 24 格平均分成 4 排，每排正好 6 格。',['底 6 m，高 4 m，面积 24 m²。','长 6 m，宽 4 m，面积 24 m²。','两个花坛都是 24 m²。'][i],{keys:[19,20]})
 }
 function cut(page,title,story){
- add(-page,title,story,poly([100,258,449,258,546,80,197,80]),[
- ['定底','把下面一边叫作 a','沿平行的两边找一条做底。',line(100,258,449,258,green)+txt(274,285,'a')],['作高','高记作 h','从上顶点向底作垂线。',line(197,80,197,258)+right(197,258)+txt(222,166,'h')],['剪开','沿高剪开左角','看看右侧缺口和这块三角形的斜边。',poly([100,258,197,80,197,258],gold)],['移补','三角形平移一个底长','剪下的形状没有变，平行四边形变成长方形。',poly([100,258,197,80,197,258],paper,paper)+move(-349,0,poly([449,258,546,80,546,258],gold))+line(197,258,546,258,green)+txt(370,292,'长 ＝ a')],['对应','长 × 宽 ＝ a × h','高变成宽，底变成长。',line(197,80,197,258)+txt(158,164,'宽 h')]],
- '把黄色三角形移回去，恰好恢复原图。两图没有重叠，也没留下缝隙。','平行四边形的面积 S ＝ ah。',{keys:page===86?[20]:[20,24]})
+ add(-page,title,story,until(3,poly([100,258,449,258,546,80,197,80])),[
+ ['定底','把下面一边叫作 a','沿平行的两边找一条做底。',until(3,line(100,258,449,258,green)+txt(274,285,'a'))],['作高','高记作 h','从上顶点向底作垂线。',line(197,80,197,258)+right(197,258)+until(4,txt(222,166,'h'))],['剪开','沿高剪开左角','看看右侧缺口和这块三角形的斜边。',until(3,poly([100,258,197,80,197,258],gold))],['移补','三角形平移一个底长','剪下的形状没有变，平行四边形变成长方形。',poly([197,258,449,258,546,80,197,80])+right(197,258)+move(-349,0,poly([449,258,546,80,546,258],gold))+line(197,258,546,258,green)+txt(370,292,'长 ＝ a')],['对应','长 × 宽 ＝ a × h','高变成宽，底变成长。',line(197,80,197,258)+txt(158,164,'宽 h')]],
+ '把黄色三角形移回去，恰好恢复原图。两块拼回时没有重叠，也没留下缝隙。',page===86?'沿高剪开，平移后长等于底 a，宽等于高 h，所以 S ＝ ah。':'同样的两块只换了位置，拼好后既不重叠也不留缝，面积不变。',{keys:page===86?[20]:[20,24]})
 }
 cut(86,'探究 · 拼成长方形','沿哪条线剪开平行四边形，能拼成长方形？拼好后长和宽相当于什么？')
-area(-86,'例 1 · 花坛面积','平行四边形花坛的底是 6 m，高是 4 m。它的面积是多少？','P',6,4,'m',{keys:[20],check:'回到第 85 页，满格与边格拼在一起正好有 24 格，每格 1 m²。'})
+area(-86,'例 1 · 花坛面积','平行四边形花坛的底是 6 m，高是 4 m。它的面积是多少？','P',6,4,'m',{keys:[20],check:'剪拼后每排 6 个面积为 1 m² 的方格，4 排合计 24 个，和乘法结果相同。'})
 const common=poly([94,80,334,80,454,244,214,244],aqua,ink,.65)+poly([334,80,574,80,454,244,214,244],gold,ink,.52)+txt(334,280,'2.8 cm')+txt(259,150,'1.5 cm')+dotted(214,80,214,244)
 for(let i=0;i<3;i++)add(73,['比较','左图','右图'][i]+' · 共用一条底','两个平行四边形共用 2.8 cm 的底，两条上边在同一直线上，左图高 1.5 cm。'+['它们的面积相等吗？','求左图面积。','求右图面积。'][i],common,[
  ['共底','先找重合的边','两图下面的边正好重合，都是 2.8 cm。',line(214,244,454,244,green)],['等高','顶边在同一直线上','从两图的上边所在直线分别作垂线，比较两条平行线之间的距离。',line(94,80,574,80,blue)+line(214,80,214,244)+right(214,244)+line(454,80,454,244)+right(454,244,-13)],
@@ -141,16 +445,16 @@ add(74,'正方形旁的平行四边形','正方形周长为 32 cm。平行四边
  '它与正方形等底等高，面积相等。','平行四边形面积是 64 cm²。')
 for(let i=0;i<4;i++)add(75,['木框原周长','木框原面积','拉斜后周长','拉斜后面积'][i],
  '长 18 cm、宽 15 cm 的长方形木条框，四条木条长度固定。'+['周长是多少？','面积是多少？','拉成平行四边形后，周长怎样变化？','拉成平行四边形后，面积怎样变化？'][i],
- until(2,box(110,55,252,210,'none',ink))+txt(236,294,'18 cm')+txt(64,155,'15 cm'),[
+ until(2,box(110,55,252,210,i%2?'url(#woodGrid)':'none',ink)+shapePath('M110 55H362V265H110Z','#a77040',10)+[[110,55],[362,55],[110,265],[362,265]].map(([x,y])=>circle(x,y,6,'#ffe5ac')).join('')+txt(64,155,'15 cm'))+txt(236,294,'18 cm'),[
  ['看底','把 18 cm 的底固定','底边没有移动。',line(110,265,362,265,green)],
  i%2?['看高','18 × 15 ＝ 270 cm²','原来的宽垂直于底边，可直接当作高。',until(2,line(110,55,110,265)+right(110,265))]:['数边','（18 ＋ 15）× 2 ＝ 66 cm','把底边向上平移，左边向右平移，分别与对边重合。两条长和两条宽都要算进去。',until(2,line(110,55,110,265)+move(0,210,line(110,55,362,55,green))+move(-252,0,line(362,55,362,265)))],
- ...(i>1?[['拉斜','只改变夹角','木条绕关节转动，边长不变。虚线表示原来上边的位置。',dotted(110,55,490,55)+'<polygon data-hinge="1" points="110,265 362,265 488,97 236,97" fill="'+aqua+'" stroke="'+ink+'" stroke-width="5"/>'+txt(389,96,'18 cm')+txt(186,160,'15 cm')],
- i===3?['比较高','现在的高小于 15 cm','红色垂线比原来的宽短。底没变，高变短，乘积就变小。',line(236,97,236,265)+right(236,265)+dotted(236,55,236,97)]:['复数四边','两长两短仍是原来的木条','把四根木条排成一条直线，总长没有变化。',line(236,97,488,97,green)+line(110,265,236,97)+line(362,265,488,97)]]:[])],
+ ...(i>1?[['拉斜','只改变夹角','木条绕关节转动，边长不变。虚线表示原来上边的位置。',dotted(110,55,490,55)+'<polygon data-hinge="1" points="110,265 362,265 488,97 236,97" fill="url(#woodGrid)" stroke="#a77040" stroke-width="10"/>'+txt(389,96,'18 cm')+txt(186,160,'15 cm')],
+ i===3?['比较高','现在的高小于 15 cm','红色垂线比原来的宽短。底没变，高变短，乘积就变小。',line(236,97,236,265)+right(236,265)+dotted(236,55,236,97)]:['复数四边','两长两短仍是原来的木条','依次经过下、右、上、左四边，每条木条还和原来一样长。',line(236,97,488,97,green)+line(110,265,236,97)+line(362,265,488,97)]]:[])],
  ['66 ÷ 2 − 18 ＝ 15 cm，和宽相符。','270 ÷ 18 ＝ 15 cm，和宽相符。','四边仍分别长 18、15、18、15 cm。','把木框推回直角，才会恢复到原来的高和面积。'][i],
  ['周长是 66 cm。','面积是 270 cm²。','周长不变，仍是 66 cm。','面积变小，低于 270 cm²。'][i])
 function height(q,t,S,b){
  const tri=q===88
- add(q,'反求'+t+'的高',t+'的面积是 '+S+' m²，底是 '+b+' m。求对应的高。',poly(tri?[135,250,476,250,333,72]:[135,250,476,250,551,72,210,72])+txt(300,279,b+' m')+txt(305,175,S+' m²'),[
+ add(q,'反求'+t+'的高',t+'的面积是 '+S+' m²，底是 '+b+' m。求对应的高。',poly(tri?[135,250,476,250,333,72]:[135,250,476,250,551,72,210,72])+txt(300,279,b+' m')+txt(tri?250:305,190,S+' m²'),[
  ['配对','高与已知底垂直','先把这条底描出来，再从顶点落下垂线。',line(135,250,476,250,green)+line(tri?333:210,72,tri?333:210,250)+right(tri?333:210,250)],
  ...(tri?[['翻倍','176 × 2 ＝ 352 m²','把相同的三角形再拼一份，得到的面积才是底乘高。',spin(404.5,161,poly([333,72,476,250,674,72],gold))]]:[]),
  ['找关系',b+' × 高 ＝ '+(tri?352:28),'用面积对应的乘积反求一个因数。'],['相除',tri?'352 ÷ 22 ＝ 16 m':'28 ÷ 7 ＝ 4 m','把乘积除以已知底长，得到对应的高。',txt(tri?383:169,120,tri?'16 m':'4 m',red)]],
@@ -171,7 +475,7 @@ for(const [i,d] of [[0,0],[1,113]])add(-89,i?'拼图 · 红领巾的面积公式
  ['转动','绕一条边的中点转半圈','把第二块翻到旁边，两块沿一条边贴合，没有缝隙。',spin((457+d)/2,165,poly([95+d,80,362+d,80,362,250],gold))],
  ['看底','原来的底 a','下面整条底与原来的底重合。',line(95,250,362,250,green)+txt(230,280,'a')],['看高','原来的高 h','两条平行边之间的距离就是原三角形的高。',line(95+d,80,95+d,250)+right(95+d,250)+txt(139+d,158,'h')],['看两份','合起来是 ah','两块相同的三角形拼成'+(i?'平行四边形。':'长方形。')]],
  '一个三角形占一半，两个三角形合起来才是底乘高。','三角形面积 S ＝ ah ÷ 2。',{keys:[22]})
-area(-90,'例 2 · 红领巾','红领巾是三角形，底 120 cm，高 39.8 cm。面积是多少？','T',120,39.8,'cm',{keys:[22],H:104,w:316,d:158,x:72})
+area(-90,'例 2 · 红领巾','红领巾是三角形，底 120 cm，高 39.8 cm。面积是多少？','T',120,39.8,'cm',{keys:[22],H:104,w:296,d:148,x:72})
 add(-90,'你知道吗 · 半广','古人说用“半广”乘高算三角形面积。“半广”是什么意思？',poly([98,247,568,247,316,68]),[
  ['辨认','广，指底边的长度','把底整段看作 a。',line(98,247,568,247,green)+txt(333,279,'a')],
  ['平分','半广就是底的一半','把底从中点分成两段。',line(98,247,333,247,blue)+circle(333,247,5)+txt(207,275,'a ÷ 2')],
@@ -183,19 +487,19 @@ add(79,'绿色三角形','平行四边形面积是 12 cm²。沿对角线分开�
  '两份相加，6 ＋ 6 ＝ 12 cm²。','绿色三角形面积是 6 cm²。')
 area(80,'三角尺','三角尺的两条直角边为 12.5 cm 和 7.2 cm，求它围成的三角形面积。','T',12.5,7.2,'cm',{d:0,baseWhy:'两条直角边互相垂直，选其中一条做底，另一条就是对应的高。'})
 area(81,'三角形零件','三角形零件底 5.6 cm，高 4 cm，求面积。','T',5.6,4,'cm',{d:179})
-area(82,'交通警告标志','这些三角形标志分别用感叹号、交通灯、斑马线和弯箭头提醒行人或司机注意什么？一块标志底 9 dm、高 7.8 dm，面积大约多少？','T',9,7.8,'dm',{d:110,w:220,H:190,approx:true,before:[['认图','看标志上的图案','依次提醒注意危险、信号灯、人行横道、急弯。算面积时看整块三角形外边界。',until(2,txt(181,203,'！',ink,32))]]})
+area(82,'交通警告标志','这些三角形标志分别用感叹号、交通灯、斑马线和弯箭头提醒行人或司机注意什么？一块标志底 9 dm、高 7.8 dm，面积大约多少？','T',9,7.8,'dm',{d:110,w:220,H:190,approx:true,answer:'一块标志约 35.1 dm²。',end:'感叹号提醒注意危险，灯提醒注意信号灯，行人提醒注意人行横道，弯箭头提醒注意急弯。',before:[['认图','看标志上的图案','依次提醒注意危险、信号灯、人行横道、急弯。算面积时看整块三角形外边界。','']]})
 ;[[3,4,'cm',169,169,221],[4,.9,'dm',100,320,72],[2.5,2.8,'m',62,192,215]].forEach(([a,h,u,d,w,H],i)=>{
- area(83,['左图','中图','右图'][i]+' · 找底和高','指出图中三角形的底和对应的高，计算面积。图上两条互相垂直的线段标为 '+a+' '+u+' 和 '+h+' '+u+'。','T',a,h,u,{d,w,H,x:i===1?73:116,angle:[0,-137,111][i],baseWhy:i?'把图转一转再看。直角记号旁的长边可作为底，垂直线段才是高。':'两条直角边正好互相垂直。'})
+ area(83,['左图','中图','右图'][i]+' · 找底和高','指出图中三角形的底和对应的高，计算面积。图上两条互相垂直的线段标为 '+a+' '+u+' 和 '+h+' '+u+'。','T',a,h,u,{d,w,H,x:i===1?73:116,angle:[0,-137,111][i],baseWhy:i?'即使图形转过方向，直角仍在原来的两条线段之间。现在选下边作底。':'两条直角边正好互相垂直。'})
 })
-;[[4,4,210],[4,3.5,62],[3,4,-83]].forEach(([a,h,d],i)=>area(84,['左图 · 直角','中图 · 内部作高','右图 · 向外延长'][i],'在原书上量第 '+(i+1)+' 幅三角形，求面积。','T',a,h,'cm',{d,w:210,H:i===1?182:210,x:161,edit:true,highWhy:['直角边互相垂直，量另一条直角边即可。','把三角尺一边贴底，滑到另一边穿过顶点，量垂直距离。','把底边向左延长。对面顶点到底边所在直线的垂线落在图形外面。'][i],note:'原书实测题，初始值是演示数据。'}))
+;[[4,4,210],[4,3.5,62],[3,4,-83]].forEach(([a,h,d],i)=>area(84,['左图 · 直角','中图 · 内部作高','右图 · 向外延长'][i],'用纸上的图测量第 '+(i+1)+' 幅三角形，求面积。','T',a,h,'cm',{d,w:210,H:i===1?182:210,x:161,edit:true,highWhy:['直角边互相垂直，量另一条直角边即可。','把三角尺一边贴底，滑到另一边穿过顶点，量垂直距离。','把底边向左延长。对面顶点到底边所在直线的垂线落在图形外面。'][i],note:'原书实测题，初始值是演示数据。'}))
 area(85,'三角形空地铺草坪','公路中间的三角形空地底 16 m，高 9.5 m。每平方米草坪 20 元，需要多少钱？','T',16,9.5,'m',{d:0,after:[['算钱','76 × 20 ＝ 1520 元','每平方米花 20 元，要买 76 份。']],check:'1520 ÷ 20 ＝ 76 m²。76 × 2 ÷ 16 ＝ 9.5 m，与原高相符。',answer:'草坪需要 1520 元。'})
 area(86,'三角形玻璃计价','三角形玻璃底 12.5 dm，高 7.8 dm。每平方米 68 元，买这块玻璃要多少钱？','T',12.5,7.8,'dm',{after:[['换单位','48.75 ÷ 100 ＝ 0.4875 m²','每米分成 10 分米。1 平方米横竖各有 10 份，合起来是 100 平方分米。'],['算钱','0.4875 × 68 ＝ 33.15 元','玻璃面积已换成平方米，再乘每平方米的价格。']],check:'33.15 ÷ 68 ＝ 0.4875 m²。面积不到半平方米，费用也应不到 34 元。',answer:'这块玻璃要 33.15 元。'})
 ;[[8,3.5],[6.2,4.8],[25,16],[9.6,6.3],[12.5,16],[78,12.6]].forEach(([a,h],i)=>area(87,'填表 · 第 '+(i+1)+' 列','表格第 '+(i+1)+' 列为'+(i<3?'三角形':'平行四边形')+'，底 '+a+' cm，高 '+h+' cm。请填出面积。',i<3?'T':'P',a,h,'cm',{H:Math.max(65,Math.min(190,h/a*250)),baseWhy:i<3?'看清表头写着三角形，底乘高算出来的是两份。':'看清表头写着平行四边形，沿高剪拼，不需要多拿一份。'}))
 height(88,'三角形',176,22)
-const abc=poly([210,79,91,254,552,254],'none')+poly([448,79,91,254,552,254],'none')+dotted(44,79,634,79)+dotted(44,254,634,254)+txt(210,49,'A')+txt(448,49,'D')+txt(91,280,'B')+txt(552,280,'C')+txt(326,107,'E')
+const abc=poly([210,79,91,254,552,254],'none')+poly([448,79,91,254,552,254],'none')+dotted(44,79,634,79)+dotted(44,254,634,254)+txt(210,49,'A')+txt(448,49,'D')+txt(91,280,'B')+txt(552,280,'C')+txt(327,111,'E')
 for(let i=0;i<3;i++)add(89,['共底的一对','扣掉公共部分','另画等面积三角形'][i],'A、D 在上方虚线上，B、C 在下方平行虚线上，AC 与 BD 交于 E。'+['比较三角形 ABC 和 DBC 的面积。','比较三角形 ABE 和 DCE 的面积。','还能画出与三角形 ABC 面积相等的三角形吗？'][i],abc,[
  ['找共底','同一条 BC','沿三角形 ABC 和 DBC 的下边描一遍。',line(91,254,552,254,green)],['量高','两条平行线之间等高','从 A、D 分别作垂线，底和高都一样，底乘高的一半也相同。',line(210,79,210,254)+line(448,79,448,254)+right(210,254)+right(448,254)],
- ...(i===1?[['找重叠','都含有 EBC','两块相等的面积，都减掉黄色三角形。',poly([91,254,552,254,326.45,138.6],gold)],['看剩下的','同减一块，差一样','剩下的左边和右边两个小三角形等面积。',poly([210,79,91,254,326.45,138.6])+poly([448,79,552,254,326.45,138.6],pink)]]:i===2?[['选新顶点','沿上方虚线选一点 F','F 不与 A、D 重合。',circle(588,79,6)+txt(588,48,'F')],['连接','连接 FB 和 FC','顶点改变，但底和高仍然相同。',line(588,79,91,254,blue)+line(588,79,552,254,blue)]]:[])],
+ ...(i===1?[['找重叠','都含有 EBC','两块相等的面积，都减掉黄色三角形。',poly([91,254,552,254,326.4478,138.585],gold)],['看剩下的','同减一块，差一样','剩下的左边和右边两个小三角形等面积。',poly([210,79,91,254,326.4478,138.585])+poly([448,79,552,254,326.4478,138.585],pink)]]:i===2?[['选新顶点','沿上方虚线选一点 F','F 不与 A、D 重合。',circle(588,79,6)+txt(588,48,'F')],['连接','连接 FB 和 FC','顶点改变，但底和高仍然相同。',line(588,79,91,254,blue)+line(588,79,552,254,blue)]]:[])],
  i===1?'把 EBC 加回去，又得到共底等高的两个大三角形。':'若顶点离开这条平行线并移近底边，高变小，面积也会变小。',['ABC 和 DBC 等面积。','ABE 和 DCE 等面积。','例如三角形 FBC，画法有很多。'][i])
 add(90,'两条高反求周长','平行四边形被对角线分成面积各 270 m² 的两个三角形，对应两条邻边的高为 18 m 和 22.5 m。周长是多少？',poly([89,78,389,78,547.745,258,247.745,258])+poly([389,78,547.745,258,247.745,258],gold)+dotted(389,78,389,258)+dotted(389,78,220.25,226.82)+txt(439,186,'18 m')+txt(264,138,'22.5 m'),[
  ['合面积','270 × 2 ＝ 540 m²','两部分没有重叠，共同组成整个平行四边形。',line(247.745,258,389,78,blue)],['求底','540 ÷ 18 ＝ 30 m','用 18 m 这条高，求与它垂直的下底。',line(389,78,389,258)+right(389,258)+line(247.745,258,547.745,258,green)+txt(392,288,'30 m')],
@@ -206,24 +510,24 @@ add(91,'中点与黄色三角形','平行四边形面积为 48 m²，A 是下底
  ['比高','同一个顶点，底在同一直线上','高不变，底减半，面积再减半。',dotted(80,252,224,252)+line(80,68,80,252)+right(80,252)],['再平分','24 ÷ 2 ＝ 12 m²','第一次平分因为对角线，第二次因为中点。']],
  '12 × 2 × 2 ＝ 48 m²，回到整图面积。','黄色部分面积为 12 m²。')
 
-const trapScene=poly([77,244,385,244,302,78,149,78])+txt(226,50,'上底 a')+txt(229,274,'下底 b')
+const trapScene=autoGlass([77,244,385,244,302,78,149,78],77,244,308,166)+txt(226,50,'上底 a')+txt(229,274,'下底 b')
 for(let i=0;i<3;i++)add(-93,['车窗 · 拼两份','车窗 · 分成两个三角形','车窗 · 分出平行四边形'][i],'梯形车窗的上底为 a，下底为 b，高为 h。用'+['两个相同梯形拼接','一条对角线分割','剪下一个平行四边形'][i]+'，怎样推导面积公式？',trapScene,[
  ['作高','先画两底间的垂线','两底之间的距离就是高。',line(149,78,149,244)+right(149,244)+txt(185,165,'h')],
  ...(i===0?[['转动','绕右腰中点转半圈','把另一个完全一样的梯形转过来，拼在右边。',spin(343.5,161,poly([302,78,610,78,538,244,385,244],gold))],['合底','新底长 a ＋ b','下底接上另一块的上底。高仍是 h。',line(77,244,538,244,green)+txt(459,275,'a')],['拼成两份','（a ＋ b）× h','这是两个梯形拼成的平行四边形的面积。一份要再除以 2。']]:i===1?[['沿对角线切开','两份都是三角形','上边作一个三角形的底，下边作另一个的底。',poly([149,78,302,78,385,244],gold)+line(149,78,385,244,blue)],['上三角形','a × h ÷ 2','顶点在下底上，高是 h。',line(149,78,302,78,green)],['下三角形','b × h ÷ 2','顶点在上底上，高也是 h。把两个面积相加。',line(77,244,385,244,green)]]:[['沿腰的平行线剪开','左边成为平行四边形','通过右上角作与左腰平行的线。左边上下两条底等长。',poly([302,78,230,244,385,244],gold)+line(302,78,230,244,blue)],
  ['看左边','a × h','左边的底和上底一样长。',line(77,244,230,244,green)],['看右边','（b − a）× h ÷ 2','右侧三角形的底是两底之差，高不变。',line(230,244,385,244,red)],['合起来','[2a ＋（b − a）] × h ÷ 2','把左边面积写成 2a × h ÷ 2，再合并相同的因数。']])],
  '把上底逐渐缩短到 0，图形变成三角形。这时只剩下 b × h ÷ 2。','梯形面积 S ＝（a ＋ b）h ÷ 2。',{keys:[24]})
 area(-94,'例 3 · 三峡大坝','三峡大坝横截面的一部分是梯形。上底 36 m，下底 120 m，高 135 m，面积是多少？','Z',36,135,'m',{b:120,d:0,w:183,H:204,keys:[24],check:'两底平均长（36 ＋ 120）÷ 2 ＝ 78 m。78 × 135 ＝ 10530 m²。'})
-for(let i=0;i<2;i++)area(92,(i?'右':'左')+'边的汽车侧窗','两块梯形车窗玻璃高都是 40 cm。'+(i?'右侧两底为 45 cm 和 65 cm，求右侧玻璃面积。':'左侧两底为 40 cm 和 71 cm，求左侧玻璃面积。'),'Z',i?45:40,40,'cm',{b:i?65:71,d:i?0:105})
+for(let i=0;i<2;i++)area(92,(i?'右':'左')+'边的汽车侧窗','两块梯形车窗玻璃高都是 40 cm。'+(i?'右侧两底为 45 cm 和 65 cm，求右侧玻璃面积。':'左侧两底为 40 cm 和 71 cm，求左侧玻璃面积。'),'Z',i?45:40,40,'cm',{b:i?65:71,d:i?0:105,foot:i?62:undefined})
 cut(94,'你知道吗 · 出入相补','刘徽用出入相补解释图形转化。请在图中试一次，为什么剪开再移动，面积还能不变？')
-area(93,'水渠横截面','水渠横截面是梯形，渠口宽 2.8 m，渠底宽 1.4 m，渠深 1.2 m。求横截面积。','Z',2.8,1.2,'m',{b:1.4,x:137,H:116,highWhy:'两底都水平，渠深就是垂直距离。不要去量斜着的渠壁。'})
-;[[4,3,5,'m'],[8.2,5.9,4.8,'cm'],[12,15,20,'cm']].forEach(([a,b,h,u],i)=>area(94,['左图','中图','右图'][i]+' · 辨认平行边','图中两条平行边为 '+a+' '+u+'、'+b+' '+u+'，它们的垂直距离是 '+h+' '+u+'。求梯形面积。','Z',i===1?b:a,h,u,{b:i===1?a:b,w:i===1?210:168,H:i===1?123:208,x:i===1?77:132,vert:i===1,d:i===2?168-168*12/15:undefined,baseWhy:i===1?'图中竖着的两条边相互平行，所以左、右两条才是底。':'直角记号是线索。找与同一条高垂直的两条边。'}))
-for(let i=0;i<2;i++)area(95,(i?'右图':'左图')+' · 实测','在课本上测量'+(i?'右':'左')+'边梯形的两条平行边和高，再算面积。','Z',i?5:3,3,'cm',{b:i?3:5,x:162,H:133,edit:true,note:'原书实测题，初始值是演示数据。'})
-add(96,'飞机模型的机翼','模型机翼由两个完全相同的梯形组成，中间竖边 100 mm，外端竖边 48 mm，两边的垂直距离 250 mm。求整个机翼的面积。',poly([64,154,332,94,600,94,600,150,332,210,64,210])+dotted(332,94,332,210)+txt(279,155,'100 mm')+txt(622,179,'48 mm')+txt(471,63,'250 mm'),[
+area(93,'水渠横截面','水渠横截面是梯形，渠口宽 2.8 m，渠底宽 1.4 m，渠深 1.2 m。求横截面积。','Z',2.8,1.2,'m',{b:1.4,x:125,w:168,H:116,foot:205,highWhy:'两底都水平，渠深就是垂直距离。不要去量斜着的渠壁。'})
+;[[4,3,5,'m'],[8.2,5.9,4.8,'cm'],[12,15,20,'cm']].forEach(([a,b,h,u],i)=>area(94,['左图','中图','右图'][i]+' · 辨认平行边','图中两条平行边为 '+a+' '+u+'、'+b+' '+u+'，它们的垂直距离是 '+h+' '+u+'。求梯形面积。','Z',i===1?b:a,h,u,{b:i===1?a:b,w:i===1?210:168,H:i===1?123:208,x:i===1?77:132,vert:i===1,d:i===2?168-168*12/15:undefined,foot:i===2?300:undefined,L:i===2?-1:undefined,baseWhy:i===1?'图中竖着的两条边相互平行，所以左、右两条才是底。':'直角记号是线索。找与同一条高垂直的两条边。'}))
+for(let i=0;i<2;i++)area(95,(i?'右图':'左图')+' · 实测','在纸上测量'+(i?'右':'左')+'边梯形的两条平行边和高，再算面积。','Z',i?5:3,3,'cm',{b:i?3:5,x:162,H:133,edit:true,note:'原书实测题，初始值是演示数据。'})
+add(96,'飞机模型的机翼','模型机翼由两个完全相同的梯形组成，中间竖边 100 mm，外端竖边 48 mm，两条竖边相距 250 mm。求整个机翼的面积。',poly([64,154,332,94,600,94,600,150,332,210,64,210])+dotted(332,94,332,210)+txt(279,155,'100 mm')+txt(622,179,'48 mm')+txt(471,63,'250 mm'),[
  ['分开','先看一个机翼','沿中间的竖线分开，两个梯形完全一样。',poly([332,94,600,94,600,150,332,210],gold)],['定底','100 ＋ 48 ＝ 148 mm','两条竖边互相平行，是梯形的两条底。',line(332,94,332,210,green)+line(600,94,600,150,green)],
  ['定高','高是横向的 250 mm','横着量才与两条平行边垂直。',line(332,125,600,125)+right(332,125)],['算一翼','148 × 250 ÷ 2 ＝ 18500 mm²','两底之和乘高再除以 2，算出一个梯形。'],
  ['合起来','18500 × 2 ＝ 37000 mm²','另一个梯形同样大。',poly([64,154,332,94,332,210,64,210],gold)]],
  '把两个梯形看成一个拼好的平行四边形，148 × 250 ＝ 37000 mm²。','机翼总面积为 37000 mm²。')
-area(97,'左图 · 外面的高','图中梯形上底 18 cm，下底 12 cm，右上顶点到底边延长线的垂直距离 9 cm。求面积。','Z',18,9,'cm',{b:12,d:0,x:116,H:130,foot:376,highWhy:'高落在下底的延长线上，红色垂线仍是两条平行线间的距离。'})
+area(97,'左图 · 外面的高','图中梯形上底 18 cm，下底 12 cm，右上顶点到底边延长线的垂直距离 9 cm。求面积。','Z',18,9,'cm',{b:12,d:0,x:116,H:130,w:168,foot:364,highWhy:'高落在下底的延长线上，红色垂线仍是两条平行线间的距离。'})
 add(97,'中图 · 延长出的底','黄色梯形上底 5 cm，高 3.4 cm。按图示把左侧辅助斜线看作与右腰平行。下底向左延长了 2.3 cm。求面积。',poly([176,73,481,73,400,250,235.3,250],gold)+dotted(176,73,95,250)+dotted(95,250,235.3,250)+txt(330,44,'5 cm')+txt(160,279,'2.3 cm')+dotted(176,73,176,250)+txt(126,161,'3.4 cm'),[
  ['补形','先补成平行四边形','辅助线和右腰平行，延长后的整条底就和上底一样长。',poly([95,250,176,73,235.3,250],aqua)+line(95,250,400,250,green)],
  ['还原','5 − 2.3 ＝ 2.7 cm','去掉补上的一段才是原下底。',line(95,250,235.3,250,red)+txt(319,279,'2.7 cm')],
@@ -238,7 +542,7 @@ add(97,'右图 · 两头的水平差','梯形下底 7.2 cm，高 4.8 cm，上底
  '3.4 ＋ 1.6 ＋ 2.2 ＝ 7.2 cm，上底补回两段与下底相等。','黄色部分面积是 25.44 cm²。')
 add(98,'靠墙的花坛','梯形花坛一边靠墙，围另三边的篱笆长 46 m。与两条竖直平行边垂直的篱笆长 20 m，花坛面积是多少？',poly([139,114,499,66,499,254,139,254])+line(99,119,539,61,'#92613b',16)+txt(315,53,'墙')+txt(320,285,'20 m')+right(139,254),[
  ['找篱笆','数清三条边','贴墙那边不围篱笆。左右两边互相平行，是梯形的底。',line(139,114,139,254,green)+line(499,66,499,254,green)],['找高','20 m 是高','下边与两条平行边都垂直。',line(139,254,499,254)],
- ['合底','46 − 20 ＝ 26 m','从篱笆总长扣除横边。把两条竖边平移到右边，首尾接起来就是两底之和。',move(-452,114,line(591,0,591,140,green,8))+move(-92,-74,line(591,140,591,328,blue,8))+circle(591,140,5)+txt(636,158,'26 m',green)],['计算','26 × 20 ÷ 2 ＝ 260 m²','知道两底之和就足够，不需要分别猜两条底长。']],
+ ['合底','46 − 20 ＝ 26 m','从篱笆总长扣除横边。把两条竖边平移到右边，首尾接起来就是两底之和。',move(-448,114,line(587,0,587,140,green,7))+move(-88,-74,line(587,140,587,328,blue,7))+circle(587,140,5)+txt(636,158,'26 m',green)],['计算','26 × 20 ÷ 2 ＝ 260 m²','知道两底之和就足够，不需要分别猜两条底长。']],
  '260 × 2 ÷ 20 ＋ 20 ＝ 46 m，正好用完篱笆。','花坛面积为 260 m²。')
 add(99,'列方程求下底','梯形面积 15 cm²，上底 4.5 cm，高 3 cm。下底长多少厘米？请列方程解答。',poly([146,248,476,248,446,68,176,68])+txt(310,38,'4.5 cm')+txt(318,157,'15 cm²')+dotted(176,68,176,248)+txt(136,156,'3 cm'),[
  ['设未知数','设下底长 x cm','把 x 标在未知的平行边上。',line(146,248,476,248,green)+until(4,txt(310,280,'x cm'))],['列方程','（4.5 ＋ x）× 3 ÷ 2 ＝ 15','两底之和先乘高，再除以 2，得到已知面积。',line(176,68,446,68,green)+line(176,68,176,248)+right(176,248)],
@@ -253,11 +557,11 @@ add(100,'堆放的圆木','圆木像图中这样逐层堆放，每向下一层�
 area(101,'量一量生活中的梯形','找一件有梯形面的物品，在纸上写下物品名称，量两底和高，再算面积。这里用梯形卡片举例。','Z',8,6,'cm',{b:12,x:167,w:235,H:118,edit:true,note:'自主实测，梯形卡片仅为示例。'})
 area(102,'果园里的树','梯形果园上底 160 m，下底 180 m，高 50 m。每棵树占地 10 m²，共有多少棵果树？','Z',160,50,'m',{b:180,H:88,after:[['算棵数','8500 ÷ 10 ＝ 850 棵','把果园按每 10 m² 一份来分，一份种一棵树。']],check:'850 × 10 ＝ 8500 m²，与两底的平均长 170 m 乘高 50 m 相符。',answer:'果园共有 850 棵果树。'})
 for(let i=0;i<2;i++)add(103,i?'剪后的剩余面积':'剪出最大的一块','梯形上底 2 cm、下底 3.5 cm、高 1.8 cm。剪去面积最大的平行四边形，一组对边在上、下底上。'+(i?'剩余面积是多少？':'该怎样剪？最大面积是多少？'),poly([122,258,507,258,424,60,204,60])+txt(314,32,'2 cm')+txt(310,289,'3.5 cm')+dotted(204,60,204,258)+txt(250,144,'1.8 cm'),[
- ['比底','底最长是 2 cm','这组对边等长，不能超过较短的上底。高固定为 1.8 cm。',line(204,60,424,60,green)],
+ ['比底','底最长是 2 cm','上下两条边必须落在梯形两底上，长度相等。短底只有 2 cm，高固定为 1.8 cm。',line(204,60,424,60,green)],
  ['剪开','沿左腰的平行线剪','从右上顶点向下作一条平行于左腰的线。左边的平行四边形用足了上底。',line(424,60,342,258)+line(122,258,342,258,green)],
  ['最大面积','2 × 1.8 ＝ 3.6 cm²','底已取到最大，高不变，面积也就最大。',poly([122,258,342,258,424,60,204,60],aqua,green,.48)],
  ...(i?[['看剩下的底','3.5 − 2 ＝ 1.5 cm','右边剩下一个三角形，它的高仍为 1.8 cm。',poly([342,258,424,60,507,258],gold)+line(424,60,424,258)+right(424,258)],['剩余面积','1.5 × 1.8 ÷ 2 ＝ 1.35 cm²','三角形只算底乘高的一半。']]:[])],
- i?'3.6 ＋ 1.35 ＝ 4.95 cm²，正好是原梯形面积。':'如果只取 1 cm 的底，面积只有 1.8 cm²，没用足上底。',i?'剩余面积为 1.35 cm²。':'沿图中红线剪，最大面积 3.6 cm²。')
+ i?'3.6 ＋ 1.35 ＝ 4.95 cm²，正好是原梯形面积。':'如果只取 1 cm 的底，面积只有 1.8 cm²，没用足上底。',i?'剩余面积为 1.35 cm²。':'从右上顶点沿平行于左腰的红线剪，最大面积 3.6 cm²。')
 
 const flag=poly([130,52,450,52,370,172,450,292,130,292],pink)
 const house=poly([225,285,425,285,425,85,325,5,225,85])
@@ -280,36 +584,57 @@ function trace(coords,c,r,u){
  const x=(680-c*u)/2,y=(326-r*u)/2
  const P=coords.map(([a,b])=>[x+a*u,y+b*u])
  const mark=(j,i,color)=>box(x+i*u+1,y+j*u+1,u-2,u-2,color,'none')
- const inside=(a,b)=>coords.reduce((flag,[X,Y],idx)=>{
- const [U,V]=coords[(idx+1)%coords.length]
- return (Y>b)!==(V>b)&&a<X+(U-X)*(b-Y)/(V-Y)?!flag:flag
- },false)
+ // Clip the outline to each cell. Sampling misses thin slivers near a grid corner.
+ function clip(pts,k,z,c){
+   const out=[]
+   for(const [i,a] of pts.entries()){
+     const b=pts[(i+1)%pts.length], u=c*(a[k]-z),v=c*(b[k]-z)
+     if(u>=0)out.push(a)
+     if(u*v<0)out.push(a.map((x,j)=>x+(b[j]-x)*u/(u-v)))
+   }
+   return out
+ }
  let full='',edge='',nf=0,ne=0
- for(let j=0;j<r;j++)for(let i=0;i<c;i++){
- let k=0
- for(let a=0;a<12;a++)for(let b=0;b<12;b++)if(inside(i+(a+.5)/12,j+(b+.5)/12))k++
- if(k===144){full+=mark(j,i,aqua);nf++}else if(k){edge+=mark(j,i,gold);ne++}
+ for(let j=0;j<r;j++){
+   let f=0,e=0
+   for(let i=0;i<c;i++){
+     const cell=clip(clip(clip(clip(coords,0,i,1),0,i+1,-1),1,j,1),1,j+1,-1)
+     const area=Math.abs(cell.reduce((sum,[a,b],k)=>{const [u,v]=cell[(k+1)%cell.length];return sum+a*v-b*u},0))/2
+     if(area>1-1e-8){full+=mark(j,i,aqua);f++}else if(area>1e-8){edge+=mark(j,i,gold);e++}
+   }
+   if(e+f){
+     full+=txt(x-37,y+u*(j+.5),'整 '+f,green,18)
+     edge+=txt(x+c*u+37,y+u*(j+.5),'边 '+e,red,18)
+   }
+   nf+=f;ne+=e
  }
  return {outline:poly(P,'none'),scene:poly(P,'#fbedbd')+grid(x,y,c,r,u),full,edge,nf,ne}
 }
-const leaf=trace([[8,1],[8.03,2.45],[6.8,4.88],[4.87,6.52],[3.29,6.89],[1.61,5.74],[1.62,4.64],[1.55,3.47],[2.83,1.91],[5.23,0.98]],9,8,36)
-for(let i=0;i<3;i++)add(-98,['例 5 · 树叶面积范围','例 5 · 按半格估算','例 5 · 近似平行四边形'][i],'每格面积为 1 cm²。按课本描图估计叶片面积，'+['怎样先确定范围？','把边缘格当作半格，怎样算？','能看成一个学过的图形吗？'][i],leaf.scene,i<2?[
- ['描轮廓','看清哪些格子被填满','先沿叶片外沿描一圈。图是示意，格数按课本描图记录。',leaf.outline],
- ['数整格','课本记下 18 个满格','整格全部在叶片里面，每格都算 1 cm²。',leaf.full+leaf.outline],
+const leaf=trace([[8,1],[8,2.39],[6.93,4.82],[4.84,6.65],[3.46,6.84],[2,6],[1.75,4.71],[1.37,3.29],[3,2],[5.39,1]],9,8,36)
+if(leaf.nf!==18||leaf.ne!==18)throw Error('Leaf grid count')
+for(let i=0;i<3;i++)add(-98,['例 5 · 树叶面积范围','例 5 · 按半格估算','例 5 · 近似平行四边形'][i],'每格面积为 1 cm²。观察方格中的叶片，'+['怎样先确定范围？','把边缘格当作半格，怎样算？','能看成一个学过的图形吗？'][i],leaf.scene,i<2?[
+ ['描轮廓','看清哪些格子被填满','沿叶片外沿描一圈。沿着每一行，分别数里面的整格和边缘不满的格。',leaf.outline],
+ ['数整格','数到 18 个满格','整格全部在叶片里面，每格都算 1 cm²。',leaf.full+leaf.outline],
  ['数边格','另有 18 个不满格','把只占了一部分的格子也全部计入，得到面积的上限。',leaf.edge+leaf.outline],['定范围','18 ＋ 18 ＝ 36 cm²','只数整格偏小，边格全部算满又偏大。'],
  ...(i?[['折半','18 ÷ 2 ＝ 9 格','边缘格有大有小，两个边格估成一个整格。'],['合并','18 ＋ 9 ＝ 27 cm²','别把 18 个满格也拿去平分。']]:[])]:[
  ['找近似图','把凸出的部分补到缺口','用平行四边形盖住叶片的大部分，留意多出和欠缺的部分。',poly([214,271,394,271,466,55,286,55],pink,ink,.55)+leaf.outline],['看底','横跨 5 格','每格边长 1 cm，底约为 5 cm。',line(214,271,394,271,green)],['看高','竖跨 6 格','从上底垂直到下底。',line(286,55,286,271)+right(286,271)],['估算','5 × 6 ＝ 30 cm²','近似的平行四边形面积是 30 cm²。']],
  i?'估计值在 18 与 36 cm² 之间。按半格与近似图形处理边缘的方法不同，结果可以稍有差别。':'每个边格里的叶片面积都小于一整格，所以不能直接说面积是 36 cm²。',['面积在 18 到 36 cm² 之间。','叶片面积约为 27 cm²。','叶片面积约为 30 cm²。'][i],{keys:[30]})
 {
 const [b,h]=custom.garden||[35,12],small=f(b*h/2),total=f(1650+small)
-const note='推定补全，原图未核实。按第 99 页右图重影读作底 35 m、高 12 m。'
-add(104,'新丰小学菜地','左侧平行四边形底 50 m、高 33 m。右侧三角形与它共用斜边，求菜地总面积。'+(custom.garden?'改题后右图底 '+b+' m、高 '+h+' m。':note),
- poly([79,254,354,254,418.14,72.5,143.14,72.5])+poly([354,254,418.14,72.5,448.3,185.25],gold)+dotted(143.14,72.5,143.14,254)+dotted(386.07,163.25,448.3,185.25)+txt(225,281,'50 m')+txt(192,147,'33 m')+txt(334,146,b+' m')+txt(511,169,h+' m'),[
- ['分割','沿共用的斜边分开','左边是平行四边形，右边是三角形。共用边没有面积。',line(354,254,418.14,72.5,green)],
- ['左边','50 × 33 ＝ 1650 m²','下底对应竖直的高。',line(79,254,354,254,green)+line(143.14,72.5,143.14,254)+right(143.14,254)],
- ['右边',b+' × '+h+' ÷ 2 ＝ '+small+' m²','选斜边作底，配上从右顶点向它作的垂线。三角形要除以 2。',line(386.07,163.25,448.3,185.25)],
+ const dx=Math.min(116,5.5*Math.sqrt(b*b-33*33)),dy=181.5,len=Math.hypot(dx,dy)
+ const x=354+dx,y=72.5,m=354+dx/2,n=163.25
+ const d=Math.min(135,Math.max(52,h*5.5)),p=dy/len,r=dx/len
+ const rx=m+d*p,ry=n+d*r
+ const mark=[m,n,rx,ry].join(' ')
+ const square=shapePath('M'+(m+12*r)+' '+(n-12*p)+'l'+(12*p)+' '+(12*r)+'l'+(-12*r)+' '+(12*p),red,3)
+const note='右图以底 35 m、高 12 m 为例。'
+add(104,'新丰小学菜地','左侧平行四边形底 50 m、高 33 m。右侧三角形以公共边作底，求菜地总面积。图不按比例。'+(custom.garden?'改题后右图底 '+b+' m、高 '+h+' m。':note),
+ poly([79,254,354,254,x,y,79+dx,y],'url(#gardenPlants)')+poly([354,254,x,y,rx,ry],gold)+dotted(79+dx,y,79+dx,254)+dotted(m,n,rx,ry)+txt(225,281,'50 m')+txt(79+dx+47,198,'33 m')+line(m-27,n-36,m+18*r,n-18*p,green,2)+txt(m-66,n-36,b+' m',green)+line((m+rx)/2,(n+ry)/2,(m+rx)/2+37*r,(n+ry)/2-37*p,red,2)+txt(Math.min((m+rx)/2+37*r+32,616),(n+ry)/2-37*p,h+' m',red)+square,[
+ ['分割','沿共用边分开','左边是平行四边形，右边是三角形。共用边没有面积。',line(354,254,x,y,green)],
+ ['左边','50 × 33 ＝ 1650 m²','下底对应竖直的高。',line(79,254,354,254,green)+line(79+dx,y,79+dx,254)+right(79+dx,254)],
+ ['右边',b+' × '+h+' ÷ 2 ＝ '+small+' m²','选公共边作底，配上从右顶点向它作的垂线。三角形要除以 2。',line(m,n,rx,ry)],
  ['合并','1650 ＋ '+small+' ＝ '+total+' m²','两块都属于菜地，面积相加。']],
- '从总面积中减去 1650 m²，余下的面积乘 2 再除以 '+b+' m，应得到 '+h+' m。','按'+(custom.garden?'新':'推定')+'数据，面积为 '+total+' m²。',{note,inferred:true,edit:{key:'garden',labels:['三角形底','对应高'],values:[b,h],unit:'m'},end:note+' 若有不同读数，可改数重算。'})
+ '从总面积中减去 1650 m²，余下的面积乘 2 再除以 '+b+' m，应得到 '+h+' m。','按'+(custom.garden?'新':'推定')+'数据，面积为 '+total+' m²。',{note,mark,inferred:true,edit:{key:'garden',labels:['三角形底','对应高'],values:[b,h],unit:'m'},end:custom.garden?'按新数据计算。两个图形仅共用一条边，直接把面积相加。':'本题采用推定读数，若有不同读数，可改数重算。'})
 }
 for(let i=0;i<2;i++)add(105,i?'中队旗 · 横切两块':'中队旗 · 补齐缺口','中队旗长 80 cm，右端缺口的上下两段各高 30 cm，缺口向左深入 20 cm。用'+(i?'分割':'补形')+'法算面积。',flag+txt(282,316,'80 cm')+dotted(450,52,450,292)+dotted(370,172,450,172)+txt(503,112,'30 cm')+txt(503,229,'30 cm')+txt(422,151,'20 cm'),i?[
  ['横切','沿缺口尖端横切','得到两个完全相同的梯形。',line(130,172,370,172)],['短底','80 − 20 ＝ 60 cm','横切线比长底少了缺口深度。',txt(245,148,'60 cm')],['一块','（80 ＋ 60）× 30 ÷ 2 ＝ 2100 cm²','每块的高是 30 cm。',poly([130,52,450,52,370,172,130,172],gold)],['两块','2100 × 2 ＝ 4200 cm²','上下两块相加。']]:[
@@ -319,12 +644,12 @@ for(let i=0;i<2;i++)add(105,i?'中队旗 · 横切两块':'中队旗 · 补齐�
 function missing(q,t,question,scene,outer,cut,nums,unit,detail,second){
  let [s,h,k=0]=nums,result=s-h-k
  add(q,t,question,scene,[
- ['补齐','先想象没有缺口','将空白处暂时补上，记住还要扣掉。',move(110,0,cut)],['外框',outer,detail[0]],['去掉一块',detail[1],detail[2],second?second[0]:scene],
- ...(second?[['再去一块',second[1],second[2],scene]]:[]),['相减',s+' − '+h+(k?' − '+k:'')+' ＝ '+result+' '+unit,'留出的空白不计入所求面积。']],
+ ['补齐','先想象没有缺口','将空白处暂时补上，记住还要扣掉。',until(second?3:2,move(110,0,cut))],['外框',outer,detail[0]],['去掉一块',detail[1],detail[2],second?second[0]:''],
+ ...(second?[['再去一块',second[1],second[2],'']]:[]),['相减',s+' − '+h+(k?' − '+k:'')+' ＝ '+result+' '+unit,'留出的空白不计入所求面积。']],
  result+' ＋ '+h+(k?' ＋ '+k:'')+' ＝ '+s+' '+unit+'，补回去与外框面积一致。','所求面积为 '+result+' '+unit+'。')
 }
 missing(106,'空心地砖','正方形地砖外边长 30 cm，正方形孔边长 15 cm。实际占地面积是多少？',box(202,48,234,234)+box(260.5,106.5,117,117,paper)+txt(319,309,'30 cm')+txt(318,165,'15 cm'),'30 × 30 ＝ 900 cm²',box(260.5,106.5,117,117,gold),[900,225],'cm²',['正方形的面积等于边长乘边长。','15 × 15 ＝ 225 cm²','小正方形是镂空处。'])
-missing(107,'池外草地','梯形地块上下底 40 m、70 m，高 30 m。中间游泳池长 30 m、宽 15 m。其余草地有多大？',poly([108,256,528,256,438,76,198,76])+box(228,124,180,90,pale)+txt(318,47,'40 m')+txt(318,286,'70 m')+txt(316,169,'30 × 15 m')+line(198,76,198,256)+txt(139,167,'30 m'),'（40 ＋ 70）× 30 ÷ 2 ＝ 1650 m²',box(228,124,180,90,gold),[1650,450],'m²',['先算整个梯形地块，包括池子。','30 × 15 ＝ 450 m²','游泳池是一个长方形。'])
+missing(107,'池外草地','梯形地块上下底 40 m、70 m，高 30 m。中间游泳池长 30 m、宽 15 m。其余草地有多大？',poly([108,256,528,256,438,76,198,76])+box(228,124,180,90,pale)+txt(318,47,'40 m')+txt(318,286,'70 m')+txt(316,169,'30 m × 15 m')+line(198,76,198,256)+txt(139,167,'30 m'),'（40 ＋ 70）× 30 ÷ 2 ＝ 1650 m²',box(228,124,180,90,gold),[1650,450],'m²',['先算整个梯形地块，包括池子。','30 × 15 ＝ 450 m²','游泳池是一个长方形。'])
 const A=poly([204,290,424,290,336,26,292,26],gold),notch=poly([248,290,380,290,358,202,270,202],paper),hole=poly([281,158,347,158,314,70],paper)
 missing(108,'不干胶字母 A','外梯形两底 2 cm、10 cm，高 12 cm。上面挖去底 3 cm、高 4 cm 的三角形，下面挖去两底 4 cm、6 cm、高 4 cm 的梯形。字母 A 的面积是多少？',A+hole+notch,'（2 ＋ 10）× 12 ÷ 2 ＝ 72 cm²',hole+notch+A,[72,6,20],'cm²',['先看没剪过的整张梯形纸。','3 × 4 ÷ 2 ＝ 6 cm²','上方挖空的是三角形。'],[hole,'（4 ＋ 6）× 4 ÷ 2 ＝ 20 cm²','下方的缺口是小梯形。'])
 add(109,'游泳馆箭头','箭头牌面由 20 cm × 10 cm 的长方形和底 20 cm、高 10 cm 的三角形组成，求牌面面积。下方支柱不计。',box(239,225,24,89,'#ba834b')+arrow+txt(252,157,'游泳馆'),[
@@ -344,17 +669,17 @@ add(111,'左图 · 方格四边形','每格 1 cm²，求黄色部分面积。方
  ['合并','16 ＋ 8 ＝ 24 cm²','两部分无重叠，面积直接相加。']],
  '外接 8 × 8 方框中，扣去左上角 16 格和右下角 24 格，还剩 24 格。','黄色部分面积为 24 cm²。')
 const wave='M220 137 C245 137 255 137 280 163 Q310 215 340 163 Q370 111 400 163 C425 189 435 189 460 189'
-add(111,'右图 · 波浪边界','每格 1 cm²，求右图涂色部分面积。怎样把波浪边界变成直边？','<path d="'+wave+' V283 H220Z" fill="'+gold+'" stroke="'+ink+'" stroke-width="2"/>'+lattice,[
+add(111,'右图 · 波浪边界','每格 1 cm²，波浪边界绕中点转半圈，凸出部分恰好补齐凹处。怎样把波浪边界变成直边，求涂色部分面积？',until(1,'<path d="'+wave+' V283 H220Z" fill="'+gold+'" stroke="'+ink+'" stroke-width="2"/>')+lattice,[
  ['画辅助线','从左往右画中线','沿第 5 行下缘作水平线，看看多出来和缺少的形状。',line(220,163,460,163,blue)],
- ['移补','凸出的部分补到下凹处','按图中成对的波峰和波谷互补。图形示意，按互补关系计算。',box(220,133,240,29,paper,'none')+spin(340,163,'<path d="M280 163 Q310 215 340 163Z M400 163 C425 189 435 189 460 189 V163Z" fill="'+aqua+'"/>')+lattice],
+ ['移补','凸出的部分补到下凹处','按图中成对的波峰和波谷互补。将线上多出的两片绕蓝线中点转半圈，补齐下面的两个缺口。',shapePath('M220 163H280Q310 215 340 163H400C425 189 435 189 460 189V283H220Z',ink,2,gold)+spin(340,163,'<path d="M280 163 Q310 215 340 163Z M400 163 C425 189 435 189 460 189 V163Z" fill="'+aqua+'"/>')+lattice+line(220,163,460,163,blue)],
  ['数格','8 格宽，4 格高','从第 1 条内部竖线到第 9 条间隔 8 格。底到中线有 4 格。',line(220,283,460,283,green)+line(220,163,220,283,red)+right(220,283)],
  ['计算','8 × 4 ＝ 32 cm²','每格 1 cm²，32 格就是 32 cm²。']],
  '把波峰放回去、波谷空出来，若正好互补，面积就没有改变。','按图示互补，面积为 32 cm²。')
-const pond=trace([[3.2,5],[3.6,4],[7,1.6],[9.4,2.1],[10.4,1.05],[11.3,1.8],[12.1,1.3],[13.6,1.38],[14.1,3],[15.2,3.8],[15.4,6.1],[16.4,9],[16.2,9.9],[14.4,11],[11.5,11.9],[10.3,11.9],[8.2,9.7],[7,9],[4.4,9],[3.4,8.5],[3.6,7.2]],21,12,24)
-const palm=trace([[5,10],[3.5,8],[2,4.6],[2.5,4.3],[3.3,5.5],[2.3,3.5],[2.8,3],[4,4.5],[3.1,2.3],[3.6,2],[5.3,4.3],[4.7,2.4],[5.2,2.1],[7,5.2],[7,4.1],[7.5,3.9],[8.6,6.8],[8,9.6]],12,12,24)
+const pond=trace([[3.2,5],[3.6,4],[5,3],[7,1.6],[9,2],[9.4,2.1],[10.4,1.05],[11.3,1.8],[12.1,1.3],[13.6,1.38],[14.1,3],[15.2,3.8],[15.4,6.1],[16,8],[16.4,9],[16.2,9.9],[16,10],[14.4,11],[11.5,11.9],[10.3,11.9],[8.2,9.7],[7,9],[4.4,9],[3.4,8.5],[3.6,7.2]],21,12,24)
+const palm=trace([[5,10],[3.5,8],[2,5],[2.5,4.3],[3.3,5.5],[2.3,3.5],[2.8,3],[4,4.5],[3.1,2.3],[3.6,2],[5.3,4.3],[4.7,2.4],[5.2,2.1],[7,5.2],[7,4.1],[7.5,3.9],[8.6,6.8],[8,9.6]],12,12,24)
 for(const [q,g,u] of [[112,pond,'m²'],[113,palm,'cm²']]){
  const take=custom.palm&&q===113, [a,b]=take?custom.palm:[g.nf,g.ne],est=a+b/2
- add(q,q===112?'方格池塘':'描出自己的手掌',q===112?'每格 1 m²。根据课本池塘轮廓估计面积。图为方格重描，边缘格的取舍可能不同。':'把手掌放在方格纸上，沿指尖和掌边描出轮廓，腕部连直线。每格按 1 cm²，估算自己的手掌面积。'+(take?'已换用你的计数，图仍为示意。':'图中手掌为示例。'),g.scene,[
+ add(q,q===112?'方格池塘':'描出自己的手掌',q===112?'每格 1 m²。沿图中池塘轮廓估计面积。细小的边缘格取舍不同，估计结果可以不同。':'把手掌放在方格纸上，沿指尖和掌边描出轮廓，腕部连直线。每格按 1 cm²，估算自己的手掌面积。'+(take?'已换用你的计数，手形仅供观察，格数以你的输入为准。':'图中手掌为示例。'),g.scene,[
  ['描边','先描出闭合的外沿','沿每行从左到右数，边界只经过一部分的格子单独记。',g.outline],['数整格',a+' 个满格','整格都在轮廓内，每个计 1 '+u+'。',take?'':g.full+g.outline],
  ['数边缘',b+' 个边格','曲线穿过的格子按半格估计。非常细小的边缘可有取舍。',take?'':g.edge+g.outline],
  ['折合',b+' ÷ 2 ＝ '+b/2+' 格','大一些、小一些的碎格相互补偿。'],['合起来',a+' ＋ '+b/2+' ＝ '+est+' '+u,'每格面积为 1 '+u+'。计数乘每格面积得到估计值。']],
@@ -375,21 +700,27 @@ add(114,'第（2）问 · 自己设计','在 18 m × 12 m 的长方形空地上�
  '108 ＋ 54 ＋ 54 ＝ 216 m²，正好是 18 × 12 m²，没有遗漏。','示例中绿草 108 m²，两种花各 54 m²。')
 return out
 }
-const links={"Q001":["K01"],"Q002":["K02"],"Q003":["K01"],"Q004":["K02"],"Q005":["K02","K11"],"Q006":["K03","K04"],"Q007":["K03","K04"],"Q008":["K06"],"Q009":["K05"],"Q010":["K06","K07"],"Q011":["K02","K06"],"Q012":["K08","K02"],"Q013":["K08","K09"],"Q014":["K05","K07"],"Q015":["K06","K05"],"Q016":["K02","K06"],"Q017":["K02","K06"],"Q018":["K06"],"Q019":["K43","K02"],"Q020":["K06","K07"],"Q021":["K02","K08"],"Q022":["K08"],"Q023":["K05","K09","K10"],"Q024":["K09","K14"],"Q025":["K09","K10"],"Q026":["K05","K43"],"Q027":["K11"],"Q028":["K11"],"Q029":["K08"],"Q030":["K11"],"Q031":["K11"],"Q032":["K11","K12"],"Q033":["K08","K11"],"Q034":["K12"],"Q035":["K12"],"Q036":["K12"],"Q037":["K12"],"Q038":["K12","K08"],"Q039":["K09","K11"],"Q040":["K09"],"Q041":["K08"],"Q042":["K13"],"Q043":["K14"],"Q044":["K14"],"Q045":["K09"],"Q046":["K09","K13"],"Q047":["K13"],"Q048":["K10"],"Q049":["K15"],"Q050":["K14"],"Q051":["K15"],"Q052":["K09","K11"],"Q053":["K16"],"Q054":["K16"],"Q055":["K17"],"Q056":["K10"],"Q057":["K18","K03"],"Q058":["K18"],"Q059":["K06","K08","K09","K10"],"Q060":["K11"],"Q061":["K11"],"Q062":["K14"],"Q063":["K16"],"Q064":["K01","K05","K43","K40"],"Q065":["K06","K08","K09","K10"],"Q066":["K11"],"Q067":["K12"],"Q068":["K12"],"Q069":["K14","K09"],"Q070":["K13"],"Q071":["K16"],"Q072":["K18","K14"],"Q073":["K21","K20"],"Q074":["K21"],"Q075":["K21"],"Q076":["K26","K20"],"Q077":["K19","K23"],"Q078":["K21","K23"],"Q079":["K23","K22"],"Q080":["K22"],"Q081":["K22","K19"],"Q082":["K22"],"Q083":["K19","K22"],"Q084":["K19","K22"],"Q085":["K27","K22"],"Q086":["K27","K22"],"Q087":["K20","K22"],"Q088":["K26","K22"],"Q089":["K23"],"Q090":["K26","K23"],"Q091":["K23"],"Q092":["K24"],"Q093":["K24"],"Q094":["K24","K19"],"Q095":["K24","K19"],"Q096":["K24","K28"],"Q097":["K25"],"Q098":["K25"],"Q099":["K26","K24","K09"],"Q100":["K32"],"Q101":["K24","K19"],"Q102":["K27","K24"],"Q103":["K31","K25"],"Q104":["K28","K20","K22"],"Q105":["K29","K28"],"Q106":["K29"],"Q107":["K29","K24"],"Q108":["K29"],"Q109":["K28"],"Q110":["K30","K41"],"Q111":["K28","K30"],"Q112":["K30"],"Q113":["K30"],"Q114":["K31","K23"],"Q115":["K33","K34"],"Q116":["K35"],"Q117":["K36"],"Q118":["K37","K33"],"Q119":["K33"],"Q120":["K33"],"Q121":["K37"],"Q122":["K34"],"Q123":["K35"],"Q124":["K37","K34"],"Q125":["K37"],"Q126":["K06","K08","K09","K10"],"Q127":["K38","K08"],"Q128":["K36"],"Q129":["K36"],"Q130":["K36"],"Q131":["K39"],"Q132":["K42","K39"],"Q133":["K28","K20","K22","K24"],"Q134":["K43"],"Q135":["K06","K08","K09","K10"],"Q136":["K12"],"Q137":["K44"],"Q138":["K45"],"Q139":["K47"],"Q140":["K44"],"Q141":["K39"],"Q142":["K40"],"Q143":["K39","K19"],"Q144":["K41","K39"],"Q145":["K42","K09"],"Q146":["K27","K20"],"Q147":["K24"],"Q148":["K29","K23"],"Q149":["K28","K29"],"Q150":["K46"],"Q151":["K45"],"Q152":["K40","K39"],"Q153":["K41","K39"],"Q154":["K41"],"Q155":["K48","K39"],"Q156":["K43","K10"],"Q157":["K06","K08"],"Q158":["K42"],"Q159":["K16","K14"],"Q160":["K26","K24"],"Q161":["K48","K16"],"Q162":["K48"]}
+
+
+const focus={"E085-01":["1","从底边开始，沿一个方向数，别把斜边旁的空白也算进花坛。","算高度该数哪一列？","沿左边斜着数","沿竖线数格","沿左斜边走，每向上两格还要向右移一格。用竖直线才能只量出上下的距离。","上下边平行，正好隔着 4 排方格。","130 89 130 241"],"E085-02":["2","想象把长方形里的花苗排成整齐的行列。先数一排，再找排数。","底边跨 6 格，整块就有 6 格吗？","一共 6 格","每排 6 格","看看最下面一排的上方，还有几排同样的方格？","每排的 6 格要重复数 4 次，所以要乘排数。","396 222 624 222"],"E085-03":["0","左花坛往右歪，右花坛端端正正。只看哪一块伸得远容易判断错。","左边多出来的斜角怎么办？","算在整块长方形外","剪下补进右侧缺口","用手比一比左图左下角和右下方空白三角形的形状。","三角形横移后正好补齐缺口，就能用长方形比较。","54 241 130 89 130 241 54 241"],"E086-01":["2","想把两侧斜边变成直边，先在图里找一条能剪开的垂线。","剪下左角后要转动它吗？","转一个直角","向右平移","转过直角，斜边就接不上右侧的斜边了。","两条斜边平行且等长，平移一个底长就能对齐。","100 258 197 80 197 258"],"E086-02":["0","把每米想成一段，看看哪两个长度能告诉你每排有几格、一共有几排。","花坛右斜边可以代替 4 m 吗？","只要连上下边就可以","还要与底垂直","右斜边倾斜了。用三角尺直角的一边贴底，观察另一边指向哪里。","6 m 决定一排的长度，4 m 决定平行边间能排下几排。","172 94 172 254"],"Q073-01":["1","两块地斜向不同方向。先找出两块地完全重合的那一条底。","只有底相同就一定等面积吗？","共底就足够","还要比较高","想象把一个顶点向上抬，高变了，底却没动。","上边在同一直线上，离共同底边一样远，所以还等高。","94 80 574 80"],"Q073-02":["0","沿浅绿色外框走一圈。左右图重叠的那一片也属于左图。","求左图面积，要扣掉重叠处吗？","要扣掉","不用扣","用手沿左图的四边描一圈，重叠处也在这四条边里面。","只求一个完整平行四边形，共有区域算一次。","94 80 334 80 454 244 214 244 94 80"],"Q073-03":["1","图中只标了左图的高。沿两块图形的上边看过去，找右图的高。","右图没有单独标高，怎么办？","信息不够","沿同一对平行线量","两条上边在同一直线上，比较它们到底的垂直距离。","右图与左图夹在同一对平行线之间，可以共用 1.5 cm。","454 80 454 244"],"Q074-01":["0","题中唯一的数是正方形的一圈。要先把一圈的长度变成一边的长度。","32 cm 要平均分成几份？","2 份","4 份","上、下、左、右各有一条同样长的边。","一圈是 4 条等长边首尾相接，一条边长 8 cm。","92 75 272 75 272 255 92 255 92 75"],"Q075-01":["1","用手指从木框左下角出发，沿着四根木条回到出发点。","18 ＋ 15 算完一圈了吗？","已经一圈","只走了半圈","沿下边向右走，再沿右边向上走，终点还在对角。","还要经过另一个长和宽才能回到起点。","110 265 362 265 362 55"],"Q075-02":["0","想象用边长 1 cm 的纸片铺满框内。沿长边摆一排，再往上铺。","要算框内能铺多少个小正方形，用哪种方法？","把四边相加","每排个数乘排数","沿边绕一圈量的是木条总长，没有数框内的纸片。","长方形一排有 18 个单位方格，可以排 15 排。","110 251 362 251"],"Q075-03":["2","把四个角想成能转动的铆钉。拉斜时留意木条本身有没有伸缩。","木框变斜后，哪一项不会变？","上下边的距离","四根木条的总长","木条只绕接头转动，没有被锯短，也没有接长。","每根木条都一样长，围成一圈的长度就不变。","110 265 362 265 362 55 110 55 110 265"],"Q075-04":["3","同一副木条框，原来能铺满的纸，拉斜后还刚好够大吗？","现在还能把 15 cm 当高吗？","木条不变，高不变","要重新作垂线","沿虚线看原来的顶边。现在顶边低了一截，15 cm 是斜木条的长度。","斜木条没变短，但它竖直方向的高度变小了。","236 55 236 265"],"Q076-01":["1","底已经知道，缺的是跟它相乘能得到 28 的那个数。","每米宽的一条带，面积是 7 m²。能排几条？","28 × 7","28 ÷ 7","把 28 平方米分成若干份，每份是 7 平方米，求的是份数。","底 × 高得到面积，求缺少的因数就用积除以已知因数。","135 250 476 250"],"Q077-01":["0","图里有一道分界线。题目要整块面积，先沿最外圈找底。","底边上看得见 7 个格点，底长多少？","7 cm","6 cm","把手指放在起点，走到下一点才算走完 1 cm。","相邻两个格点形成一个间隔，7 个格点之间有 6 个间隔。","168 244 420 244"],"Q077-02":["3","要的是黄色部分。先看绿色那块能不能和黄色那块拼回平行四边形。","算出 24 cm² 以后，黄色占多少？","24 cm² 全部","24 cm² 的一半","24 是沿外框算的，里面还含着绿色部分。","两块绕对角线中点转半圈就能重合，所以面积平分。","252 76 420 244"],"Q078-01":["1","顶上和底下各有一个中点。找黄色图形的底，看看它和大图共用了什么。","小图的高也只有原来一半吗？","底和高都减半","只有底减半","A 和 B 仍在原来两条平行边上，上下距离没有变。","两图的高相同，底变为一半，面积就变为一半。","329 75 329 245"],"E089-01":["0","准备两块完全一样的直角三角形，想象把其中一块掉个头。","要拼成长方形，让哪两条边贴合？","两条长直角边","两条斜边","若把长直角边贴合，斜边还会露在外面。","斜边贴合后，四条直角边留在外侧，拼成长方形。","95 80 362 250"],"E089-02":["1","把一条红领巾的三角形轮廓复制一份，看第二份怎样补进第一份旁边。","拼好后，底是不是两倍长？","两条底首尾相接","分别在上、下方","请从下方左端走到右端，看看是否经过第二条底。","两条原底分别是平行四边形的一对对边，底长没有加倍。","95 250 362 250"],"E090-01":["2","求的是一条红领巾的布料面积。底和高相乘以后，记得数一数图里有几条。","为方便计算，可以先把哪个数减半？","两个数都减半","只把 120 减半","面积只需要除一次 2。两个数各除以 2，会变成除以 4。","先取一半的底 60 cm，再乘 39.8，和乘完再除以 2 一样。","72 254 368 254"],"E090-02":["1","把古人的“广”对照图上的底，试着只用一半的底来算面积。","“半广”该标在哪里？","高的一半","底的一半","“广”指横向底边。先找这条线的中点。","底的两端到中点的距离相同，任一段都表示半广。","98 247 333 247"],"Q079-01":["2","同一个平行四边形被对角线切开。绿色那一份的面积与另一份怎样比较？","沿对角线切开，哪块更大？","绿色更大","两块一样大","上、下两边等长，两个三角形的顶点都在对面的平行边上。","把绿色部分转半圈会盖住另一块，面积一分为二。","230 69 450 250"],"Q080-01":["0","沿三角尺的外边描一圈，算它围成的整个三角形，不扣去中间的孔。","还需要量最长的斜边吗？","需要再量","两条直角边就够","看看直角的两边，选一条作底，另一条已经垂直于它。","两条直角边正好是一组底和高，交换位置乘积也相同。","100 94 100 254 360 254"],"Q081-01":["2","想象在材料上排放同样的三角形零件。两块相同零件能拼成什么？","5.6 × 4 得到几块的面积？","一块","两块","沿底作平行线，补上另一块，观察完整的平行四边形。","拼好的两块共用 4 cm 的高，取一块要把乘积平分。","100 254 360 254 279 94"],"Q082-01":["1","先逐一认出标志的图案，再判断计算牌面时要沿哪一圈量。","中间的黑色图案要扣掉吗？","减掉图案面积","计算整块三角形","黑色图案是印在牌面上的，那里仍然有材料。","四个标志内容不同，算一块标志的面积只看外轮廓。","100 254 320 254 210 64 100 254"],"Q083-01":["0","从直角符号出发，沿它的两边看。两条直角边都可以作底。","如果改用 4 cm 作底，还能用 3 cm 作高吗？","高只能竖直","可以交换","把纸转一转，直角没有改变，只是摆放方向变了。","两条直角边互相垂直，互换底和高不影响乘积。","116 254 285 254 285 33"],"Q083-02":["1","把斜放的图转正，再看长边和距离。注意这一幅的长度单位是分米。","0.9 dm 不足 1 dm，能当高吗？","要先凑成 1 dm","能，用原数计算","把 0.9 改成 1 就改变了图形大小。判断高要找直角。","0.9 dm 是垂直距离，乘以底得到平方分米。","173 182 173 254"],"Q083-03":["1","高有时比底更长。转动图形后，沿直角记号辨认这两个长度。","能因为 2.8 大于 2.5 而放弃这组底和高吗？","高不能超过底","长短不影响垂直","看顶点向底作的线段是否垂直，无需比较两个数的大小。","底和高只要对应，就能用来算面积。","178 39 178 254"],"Q084-01":["1","用示例或自己的测量值操作。先让直尺的零刻线与底边端点对齐。","一条直角边作底，另一条能直接量作高吗？","还得另画一条","能，直角已经给出","两条直角边相交成 90°。垂线恰好在边界上。","从对面顶点到底，正好沿另一条直角边量。","371 44 371 254"],"Q084-02":["1","这次顶点正下方落在底边内部。先定底，再找三角尺要移到哪儿。","量左斜边还是量垂直距离？","量左斜边","量顶点到底的垂线","斜边向左偏了。把三角尺的一边贴底，另一边对准顶点。","从垂足量到顶点，才得到和所选底对应的高。","223 72 223 254"],"Q084-03":["1","看看顶点正下方。垂线碰不到底边时，怎样让直尺继续对准底所在的直线？","向左延长后，延长段算进底吗？","算进底","只帮助作高","底的两个端点还在原处。延长线只是用来找到垂足。","可以在图外作高，底长仍量原三角形的那一边。","78 254 161 254"],"Q085-01":["3","公路之间的绿地是三角形。先想清楚报价中的“一份草坪”有多大。","算出三角形面积后怎样求总价？","用周长乘 20","用面积乘 20","沿路边走一圈只能量出长度。草坪要铺满里面的每一平方米。","每平方米 20 元，有多少平方米就要买多少份。","100 254 360 254 100 94 100 254"],"Q086-01":["5","看清价签的计价单位。玻璃尺寸用分米，单价却按平方米给出。","从平方分米换到平方米，除以多少？","10","100","把 1 m 的正方形横竖各分 10 份，数数里面的小正方形。","每排 10 个，共 10 排。1 m² 是 100 dm²。","100 254 360 254 190 94 100 254"],"Q087-01":["1","把表格第一列的底和高标在三角形上，看面积空格该填整份还是半份。","8 × 3.5 的积能直接填吗？","能直接填","还要除以 2","表头写的是三角形。底乘高算的是拼好的平行四边形。","先把底 8 平分为 4，再乘 3.5，能少算一步小数。","100 254 360 254"],"Q087-02":["2","底和高都是一位小数。先估一估，结果应该接近 6 × 5 ÷ 2。","把 6.2 当 62、4.8 当 48 相乘，实际的积是整数积的几分之一？","十分之一","百分之一","两个因数各扩大 10 倍，积就连续扩大了两次 10 倍。","要将 2976 还原成 29.76，再取三角形的一半。","190 64 190 254"],"Q087-03":["0","表格里是三角形。看到 25 和 16，试着先把一个因数减半再算。","下列哪个简便算式没有重复除以 2？","12.5 × 8","25 × 8","12.5 是 25 的一半，8 又是 16 的一半，这样会减半两次。","只把高 16 减半，底 25 不动，25 × 8 比直接乘 16 再除以 2 更简便。","190 94 190 254"],"Q087-04":["1","从这一列开始，形状换成平行四边形。留意剪拼时有没有添第二份。","沿高剪开再补到另一侧，面积要除以 2 吗？","要，剪开成了两片","不用，仍是原来一块","两片都来自同一块纸，没有从外面添一份。","把一块纸移补成长方形，整个乘积都是它的面积。","172 90 172 254"],"Q087-05":["2","12.5 cm 是底，16 cm 是高。把一个小数乘法变成方便的整数乘法。","高分成两个 8 cm，一条带的面积是多少？","12.5 × 16","12.5 × 8","16 是两条带合起来的高，一条带只用 8。","两个 8 cm 合起来才是整条高。用 12.5 × 8 得到一条带的面积。","136 159 396 159"],"Q087-06":["0","这个平行四边形又扁又长。把 12.6 看作 12 和 0.6 两部分。","漏掉 0.6 cm 高的一条带，结果会怎样？","没有影响","会偏小","一整条带和原图一样长，即使很窄也有面积。","除了 78 × 12，还要算 78 × 0.6，也就是 46.8。","100 254 360 254"],"Q088-01":["1","已知三角形面积和底。把高看成一个空格，想办法恢复底乘高的乘积。","176 ÷ 22 得到的是整条高吗？","就是整条高","只有高的一半","三角形面积已经除过一次 2。先拼成双份，再看底乘高是多少。","176 是半份乘积，乘 2 后才能用 22 去除。","135 250 476 250 333 72 135 250"],"Q089-01":["1","把两个三角形都从 B 沿底边走到 C，看看顶点分别落在哪条线上。","D 比 A 靠右，会让高变大吗？","越靠右越高","高一样","顶点沿平行线左右移动，它到 BC 的垂直距离不变。","顶点虽不重合，但在同一条平行线上，配同一条 BC 作底。","210 79 448 79"],"Q089-02":["2","要求两侧小三角形的大小关系。先在两个大三角形里找到重叠的一块。","从两个大三角形中各减去哪一块？","一边减 ABE，一边减 DCE","都减 EBC","分别减去两个尚未比较的图形，不能直接推出剩余面积相等。","EBC 同时属于两个大三角形，减去它恰好剩下左右两片。","91 254 326.45 138.6 552 254 91 254"],"Q089-03":["2","保留 BC，自己挑一个不同于 A、D 的新顶点。想想哪些位置能保证高不变。","顶点一定要在 B、C 正上方之间吗？","不能越过 C","可以越过 C","底边可以延长来作高，垂足在外面也能量垂直距离。","只要沿上方虚线取点，到 BC 所在直线的距离都相同。","448 79 633 79"],"Q090-01":["1","周长需要两条相邻边的长度。两条高各自指向一条底，要逐一配对。","用 18 m 求下底时，分子用哪个面积？","270 m²","540 m²","270 只属于一个三角形。这里按平行四边形的底乘高反推。","两个三角形合起来才是同一个平行四边形的面积。","389 78 389 258 547.745 258"],"Q091-01":["1","图中有两次平分。先找对角线分出的整块三角形，再找 A 所在的半条底。","24 m² 已经是黄色部分吗？","是，分过一次了","还需按中点再分","对角线下面还包含 A 右边的另一个三角形。","两块共顶点，又有相等的半底和同一条高，所以再平分。","224 252 389.5 252 555 252"],"E093-01":["1","先把一块车窗的形状描到纸上，再复制一块。注意接起来的是哪两段。","旋转后拼出的下边有多长？","b ＋ b","b ＋ a","第二块转了半圈，原来的上底已经转到下方。","第一块的下底接第二块的上底，所以整条底长是 a ＋ b。","77 244 385 244"],"E093-02":["2","从左上角到右下角画一条对角线。分别找出两块三角形与车窗平行边重合的底。","两个三角形的高加起来才是 h 吗？","每个只有一半高","每个都是 h","两块三角形的底和对面顶点分别在两条平行线上。","虽然底不同，但两块都横跨上下两条平行线。","149 78 149 244"],"E093-03":["2","按图中上底较短的摆法，从右上角平行于左腰切下一刀，观察右侧余料。","右边三角形的底有多长？","b ＋ a","b − a","下底 b 里面已经有一段归左边的平行四边形。","左侧下边和上底一样长，余下的右侧才是 b − a。","230 244 385 244"],"E094-01":["1","想象把大坝沿着水流方向切开，看清截面的顶部宽度、底部宽度和垂直高度。","135 m 是第三条底吗？","三条长度一起加","135 m 是高","看这条竖直线，它与坝顶和坝底垂直。","36 和 120 代表平行的两底，135 是两底之间的距离。","62 50 62 254"],"Q092-01":["0","只描左侧车窗的玻璃。这里有两个 40 cm，分别来自不同方向。","两条底分别是多少？","40 cm 和 40 cm","40 cm 和 71 cm","高度 40 与下边垂直，不能当作另一条平行边。","上边 40 与下边 71 平行，另一个 40 是两者间的距离。","205 94 351.48 94"],"Q092-02":["2","这块玻璃的一侧是直角，看看 40 cm 这条边和上下两边怎样相交。","玻璃底边的平均长度是多少？","110 cm","55 cm","110 是两底合起来的长度。平均长度要把总长分成两份。","平均底长 55 cm 夹在 45 和 65 之间，乘高就得到一块玻璃的面积。","100 94 100 254"],"E094-02":["3","关注那块剪下来的三角形。它离开左边后，右边有没有留下缝，或者叠到别处？","怎样移才能保证面积不变？","叠在中央","平移填平缺口","如果两片叠在一起，重叠部分在新轮廓内只能算一次。","移出多少就补回多少，既不重叠也不留空。","100 258 197 80 197 258 100 258"],"Q093-01":["1","横着切开水渠。上面是渠口，下面是渠底，侧壁向外张开。","两条平行边之间该量哪一段？","斜着的渠壁","竖直的渠深","同样从上到下，斜着量多走了水平方向的一段。","水面和渠底都水平，渠深 1.2 m 正好与它们垂直。","205 138 205 254"],"Q094-01":["0","图里上面比下面长，别根据长短来认底。用平行关系找出两条底。","图形倒过来，面积会变吗？","会变，要用长底作下底","不变，两底可以交换","把纸掉个头，轮廓没有变，只是上下对调。","4 ＋ 3 和 3 ＋ 4 相同，高仍然是 5 m。","104 46 328 46"],"Q094-02":["1","这次把纸竖起来看。先沿平行的两条竖边描线，再决定高的方向。","哪一条才是高？","8.2 cm 的竖边","4.8 cm 的横线","两条竖边已经是底，与竖边成直角的是水平线。","横着量 4.8 cm，左边和右边的三角形都用这段距离作高。","226 139 349 139"],"Q094-03":["1","沿右侧直角边走一遍，找出它与另外哪两条边都垂直。","20 cm 在计算中扮演什么角色？","较长的底","两底之间的高","找出互相平行的两条边，只有 12 和 15 符合。","20 与两条平行边都成直角，用它作高。","300 46 300 254"],"Q095-01":["0","把直尺贴在左图的两条平行边上，各量一次。把读数记下来再量高。","斜腰和高只能选一个，还需量哪项？","斜腰","垂直距离","找一边贴住底的三角尺，沿另一条直角边量。","两底长度和它们之间的距离齐了，就能求面积。","275 121 275 254"],"Q095-02":["2","比较右图的上下两条底，想一想把较长的那一条放在上面会有什么影响。","上底比下底长，能用原来的公式吗？","先用长底减短底","仍将两底相加","翻转第二个梯形时，要把它的上底接到原下底后面。","拼出的底长始终是两底之和，与谁长谁短无关。","162 254 422 254"],"Q096-01":["3","沿中间的竖线分左右机翼。每一翼都有一长一短两条平行竖边。","算完整架机翼，最后还要除以 2 吗？","两翼合计还除以 2","半翼除以 2 后再乘 2","图里有两个完全相同的梯形。除以 2 只会得到一翼。","两翼正好拼成一个平行四边形，宽是 100 和 48 的和。","332 94 332 210"],"Q097-01":["1","从右上顶点向下找高时，短底已经结束。试着把它所在的直线向右延长。","延长之后，原下底多长？","变成 18 cm","仍为 12 cm","顺着实线找到原来的右下顶点，虚线是量高用的。","高可以落在延长线上，梯形下底只算两顶点之间的实线。","284 254 364 254"],"Q097-02":["1","蓝色是临时补上的三角形，只要求黄色梯形。看看补形前后下底有什么不同。","下底是 5 ＋ 2.3，还是 5 − 2.3？","5 ＋ 2.3","5 − 2.3","延长以后的整段才是 5 cm，里面已经包含 2.3 cm。","去掉左边临时补的那段，剩下的才是梯形的下底。","95 250 235.3 250"],"Q097-03":["2","把上边补得和下底一样长，再看左右各多出了几段。","扣去 1.6 cm 后的 5.6 cm 是上底吗？","已经是上底","右端还多 2.2 cm","沿上方虚线走到最右端，看看哪一段在黄色区域以外。","上底两端都缩进了，两段都不能算在上底内。","346 58 434 58"],"Q098-01":["1","围墙已经挡住斜着的一边。请沿着另外三段篱笆走一遍。","从 46 m 中扣除 20 m，余下什么？","其中一条竖边","两条竖边的和","去掉下方横边，还要顺着左、右两条篱笆走。","两条竖边互相平行，正是梯形两底，知道它们的和就够了。","139 114 139 254 499 254 499 66"],"Q099-01":["2","把下底留成未知数。上底和它合起来，再和高相乘，才得到两份面积。","先做哪一步，能把“除以 2”抵消？","两边除以 2","两边乘 2","现在 15 表示一个梯形。再添一个同样的梯形，就能拼成双份。","两边同乘 2 后，右边变为 30，左边留下两底之和乘高。","146 248 476 248"],"Q100-01":["1","从木头的圆形端面看，每往下一层多一根，想办法让每一层都一样多。","复制一堆以后怎样摆放？","照原样并排","上下倒过来","两层都从 2 根开始，合起来上层仍少、下层仍多。","最少的一层配最多的一层，下一层一边加一，另一边减一，和不变。","258 70 302 70"],"Q101-01":["0","任选一张梯形卡片。找出相对且平行的两条边，在纸上写下物品名和单位。","能直接用手机屏幕上的图量实物尺寸吗？","可以照图量","要量自己的实物","屏幕会随窗口一起缩放，不能当作按实际大小印出的图。","用同一把尺、同一单位，量出两条平行边和它们的垂直距离。","167 254 402 254"],"Q102-01":["6","树苗按占地面积分配。先求整个果园面积，再看看能划出多少个种植单元。","每棵占 10 m²，树的棵数该怎样算？","果园面积乘 10","果园面积除以 10","先试 20 m² 能放几棵树。如果乘 10，就会变成 200 棵。","把总面积每 10 平方米分一份，份数就是棵数。","62 254 322 254 307.56 166 76.44 166 62 254"],"Q103-01":["0","平行四边形要上下两边一样长。试着在两条底上各摆一根一样长的木条。","能把下底 3.5 cm 全部用作平行四边形的底吗？","能用足 3.5 cm","最多只能用 2 cm","看上方，整条上底只有 2 cm，放不下 3.5 cm 的木条。","高固定时，底取到短边允许的最大长度，面积就最大。","204 60 424 60"],"Q103-02":["3","沿着左腰的平行线剪去最大一块，剩下的部分和原图共用哪一个高度？","小三角形的底还等于原下底吗？","底是 3.5 cm","底是 3.5 − 2 cm","下底左侧已经跟着平行四边形一起剪走。","留下的底长 1.5 cm，顶点还在上底，垂直高度没变。","342 258 507 258"],"E097-01":["1","把中队旗的凹口尖端当作起点，向左画线直到旗杆一侧。","横线以上和以下分别是什么形状？","两个长方形","两个梯形","看靠近缺口的那条边，它与旗杆那一边平行吗？","上、下两部分各有一组对边平行，另一组对边不平行。","130 52 450 52 370 172 130 172 130 52"],"E097-02":["0","房顶往上凸，下面的墙直直立着。沿哪条线切，能把屋顶完整取下？","沿屋檐切开，屋顶有几条边？","4 条","3 条","先找到两段斜屋顶，再把分割线也算作一条边。","屋顶由两条斜边和一条水平边围成，下面是四边等长的正方形。","225 85 325 5 425 85"],"E097-03":["1","把风筝的两根骨架看成可以剪开的线，先只沿横着的那根剪。","只剪横杆这一刀能得到几块？","4 块","2 块","竖着的虚线是第二根骨架，它还没有剪开。","上面一个三角形，下面一个三角形。再沿竖线剪才变成四块。","212 138 428 138"],"E097-04":["1","按每一块板的轮廓数，拼在一起的大图形不能另外再算一块。","右上角正方形下方的橙色板有几条边？","3 条","4 条","右侧两个三角形的斜边之间，还有一块四边形。","上下两边平行，两条斜边也平行，这块是平行四边形。","324 278 436 166 548 166 436 278 324 278"],"E097-05":["0","先观察箭头尾部，再沿箭头尖端往回找两个凹角。生活里还能找到类似的牌子吗？","连接两个凹角，右边成为哪种图形？","梯形","三角形","右边最尖处是一个顶点，左边上下还有两个角。","把分割线接在上下两段竖边中间，三段连成三角形的底。","402 14 552 164 402 314 402 14"],"E097-06":["1","把墙看成一块完整的面。横着分时，下面的正方形和上面的三角形各有多高？","屋顶用 2 m 还是 7 m 作高？","7 m","2 m","7 m 包含下方的正方形。三角形的底在屋檐这一层。","从屋檐到屋顶才是三角形的高，正好 2 m。","325 5 325 85"],"E097-07":["2","竖着切开侧墙，试着把头侧过来看，找到梯形的两条平行边。","每个梯形的高是多少？","5 m","2.5 m","5 m 是整面墙的宽。竖切以后中线到外墙只有一半宽。","竖直的 5 m 和 7 m 是两底，水平距离才是高。","225 285 325 285"],"E098-01":["2","从叶片内部开始计数。只算完全盖住的格子，再想想边缘部分怎样影响总数。","18 个整格够不够代表叶片的全部？","正好够","只是下限","沿叶缘走一圈，满格外面还有没数进去的叶片。","每个边格都比零大、比一格小。单数整格偏少，边格全算又偏多。","237 133 265 133"],"E098-02":["3","这片叶子有两类格。把完全覆盖的格和只盖一部分的格分开记。","哪些格要除以 2？","所有格一起除","只把边格折半","整格已经被叶片盖满，不能再算成半格。","边缘有的多、有的少，把每个边格按半格估算。","239 138 239 174"],"E098-03":["1","看近似平行四边形的哪些部分越过叶缘，哪些地方又漏出了一点叶片。","这样得到的是准确面积吗？","和叶片完全相等","只是估计值","两条轮廓没有处处重合，无法保证多出和欠缺的部分恰好相等。","用熟悉的图形替代不规则轮廓，结果只能说大约是多少。","214 271 394 271 466 55 286 55 214 271"],"Q104-01":["2","把菜地沿分界线看成两块。两块共用一条边，但取的底和高不同。","右边选公共边作底，哪条高与它配对？","左边的 33 m","右顶点作的垂线","33 m 是左图上下边的距离。右侧三角形要从右顶点向公共边作垂线。","先固定所选底，再找对面顶点，连接它到公共边的垂足。","354 254 418 73"],"Q105-01":["1","用一小块三角形纸补住缺口。先算整块，再从整块中取走临时补上的纸。","缺口的三角形以竖边作底时，底长多少？","30 cm","60 cm","缺口跨过整面旗的高度，尖端上下各有 30 cm。","两段 30 cm 合起来是 60 cm，垂直这条底的是深入的 20 cm。","450 52 450 292"],"Q105-02":["1","从凹口处横向分出两块梯形。找出横线与外边相比短了多少。","横切以后，梯形短底等于哪段？","20 cm","80 − 20 cm","20 cm 只是从最右端向左退回去的距离。","把缺口深度从全长中扣掉，才是实际留下的 60 cm。","130 172 370 172"],"Q106-01":["0","对着外框和中间的孔看一看，地砖真正覆盖的是哪一部分地面？","直接用 30 − 15 作边长再平方，可以吗？","可以，先减边长","要先分别求面积","拿掉中间一块方砖，剩余形状是一圈，无法直接当成一个小正方形。","外框算满，再减去中间镂空的小正方形，才剩下地砖。","260.5 106.5 377.5 106.5 377.5 223.5 260.5 223.5 260.5 106.5"],"Q107-01":["2","把草地和池塘一起圈起来，再单独圈出有水的位置。题目只问没有水的部分。","求出梯形面积以后，池塘的面积怎样处理？","加上池塘","减去池塘","整个梯形已经包括池塘，再相加会让池塘多算一次。","池塘占掉了原来能铺草的一块，所以从总面积中扣除。","228 124 408 124 408 214 228 214 228 124"],"Q108-01":["0","沿字母 A 的外轮廓看，再数一数白色空缺有几个。","只去掉上面的三角形就够了吗？","够了","还要扣下方梯形","沿底边寻找凹进去的地方，这部分也没有不干胶。","三角孔和底部缺口互不重叠，要从外框中各扣一次。","248 290 270 202 358 202 380 290"],"Q109-01":["1","牌面左侧的文字区和右侧的箭头都要算，下面的支柱只用来支撑。","右边三角形的底是左侧长方形的宽吗？","是，只有 10 cm","不是，要算上下伸出部分","分界线只和长方形共用中间一段，别漏掉上方和下方。","箭头底边从最上端连到最下端，共 20 cm。","402 14 402 314"],"Q110-01":["2","观察地块边缘的小凹凸，先估出平行四边形的底和高，按题目要求最后保留整数。","能先把高取成 20 m 再算吗？","可以提前取整","乘完再取整","高少算 0.1 m，整条地带就会少算 43 × 0.1 平方米。","先保留 20.1 参与乘法，再看面积的十分位。","418 80 418 238"],"Q111-01":["1","从左下角连到右上角，两块三角形各选一条沿格线的边作底。","以上方三角形的左竖边为底，高沿哪个方向？","顺着斜边","沿水平格线","竖边要和横边组成直角，斜线不满足。","把竖边向上延长，再水平连到对面顶点，跨了 8 格。","220 43 460 43"],"Q111-02":["1","沿中间的横线看，先找出线上方的多余部分，再找下方相应的缺口。","把波峰转半圈补进缺口，会多出面积吗？","补进去了就会变大","只换位置，面积不变","移入缺口的部分同时离开了原来的位置。","两边的轮廓成对互补，转动没有增添材料，也没有重叠。","220 163 460 163"],"Q112-01":["2","沿方格池塘的岸边数一圈。水只占了一部分的格子另记，先别并进整格。","所有边格都按一整格算会怎样？","估得偏小","估得偏大","每个边格里除了水还有岸，把整格算进来就连岸也算上了。","整格保留，边格按半格估计，最后还要看每格的面积单位。","328 52 400 52"],"Q113-01":["0","将手掌沿指尖、指缝、掌边描到方格纸上。手腕用一条直线封口。","手指之间的空格也算手掌面积吗？","用整块外框","只看轮廓内部","指缝里的空白并没有被手掌盖住。留意手指的内侧边界。","只有轮廓内的部分算进来。边缘格有的多有的少，可以按半格估。","256 122 275 151 251 103"],"Q114-01":["2","只看四个角的草地。利用边的中点，先量出一个角的两条直角边。","9 × 6 表示几个角的面积？","一个角","两个角","把左上角的三角形复制一份，正好拼成 9 m 乘 6 m 的长方形。","一个角只占这个长方形的一半，再看共有几个这样的角。","132 162 132 24 339 24 132 162"],"Q114-02":["5","大菱形是两种花的总地盘。要把其中上下两块的面积单独找出来。","黄色部分占大菱形的多少？","四分之一","一半","图中上方有一块黄花，下方还藏着同样大的一块。","大菱形平分成 4 块，黄花占其中 2 块。","339 24 442.5 93 339 162 235.5 93 339 24"],"Q114-03":["0","从左右两片红花入手。试把它们看作沿水平方向摆放的两个小菱形。","左、右红花各占整块长方形的四分之一吗？","是整块的四分之一","是大菱形的四分之一","四个角还有草地。四等分只发生在中央的大菱形里。","把整块地先扣掉草地，再平分成 4 份，最后要取左右两份。","132 162 235.5 93 339 162 235.5 231 132 162"],"Q114-04":["1","先说说自己的种植方案。图里举一个例子，把左半块留给草，右半块分给两种花。","右半块从上到下有多长？","已经变成 6 m","仍是 12 m","第一刀沿竖直方向，把 18 m 的长分开，没有分 12 m 的宽。","两块现在都是 9 m 乘 12 m，第二刀再把右侧的宽分成两份。","546 24 546 300"]};const links={"E084-01":{"id":"E084-01","group":"E084-01","page":84,"title":"校园观察 · 花坛占地","keys":["K19"],"href":"areas.html#E084-01","status":"ready","note":""},"E085-01":{"id":"E085-01","group":"E085-01","page":85,"title":"填表 · 平行四边形花坛","keys":["K19","K20"],"href":"areas.html#E085-01","status":"ready","note":""},"E085-02":{"id":"E085-02","group":"E085-02","page":85,"title":"填表 · 长方形花坛","keys":["K19","K20"],"href":"areas.html#E085-02","status":"ready","note":""},"E085-03":{"id":"E085-03","group":"E085-03","page":85,"title":"探究 · 两个花坛谁大","keys":["K19","K20"],"href":"areas.html#E085-03","status":"ready","note":""},"E086-01":{"id":"E086-01","group":"E086-01","page":86,"title":"探究 · 拼成长方形","keys":["K20"],"href":"areas.html#E086-01","status":"ready","note":""},"E086-02":{"id":"E086-02","group":"E086-02","page":86,"title":"例 1 · 花坛面积","keys":["K20"],"href":"areas.html#E086-02","status":"ready","note":""},"Q073-01":{"id":"Q073-01","group":"Q073","page":88,"title":"练习十九 · 第 6 题 · 比较 · 共用一条底","keys":["K21","K20"],"href":"areas.html#Q073-01","status":"ready","note":""},"Q073-02":{"id":"Q073-02","group":"Q073","page":88,"title":"练习十九 · 第 6 题 · 左图 · 共用一条底","keys":["K21","K20"],"href":"areas.html#Q073-02","status":"ready","note":""},"Q073-03":{"id":"Q073-03","group":"Q073","page":88,"title":"练习十九 · 第 6 题 · 右图 · 共用一条底","keys":["K21","K20"],"href":"areas.html#Q073-03","status":"ready","note":""},"Q074-01":{"id":"Q074-01","group":"Q074","page":88,"title":"练习十九 · 第 7 题 · 正方形旁的平行四边形","keys":["K21"],"href":"areas.html#Q074-01","status":"ready","note":""},"Q075-01":{"id":"Q075-01","group":"Q075","page":88,"title":"练习十九 · 第 8 题 · 木框原周长","keys":["K21"],"href":"areas.html#Q075-01","status":"ready","note":""},"Q075-02":{"id":"Q075-02","group":"Q075","page":88,"title":"练习十九 · 第 8 题 · 木框原面积","keys":["K21"],"href":"areas.html#Q075-02","status":"ready","note":""},"Q075-03":{"id":"Q075-03","group":"Q075","page":88,"title":"练习十九 · 第 8 题 · 拉斜后周长","keys":["K21"],"href":"areas.html#Q075-03","status":"ready","note":""},"Q075-04":{"id":"Q075-04","group":"Q075","page":88,"title":"练习十九 · 第 8 题 · 拉斜后面积","keys":["K21"],"href":"areas.html#Q075-04","status":"ready","note":""},"Q076-01":{"id":"Q076-01","group":"Q076","page":88,"title":"练习十九 · 第 9 题 · 反求平行四边形的高","keys":["K26","K20"],"href":"areas.html#Q076-01","status":"ready","note":""},"Q077-01":{"id":"Q077-01","group":"Q077","page":88,"title":"练习十九 · 第 10 题 · 方格 · 整个平行四边形","keys":["K19","K23"],"href":"areas.html#Q077-01","status":"ready","note":""},"Q077-02":{"id":"Q077-02","group":"Q077","page":88,"title":"练习十九 · 第 10 题 · 方格 · 黄色三角形","keys":["K19","K23"],"href":"areas.html#Q077-02","status":"ready","note":""},"Q078-01":{"id":"Q078-01","group":"Q078","page":88,"title":"练习十九 · 第 11 题 · 中点之间的黄色部分","keys":["K21","K23"],"href":"areas.html#Q078-01","status":"ready","note":""},"E089-01":{"id":"E089-01","group":"E089-01","page":89,"title":"探究 · 直角三角形怎么拼","keys":["K22"],"href":"areas.html#E089-01","status":"ready","note":""},"E089-02":{"id":"E089-02","group":"E089-02","page":89,"title":"拼图 · 红领巾的面积公式","keys":["K22"],"href":"areas.html#E089-02","status":"ready","note":""},"E090-01":{"id":"E090-01","group":"E090-01","page":90,"title":"例 2 · 红领巾","keys":["K22"],"href":"areas.html#E090-01","status":"ready","note":""},"E090-02":{"id":"E090-02","group":"E090-02","page":90,"title":"你知道吗 · 半广","keys":["K22"],"href":"areas.html#E090-02","status":"ready","note":""},"Q079-01":{"id":"Q079-01","group":"Q079","page":90,"title":"做一做 · 第 1 题 · 绿色三角形","keys":["K23","K22"],"href":"areas.html#Q079-01","status":"ready","note":""},"Q080-01":{"id":"Q080-01","group":"Q080","page":90,"title":"做一做 · 第 2 题 · 三角尺","keys":["K22"],"href":"areas.html#Q080-01","status":"ready","note":""},"Q081-01":{"id":"Q081-01","group":"Q081","page":90,"title":"做一做 · 第 3 题 · 三角形零件","keys":["K22","K19"],"href":"areas.html#Q081-01","status":"ready","note":""},"Q082-01":{"id":"Q082-01","group":"Q082","page":91,"title":"练习二十 · 第 1 题 · 交通警告标志","keys":["K22"],"href":"areas.html#Q082-01","status":"ready","note":""},"Q083-01":{"id":"Q083-01","group":"Q083","page":91,"title":"练习二十 · 第 2 题 · 左图 · 找底和高","keys":["K19","K22"],"href":"areas.html#Q083-01","status":"ready","note":""},"Q083-02":{"id":"Q083-02","group":"Q083","page":91,"title":"练习二十 · 第 2 题 · 中图 · 找底和高","keys":["K19","K22"],"href":"areas.html#Q083-02","status":"ready","note":""},"Q083-03":{"id":"Q083-03","group":"Q083","page":91,"title":"练习二十 · 第 2 题 · 右图 · 找底和高","keys":["K19","K22"],"href":"areas.html#Q083-03","status":"ready","note":""},"Q084-01":{"id":"Q084-01","group":"Q084","page":91,"title":"练习二十 · 第 3 题 · 左图 · 直角","keys":["K19","K22"],"href":"areas.html#Q084-01","status":"ready","note":"原书实测题，初始值是演示数据。"},"Q084-02":{"id":"Q084-02","group":"Q084","page":91,"title":"练习二十 · 第 3 题 · 中图 · 内部作高","keys":["K19","K22"],"href":"areas.html#Q084-02","status":"ready","note":"原书实测题，初始值是演示数据。"},"Q084-03":{"id":"Q084-03","group":"Q084","page":91,"title":"练习二十 · 第 3 题 · 右图 · 向外延长","keys":["K19","K22"],"href":"areas.html#Q084-03","status":"ready","note":"原书实测题，初始值是演示数据。"},"Q085-01":{"id":"Q085-01","group":"Q085","page":91,"title":"练习二十 · 第 4 题 · 三角形空地铺草坪","keys":["K27","K22"],"href":"areas.html#Q085-01","status":"ready","note":""},"Q086-01":{"id":"Q086-01","group":"Q086","page":91,"title":"练习二十 · 第 5 题 · 三角形玻璃计价","keys":["K27","K22"],"href":"areas.html#Q086-01","status":"ready","note":""},"Q087-01":{"id":"Q087-01","group":"Q087","page":92,"title":"练习二十 · 第 6 题 · 填表 · 第 1 列","keys":["K20","K22"],"href":"areas.html#Q087-01","status":"ready","note":""},"Q087-02":{"id":"Q087-02","group":"Q087","page":92,"title":"练习二十 · 第 6 题 · 填表 · 第 2 列","keys":["K20","K22"],"href":"areas.html#Q087-02","status":"ready","note":""},"Q087-03":{"id":"Q087-03","group":"Q087","page":92,"title":"练习二十 · 第 6 题 · 填表 · 第 3 列","keys":["K20","K22"],"href":"areas.html#Q087-03","status":"ready","note":""},"Q087-04":{"id":"Q087-04","group":"Q087","page":92,"title":"练习二十 · 第 6 题 · 填表 · 第 4 列","keys":["K20","K22"],"href":"areas.html#Q087-04","status":"ready","note":""},"Q087-05":{"id":"Q087-05","group":"Q087","page":92,"title":"练习二十 · 第 6 题 · 填表 · 第 5 列","keys":["K20","K22"],"href":"areas.html#Q087-05","status":"ready","note":""},"Q087-06":{"id":"Q087-06","group":"Q087","page":92,"title":"练习二十 · 第 6 题 · 填表 · 第 6 列","keys":["K20","K22"],"href":"areas.html#Q087-06","status":"ready","note":""},"Q088-01":{"id":"Q088-01","group":"Q088","page":92,"title":"练习二十 · 第 7 题 · 反求三角形的高","keys":["K26","K22"],"href":"areas.html#Q088-01","status":"ready","note":""},"Q089-01":{"id":"Q089-01","group":"Q089","page":92,"title":"练习二十 · 第 8 题 · 共底的一对","keys":["K23"],"href":"areas.html#Q089-01","status":"ready","note":""},"Q089-02":{"id":"Q089-02","group":"Q089","page":92,"title":"练习二十 · 第 8 题 · 扣掉公共部分","keys":["K23"],"href":"areas.html#Q089-02","status":"ready","note":""},"Q089-03":{"id":"Q089-03","group":"Q089","page":92,"title":"练习二十 · 第 8 题 · 另画等面积三角形","keys":["K23"],"href":"areas.html#Q089-03","status":"ready","note":""},"Q090-01":{"id":"Q090-01","group":"Q090","page":92,"title":"练习二十 · 第 9 题 · 两条高反求周长","keys":["K26","K23"],"href":"areas.html#Q090-01","status":"ready","note":""},"Q091-01":{"id":"Q091-01","group":"Q091","page":92,"title":"练习二十 · 第 10 题 · 中点与黄色三角形","keys":["K23"],"href":"areas.html#Q091-01","status":"ready","note":""},"E093-01":{"id":"E093-01","group":"E093-01","page":93,"title":"车窗 · 拼两份","keys":["K24"],"href":"areas.html#E093-01","status":"ready","note":""},"E093-02":{"id":"E093-02","group":"E093-02","page":93,"title":"车窗 · 分成两个三角形","keys":["K24"],"href":"areas.html#E093-02","status":"ready","note":""},"E093-03":{"id":"E093-03","group":"E093-03","page":93,"title":"车窗 · 分出平行四边形","keys":["K24"],"href":"areas.html#E093-03","status":"ready","note":""},"E094-01":{"id":"E094-01","group":"E094-01","page":94,"title":"例 3 · 三峡大坝","keys":["K24"],"href":"areas.html#E094-01","status":"ready","note":""},"Q092-01":{"id":"Q092-01","group":"Q092","page":94,"title":"做一做 · 左边的汽车侧窗","keys":["K24"],"href":"areas.html#Q092-01","status":"ready","note":""},"Q092-02":{"id":"Q092-02","group":"Q092","page":94,"title":"做一做 · 右边的汽车侧窗","keys":["K24"],"href":"areas.html#Q092-02","status":"ready","note":""},"E094-02":{"id":"E094-02","group":"E094-02","page":94,"title":"你知道吗 · 出入相补","keys":["K20","K24"],"href":"areas.html#E094-02","status":"ready","note":""},"Q093-01":{"id":"Q093-01","group":"Q093","page":95,"title":"练习二十一 · 第 1 题 · 水渠横截面","keys":["K24"],"href":"areas.html#Q093-01","status":"ready","note":""},"Q094-01":{"id":"Q094-01","group":"Q094","page":95,"title":"练习二十一 · 第 2 题 · 左图 · 辨认平行边","keys":["K24","K19"],"href":"areas.html#Q094-01","status":"ready","note":""},"Q094-02":{"id":"Q094-02","group":"Q094","page":95,"title":"练习二十一 · 第 2 题 · 中图 · 辨认平行边","keys":["K24","K19"],"href":"areas.html#Q094-02","status":"ready","note":""},"Q094-03":{"id":"Q094-03","group":"Q094","page":95,"title":"练习二十一 · 第 2 题 · 右图 · 辨认平行边","keys":["K24","K19"],"href":"areas.html#Q094-03","status":"ready","note":""},"Q095-01":{"id":"Q095-01","group":"Q095","page":95,"title":"练习二十一 · 第 3 题 · 左图 · 实测","keys":["K24","K19"],"href":"areas.html#Q095-01","status":"ready","note":"原书实测题，初始值是演示数据。"},"Q095-02":{"id":"Q095-02","group":"Q095","page":95,"title":"练习二十一 · 第 3 题 · 右图 · 实测","keys":["K24","K19"],"href":"areas.html#Q095-02","status":"ready","note":"原书实测题，初始值是演示数据。"},"Q096-01":{"id":"Q096-01","group":"Q096","page":95,"title":"练习二十一 · 第 4 题 · 飞机模型的机翼","keys":["K24","K28"],"href":"areas.html#Q096-01","status":"ready","note":""},"Q097-01":{"id":"Q097-01","group":"Q097","page":95,"title":"练习二十一 · 第 5 题 · 左图 · 外面的高","keys":["K25"],"href":"areas.html#Q097-01","status":"ready","note":""},"Q097-02":{"id":"Q097-02","group":"Q097","page":95,"title":"练习二十一 · 第 5 题 · 中图 · 延长出的底","keys":["K25"],"href":"areas.html#Q097-02","status":"ready","note":"按图示采用左侧虚线与右腰平行这一条件。"},"Q097-03":{"id":"Q097-03","group":"Q097","page":95,"title":"练习二十一 · 第 5 题 · 右图 · 两头的水平差","keys":["K25"],"href":"areas.html#Q097-03","status":"ready","note":""},"Q098-01":{"id":"Q098-01","group":"Q098","page":96,"title":"练习二十一 · 第 6 题 · 靠墙的花坛","keys":["K25"],"href":"areas.html#Q098-01","status":"ready","note":""},"Q099-01":{"id":"Q099-01","group":"Q099","page":96,"title":"练习二十一 · 第 7 题 · 列方程求下底","keys":["K26","K24","K09"],"href":"areas.html#Q099-01","status":"ready","note":""},"Q100-01":{"id":"Q100-01","group":"Q100","page":96,"title":"练习二十一 · 第 8 题 · 堆放的圆木","keys":["K32"],"href":"areas.html#Q100-01","status":"ready","note":""},"Q101-01":{"id":"Q101-01","group":"Q101","page":96,"title":"练习二十一 · 第 9 题 · 量一量生活中的梯形","keys":["K24","K19"],"href":"areas.html#Q101-01","status":"ready","note":"自主实测，梯形卡片仅为示例。"},"Q102-01":{"id":"Q102-01","group":"Q102","page":96,"title":"练习二十一 · 第 10 题 · 果园里的树","keys":["K27","K24"],"href":"areas.html#Q102-01","status":"ready","note":""},"Q103-01":{"id":"Q103-01","group":"Q103","page":96,"title":"练习二十一 · 第 11 题 · 剪出最大的一块","keys":["K31","K25"],"href":"areas.html#Q103-01","status":"ready","note":""},"Q103-02":{"id":"Q103-02","group":"Q103","page":96,"title":"练习二十一 · 第 11 题 · 剪后的剩余面积","keys":["K31","K25"],"href":"areas.html#Q103-02","status":"ready","note":""},"E097-01":{"id":"E097-01","group":"E097-01","page":97,"title":"找图形 · 中队旗","keys":["K28","K29"],"href":"areas.html#E097-01","status":"ready","note":""},"E097-02":{"id":"E097-02","group":"E097-02","page":97,"title":"找图形 · 小房子","keys":["K28","K29"],"href":"areas.html#E097-02","status":"ready","note":""},"E097-03":{"id":"E097-03","group":"E097-03","page":97,"title":"找图形 · 风筝","keys":["K28","K29"],"href":"areas.html#E097-03","status":"ready","note":""},"E097-04":{"id":"E097-04","group":"E097-04","page":97,"title":"找图形 · 七巧板","keys":["K28","K29"],"href":"areas.html#E097-04","status":"ready","note":""},"E097-05":{"id":"E097-05","group":"E097-05","page":97,"title":"找图形 · 生活中的组合图形","keys":["K28","K29"],"href":"areas.html#E097-05","status":"ready","note":""},"E097-06":{"id":"E097-06","group":"E097-06","page":97,"title":"例 4 · 沿屋檐横分","keys":["K28"],"href":"areas.html#E097-06","status":"ready","note":""},"E097-07":{"id":"E097-07","group":"E097-07","page":97,"title":"例 4 · 沿屋脊竖分","keys":["K28"],"href":"areas.html#E097-07","status":"ready","note":""},"E098-01":{"id":"E098-01","group":"E098-01","page":98,"title":"例 5 · 树叶面积范围","keys":["K30"],"href":"areas.html#E098-01","status":"ready","note":""},"E098-02":{"id":"E098-02","group":"E098-02","page":98,"title":"例 5 · 按半格估算","keys":["K30"],"href":"areas.html#E098-02","status":"ready","note":""},"E098-03":{"id":"E098-03","group":"E098-03","page":98,"title":"例 5 · 近似平行四边形","keys":["K30"],"href":"areas.html#E098-03","status":"ready","note":""},"Q104-01":{"id":"Q104-01","group":"Q104","page":99,"title":"练习二十二 · 第 1 题 · 新丰小学菜地","keys":["K28","K20","K22"],"href":"areas.html#Q104-01","status":"ready","note":"推定补全，原图未核实。按第 99 页右图重影读作底 35 m、高 12 m。","inferred":true},"Q105-01":{"id":"Q105-01","group":"Q105","page":99,"title":"练习二十二 · 第 2 题 · 中队旗 · 补齐缺口","keys":["K29","K28"],"href":"areas.html#Q105-01","status":"ready","note":""},"Q105-02":{"id":"Q105-02","group":"Q105","page":99,"title":"练习二十二 · 第 2 题 · 中队旗 · 横切两块","keys":["K29","K28"],"href":"areas.html#Q105-02","status":"ready","note":""},"Q106-01":{"id":"Q106-01","group":"Q106","page":99,"title":"练习二十二 · 第 3 题 · 空心地砖","keys":["K29"],"href":"areas.html#Q106-01","status":"ready","note":""},"Q107-01":{"id":"Q107-01","group":"Q107","page":99,"title":"练习二十二 · 第 4 题 · 池外草地","keys":["K29","K24"],"href":"areas.html#Q107-01","status":"ready","note":""},"Q108-01":{"id":"Q108-01","group":"Q108","page":99,"title":"练习二十二 · 第 5 题 · 不干胶字母 A","keys":["K29"],"href":"areas.html#Q108-01","status":"ready","note":""},"Q109-01":{"id":"Q109-01","group":"Q109","page":99,"title":"练习二十二 · 第 6 题 · 游泳馆箭头","keys":["K28"],"href":"areas.html#Q109-01","status":"ready","note":""},"Q110-01":{"id":"Q110-01","group":"Q110","page":100,"title":"练习二十二 · 第 7 题 · 不规则地块","keys":["K30","K41"],"href":"areas.html#Q110-01","status":"ready","note":""},"Q111-01":{"id":"Q111-01","group":"Q111","page":100,"title":"练习二十二 · 第 8 题 · 左图 · 方格四边形","keys":["K28","K30"],"href":"areas.html#Q111-01","status":"ready","note":""},"Q111-02":{"id":"Q111-02","group":"Q111","page":100,"title":"练习二十二 · 第 8 题 · 右图 · 波浪边界","keys":["K28","K30"],"href":"areas.html#Q111-02","status":"ready","note":""},"Q112-01":{"id":"Q112-01","group":"Q112","page":100,"title":"练习二十二 · 第 9 题 · 方格池塘","keys":["K30"],"href":"areas.html#Q112-01","status":"ready","note":"按原图方格重描估算，边格处理不同可有差异。"},"Q113-01":{"id":"Q113-01","group":"Q113","page":100,"title":"练习二十二 · 第 10 题 · 描出自己的手掌","keys":["K30"],"href":"areas.html#Q113-01","status":"ready","note":"每格取 1 cm²，手掌示例可换用个人实测。"},"Q114-01":{"id":"Q114-01","group":"Q114","page":100,"title":"练习二十二 · 第 11 题 · 第（1）问 · 绿草","keys":["K31","K23"],"href":"areas.html#Q114-01","status":"ready","note":""},"Q114-02":{"id":"Q114-02","group":"Q114","page":100,"title":"练习二十二 · 第 11 题 · 第（1）问 · 黄花","keys":["K31","K23"],"href":"areas.html#Q114-02","status":"ready","note":""},"Q114-03":{"id":"Q114-03","group":"Q114","page":100,"title":"练习二十二 · 第 11 题 · 第（1）问 · 红花","keys":["K31","K23"],"href":"areas.html#Q114-03","status":"ready","note":""},"Q114-04":{"id":"Q114-04","group":"Q114","page":100,"title":"练习二十二 · 第 11 题 · 第（2）问 · 自己设计","keys":["K31","K23"],"href":"areas.html#Q114-04","status":"ready","note":""}};
+
 const $=id=>document.getElementById(id)
 const pick=$('pick'),view=$('view'),modal=$('modal'),prefersReducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
-let changes={},lessons=chapter(links),current,index=0
+let changes={},lessons=chapter(links),current,index=0,answers=[]
 for(const {meta:m} of lessons)pick.add(new Option('第 '+m.page+' 页　'+m.id+'　'+m.title,m.id))
-function selectTask(){
- current=lessons.find(x=>x.meta.id===location.hash.slice(1))||lessons[0]
- const {meta:m,question,steps,edit}=current
+function selectTask(id=location.hash.slice(1)){
+ current=lessons.find(x=>x.meta.id===id)||lessons[0]
+ const {meta:m,question,steps,edit,pilot}=current
+ answers=[]
  pick.value=m.id
  $('name').textContent='第 '+m.page+' 页　'+m.title
- $('tag').textContent=(m.inferred?'推定补全，原图未核实 · ':'')+m.id
+ $('tag').textContent=(m.inferred?changes.garden?'已改数 · ':'推定补全，原图未核实 · ':'')+m.id
  $('q').textContent=question
  $('edit').hidden=!edit
  $('edit').textContent=m.inferred?'改读数':'填实测值'
- view.innerHTML=steps.map(([,,,svg],i)=>'<g data-step="'+i+'">'+(svg||'')+'</g>').join('')
+ view.setAttribute('viewBox',pilot?'0 0 740 435':'-10 -16 700 358')
+ view.innerHTML=(pilot?pilot.defs+pilot.lesson.scene():illustrations()+steps.map(([,,,svg],i)=>'<g data-step="'+i+'">'+(svg||'')+'</g>').join(''))+'<g id="mark"></g>'
+ $('steps').innerHTML=steps.map(([name],i)=>'<button aria-label="第 '+(i+1)+' 步，'+name+'"></button>').join('')
  index=0
  show(0,false)
 }
@@ -419,38 +750,84 @@ function animate(group){
    hinge.animate(Array.from({length:16},(_,i)=>{const a=i/15*Math.asin(.6);return {transform:'translate(0px,265px) matrix(1,0,'+(.75-1.25*Math.sin(a))+','+(1.25*Math.cos(a))+',0,0) translate(0px,-265px)'}}),timing)
  }
 }
+function choose(k){
+ const {answers:options,correct,yes,no,points}=current.steps[index][4]
+ const good=k===correct
+ answers[index]=k
+ view.dataset.stepchoice=good?'1':'0'
+ $('response').textContent=good?yes:no
+ $('response').className=good?'good':''
+ Array.from($('choices').children).forEach((el,i)=>{
+  el.className=i===k?(good?'yes':'no'):''
+  el.setAttribute('aria-pressed',i===k)
+ })
+ if(points){
+  const color=good?'#086f62':'#bc451b'
+  $('mark').innerHTML='<polyline points="'+points+'" stroke="white" fill="none" stroke-width="9" stroke-linecap="round"/><polyline points="'+points+'" stroke="'+color+'" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="'+(good?'none':'10 7')+'"/>'
+ }
+}
 function show(next,motion=true){
  const rows=current.steps
- if(next<0||next>=rows.length)return
+ if(!Number.isInteger(next)||next<0||next>=rows.length)return
  for(const anim of view.getAnimations({subtree:true}))anim.cancel()
  const forward=next>index
  index=next
- for(const e of view.children)e.style.display=+e.dataset.step<=index?'':'none'
- for(const e of view.querySelectorAll('[data-last]'))e.style.display=index<=+e.dataset.last?'':'none'
- for(const e of view.querySelectorAll('[data-first]'))e.style.display=index>=+e.dataset.first?'':'none'
+ const [action,math,why,svg,quiz,caption]=rows[index]
+ const stage=rows[index].base
+ if(current.pilot){
+  for(const el of view.querySelectorAll('[data-show]')){
+   const [a,b]=el.dataset.show.split(' ').map(Number)
+   el.classList.toggle('off',index<a||index>b)
+  }
+  $('flowers').style.opacity=index>=3?.29:1
+  $('ruler').style.transform='translateX('+(index>=4?134:0)+'px)'
+  if(motion&&index===1&&!prefersReducedMotion.matches)$('outline').animate([{strokeDasharray:'0 1500'},{strokeDasharray:'1500 1500'}],{duration:760})
+ }else{
+ for(const e of view.querySelectorAll('[data-step]'))e.style.display=+e.dataset.step<=index?'':'none'
+ for(const e of view.querySelectorAll('[data-last]'))e.style.display=stage<=+e.dataset.last?'':'none'
+ for(const e of view.querySelectorAll('[data-first]'))e.style.display=stage>=+e.dataset.first?'':'none'
  if(forward&&motion){
-   animate(view.children[index])
-   if(index===1&&!prefersReducedMotion.matches)for(const e of view.querySelectorAll('[data-tilt]')){
+   animate(view.querySelector('[data-step="'+index+'"]'))
+   if(stage===1&&!quiz&&!prefersReducedMotion.matches)for(const e of view.querySelectorAll('[data-tilt]')){
      const [a,x,y]=e.dataset.tilt.split(' ').map(Number)
      e.style.transformOrigin=x+'px '+y+'px'
      e.animate([{transform:'translate('+(338-x)+'px,'+(164-y)+'px) rotate('+a+'deg)'},{transform:'translate(0px,0px) rotate(0deg)'}],{duration:300,easing:'ease-out'})
    }
  }
- const [action,math,why]=rows[index]
- $('action').textContent=action
+ }
+ $('action').textContent=String(index+1).padStart(2,'0')+'　'+action
  $('math').textContent=math
- $('why').textContent=why
+ $('why').innerHTML=why
+ $('formula').innerHTML=caption||''
+ if(caption&&motion&&!prefersReducedMotion.matches)$('formula').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:170,delay:125,fill:'backwards'})
+ view.setAttribute('aria-label',math+'。'+$('why').textContent)
+ delete view.dataset.stepchoice
+ $('mark').innerHTML=''
+ $('response').textContent=''
+ $('choices').innerHTML=quiz?quiz.answers.map(a=>'<button data-choice>'+a+'</button>').join(''):''
+ if(quiz&&answers[index]!=null)choose(answers[index])
  $('board').classList.toggle('end',index===rows.length-1)
  $('prev').disabled=!index
- $('next').disabled=index===rows.length-1
+ $('next').disabled=index===rows.length-1&&current===lessons.at(-1)
+ $('next').textContent=index===rows.length-1&&current!==lessons.at(-1)?'下一题 →':'下一步 →'
  $('pos').textContent=(index+1)+' / '+rows.length
- $('steps').innerHTML=rows.map((_,i)=>'<i class="'+(i===index?'now':i<index?'done':'')+'"></i>').join('')
+ Array.from($('steps').children).forEach((el,i)=>el.className=i===index?'now':i<index?'done':'')
 }
-pick.onchange=()=>{location.hash=pick.value;pick.blur()}
-window.onhashchange=selectTask
-$('stage').onclick=$('next').onclick=()=>show(index+1)
+function pickTask(id){
+ if(location.hash==='#'+id)selectTask(id)
+ else location.hash=id
+}
+pick.onchange=()=>{pickTask(pick.value);pick.blur()}
+window.onhashchange=()=>selectTask()
+$('graph').onclick=()=>show(index+1)
+$('next').onclick=()=>index===current.steps.length-1?pickTask(lessons[lessons.indexOf(current)+1].meta.id):show(index+1)
 $('prev').onclick=()=>show(index-1)
-$('restart').onclick=()=>show(0)
+$('restart').onclick=()=>{answers=[];show(0)}
+for(const [id,fn] of [['steps',show],['choices',choose]])$(id).onclick=e=>{
+ const b=e.target.closest('button')
+ if(b)fn(Array.from($(id).children).indexOf(b))
+}
+window.lessonQA={open:selectTask,go:n=>show(n,false),state:()=>({id:current.meta.id,index,count:current.steps.length})}
 window.addEventListener('keydown',e=>{
  if(modal.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return
  if(e.repeat&&['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();return}
@@ -467,7 +844,7 @@ $('edit').onclick=()=>{
 function applyValues(){
  lessons=chapter(links,changes)
  modal.close()
- selectTask()
+ selectTask(current.meta.id)
 }
 $('cancel').onclick=()=>modal.close()
 $('example').onclick=()=>{delete changes[current.edit.key];applyValues()}

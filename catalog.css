@@ -141,19 +141,3 @@ h2{font-size:21px}
   .row{margin:0 10px;gap:8px}.pair .icon,.pages .icon{display:none}.pages,.pair{font-size:12px}
   .row:not(.question) .pages{padding-right:68px}.go{display:none}
 }
-
-.tools{gap:12px}
-#refine{padding:7px 12px;gap:6px}
-#refine[hidden]{display:none}
-#options form{display:grid;gap:16px}
-#options select{width:100%;border:1px solid var(--line);border-radius:8px;padding:0 8px}
-.question{position:relative}
-.question h3 a:after{content:"";position:absolute;inset:0}
-.question .keys a,.question .action{position:relative}
-.question:hover h3{color:var(--green)}
-#tabs svg.star{fill:currentColor;stroke:none}
-@media(max-width:760px){
-  #tabs{gap:12px}
-  .tools{gap:8px}
-  .row:not(.question) .pair{justify-self:start}
-}
