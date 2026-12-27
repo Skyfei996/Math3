@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>好奇心俱乐部 · 数学游乐场</title>
+<style>
+:root{--ink:#172e3c;--paper:#fcf9f0;--soft:#51646a;--edge:#d7dace;--red:#e45136;--accent:#ffd465;--wash:#fff2c7;--deep:#925300;color:var(--ink);background:var(--paper);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:16px;line-height:1.6}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:radial-gradient(#b3aa8725 1px,transparent 1px) 0 0/17px 17px;min-height:100vh}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;text-decoration:none}
+button{border:0;background:transparent;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1661c2;outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+[data-route="1"]{--accent:#9ce3ce;--wash:#ddf6e8;--deep:#16614f}
+[data-route="2"]{--accent:#ffb79d;--wash:#ffe7d9;--deep:#9d3e2d}
+.wrap{width:min(1112px,91%);margin:auto}
+header,.brand,.links,.row,.pill,.route-head,.step,.spread{display:flex;align-items:center}
+header,.spread,.route-head{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--edge)}
+.brand{gap:9px;font-weight:950;font-size:21px;letter-spacing:1px}
+.brand svg{width:44px}
+.links,.row{gap:10px;flex-wrap:wrap}
+.icon{width:1.25em;flex:none}
+.pill{justify-content:center;gap:7px;min-height:44px;padding:8px 17px;background:#fffcf4;border:1.5px solid var(--ink);border-radius:24px;font-weight:700;font-size:15px}
+.hero{text-align:center;padding:clamp(34px,6vh,70px) 0 36px}
+.hero h1{font-size:clamp(33px,4vw,55px);font-weight:950;line-height:1.4;letter-spacing:1.5px}
+.hero em{position:relative;font-style:normal;display:inline-block}
+.hero em svg{width:106%;position:absolute;top:91%;left:-3%}
+.hero p{margin-top:19px;color:var(--soft);font-size:17px}
+.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.book{border:2px solid var(--ink);border-radius:25px;overflow:hidden;background:#fffef9;box-shadow:0 5px 0 var(--ink)}
+.cover{position:relative;display:block;background:var(--accent);border-bottom:2px solid var(--ink)}
+.cover svg{max-height:215px}
+.cover .glyph{transform-origin:50% 70%;transition:transform .24s}
+.route-head{padding:19px 22px 10px;gap:10px}
+.route-head h2{font-size:25px;line-height:1.3;font-weight:950}
+.route-head span{font-size:14px;font-weight:600;color:var(--deep)}
+.contents{padding:0 22px 12px}
+.step{font-weight:650;min-height:55px;gap:11px;border-bottom:1px dashed #cbd1c7}
+.step:last-child{border:0}
+.step .icon{margin-left:auto;transition:transform .2s}
+.num{background:var(--wash);color:var(--deep);font:bold 14px/28px system-ui;text-align:center;border-radius:9px;min-width:28px}
+.start{margin:32px auto 0;gap:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:650}
+.start svg{width:22px;color:var(--red)}
+.start u{text-underline-offset:5px;text-decoration-style:dashed}
+footer{padding:36px 0;color:var(--soft);font-size:13px;text-align:center;letter-spacing:.5px}
+dialog{background:var(--paper);color:var(--ink);max-height:86vh;width:min(560px,92%);border:2px solid var(--ink);border-radius:24px;padding:24px 28px}
+dialog::backdrop{background:#0b283d75}
+dialog h2{font-size:23px}
+dialog h3{margin:17px 0 5px;font-size:17px}
+dialog p{margin:9px 0;color:#354950}
+dialog .close{border-radius:50%;min-width:44px;min-height:44px;background:white;border:1px solid var(--ink);font-size:21px}
+dialog blockquote{margin:15px 0;padding:15px 18px;background:var(--wash);border-radius:14px;font-weight:bold}
+dialog small{display:block;color:var(--soft);border-top:1px dashed var(--edge);margin-top:15px;padding-top:12px}
+
+dialog{padding:27px 30px}
+#manual{max-height:88dvh}
+#manual h2{line-height:1.35}
+.decision{display:flex;align-items:center;padding:12px 16px;justify-content:space-between;font-size:17px;font-weight:700;width:100%;margin-top:10px;border:1.6px solid var(--ink);border-radius:13px;background:ivory;color:var(--ink);box-shadow:0 2px var(--ink)}
+.decision[aria-current]{background:var(--accent)}
+dialog button:active,.press:active{translate:0 2px;box-shadow:none}
+.choices h3{margin-top:20px}
+.choices a{min-height:44px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--edge)}
+.choices a[aria-current]{color:var(--deep)}
+body[data-route] footer{display:none}
+body[data-route] .wrap{width:min(1190px,94%);height:100dvh;display:grid;grid-template-rows:68px minmax(0,1fr)}
+body[data-route] header{height:auto;border:0}
+body[data-route] .brand{font-size:18px}
+body[data-route] .brand svg{width:37px}
+body[data-route] .links{gap:8px}
+body[data-route] .pill{font-size:15px;min-height:44px;padding:8px 15px}
+body[data-route] #main{display:grid;grid-template-rows:minmax(0,1fr) 91px;min-height:0}
+#basename{font-size:16px;display:flex;align-items:center;gap:12px;font-weight:700;margin:0 auto 0 16px}
+#basename:before{content:"";height:21px;border-left:1.5px solid #aeb8b7}
+#basename b{background:var(--accent);border:1.5px solid var(--ink);padding:3px 11px;border-radius:20px;font-size:14px}
+#board{min-height:0;display:grid;grid-template-rows:103px minmax(0,1fr) 65px 70px;background:#fffef8;border:2px solid var(--ink);border-radius:26px;box-shadow:0 5px var(--ink);position:relative}
+#board:before{content:"";pointer-events:none;position:absolute;inset:0;border-radius:24px;background:linear-gradient(180deg,var(--wash),transparent 30%,transparent 75%,var(--wash));opacity:.67}
+#board>*{position:relative}
+#prompt{display:flex;align-items:center;justify-content:center;gap:19px;padding:11px 26px 0}
+#badge{border-radius:50%;border:2px solid var(--ink);height:68px;width:68px;flex-shrink:0;display:grid;place-items:center;background:var(--accent);overflow:hidden}
+#badge svg{transform:scale(1.48)}
+#prompt h1{max-width:950px;font-weight:850;font-size:clamp(22px,2.1vw,30px);line-height:1.44;letter-spacing:.3px;text-wrap:pretty}
+#board.opening h1{font-size:clamp(18px,1.55vw,22px);font-weight:700;line-height:1.55}
+#prompt:has(h1:empty){visibility:hidden}
+#canvas{height:100%;width:100%;min-height:0;user-select:none;display:block;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:visible}
+#canvas text{font-family:inherit;font-weight:700;font-variant-numeric:tabular-nums}
+#drawing{fill:var(--ink)}
+#canvas [data-do],#canvas [data-drag]{cursor:pointer;touch-action:none}
+#canvas [data-drag]{cursor:grab}
+#canvas.grabbing,#canvas.grabbing *{cursor:grabbing}
+#canvas .clue,#canvas [data-do]:focus-visible{filter:drop-shadow(0 0 5px #cd4c00)}
+#canvas [data-drag]:hover,#canvas [data-do]:hover{filter:drop-shadow(0 3px 2px #172e3c44)}
+#canvas [data-do]:active{filter:brightness(.93)}
+#caption{display:grid;place-items:center;text-align:center;padding:0 22px;line-height:1.48;font-size:clamp(18px,1.48vw,23px);font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums;text-wrap:balance}
+#caption[data-tone="stop"]{color:#993922}
+#caption[data-tone="hint"]{color:#165285}
+#caption[data-tone="done"]{color:#0a5946}
+#board.opening #caption{font-size:clamp(20px,1.7vw,26px);color:var(--ink)}
+#props{display:flex;min-width:0;align-items:center;justify-content:center;padding:1px 14px 14px;gap:12px;flex-wrap:wrap}
+#props .invite{font-weight:650;font-size:17px;line-height:1.45;text-align:center}
+.invite b{border-radius:7px;background:var(--accent);padding:3px 7px;margin-right:8px;white-space:nowrap}
+.press{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:47px;font-size:17px;font-weight:700;line-height:1.35;padding:9px 18px;background:#fffef9;color:var(--ink);border:1.7px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);transition:box-shadow .14s,translate .14s}
+.press.tool{background:var(--accent)}
+.press.tool.clue{outline:3px solid #1661c2;outline-offset:3px}
+.press:disabled{background:#e8e9df;color:#4c5d61;box-shadow:none;border-color:#a6afa8;cursor:default}
+#next{background:var(--ink);color:#fff;box-shadow:0 3px var(--accent)}
+#next[data-wait]{background:#fffef8;color:var(--ink);box-shadow:0 3px var(--ink)}
+#next[data-final]{background:var(--accent);color:var(--ink);box-shadow:0 3px var(--ink)}
+#nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+#nav .row{gap:18px;flex-wrap:nowrap}
+#nav .row:last-child{justify-content:end}
+.textbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;color:#374d55;font-size:16px;font-weight:700}
+#nav button{white-space:nowrap}
+#trail{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+#trail i{display:block;width:10px;height:10px;border-radius:12px;background:#c9ccc4}
+#trail i.current{width:22px;border:1.5px solid var(--ink);background:var(--accent)}
+#trail i.past{background:var(--ink)}
+#trail span{margin-left:8px}
+.forecast{display:flex;align-items:center;width:min(235px,98%);font-size:16px}
+.forecast input{flex:1;min-width:0;background:#fffef9;color:var(--ink);font:inherit;border:1px dashed #7e8d8a;border-radius:12px;padding:8px 13px;min-height:44px}
+.forecast input::placeholder{color:#5d6e70;font-size:15px}
+.guess:nth-child(2){background:#fffef8}
+#memory{overflow-wrap:anywhere}
+@media(min-width:811px){
+  #prompt{padding-inline:10%}
+  #badge{position:absolute;left:3%}
+  #prompt h1{text-align:center}
+  #board.opening h1{text-align:left}
+  #props .invite{max-width:76%}
+}
+@media(hover:hover){
+  .cover:hover .glyph{transform:translateY(-4px) rotate(-3deg)}
+  .step:hover,.textbtn:hover,.start:hover,.choices a:hover{color:var(--deep)}
+  .step:hover .icon{transform:translateX(4px)}
+  .decision:hover,.press:not(:disabled):hover,.pill:hover{translate:0 -1.5px}
+}
+.press:not(:disabled):active,#next:active{translate:0 2px;box-shadow:none}
+@media(min-width:811px) and (max-height:840px){
+  header{height:68px}.hero{padding:22px 0 26px}.hero h1{font-size:43px}.hero p{margin-top:13px}
+  .cover svg{max-height:187px}.route-head{padding-top:14px}.step{min-height:50px}.start{margin-top:27px}footer{padding:20px 0}
+  #board{grid-template-rows:93px minmax(0,1fr) 62px 66px}
+  body[data-route] #main{grid-template-rows:minmax(0,1fr) 84px}
+}
+@media(max-width:1000px){
+  .wrap{width:94%}.shelves{gap:14px}.contents{padding:0 14px 8px}.route-head{padding:16px 14px 8px}.route-head h2{font-size:23px}.route-head span{font-size:13px}.step{gap:7px;font-size:15px}
+  #nav .row{gap:10px}#trail i{display:none}#basename b{display:none}
+  #badge{height:56px;width:56px}
+  #board{grid-template-rows:112px minmax(0,1fr) 72px 74px}
+}
+@media(max-width:810px){
+  .wrap{width:min(92%,610px)}header{height:70px}.shelves{grid-template-columns:1fr;gap:18px}
+  .book{display:grid;grid-template-columns:38% 1fr;border-radius:20px;box-shadow:0 3px var(--ink)}
+  .cover{grid-row:1/3;border-right:2px solid var(--ink);border-bottom:0;display:grid;align-content:center}
+  .route-head h2{font-size:22px}.route-head span{display:none}.step{min-height:48px}
+  .hero{padding:25px 0}.hero p{margin-top:13px;font-size:15px}
+  body[data-route] .wrap{width:96%;height:auto;grid-template-rows:auto auto}
+  body[data-route] header{min-height:64px;gap:4px;padding:8px 2px}
+  body[data-route] #main{display:block}
+  body[data-route] .brand span,#basename:before,#nav .textbtn span{display:none}
+  #basename{font-size:15px;margin-left:4px}body[data-route] .links{gap:5px}
+  body[data-route] .pill{font-size:14px;padding:7px 10px}
+  #prompt{padding:14px;gap:9px;min-height:86px}
+  #board.opening h1{font-size:17px}#prompt h1{font-size:21px}
+  #board{display:block;border-radius:18px}
+  #canvas{width:100%;height:auto;min-height:0}
+  #caption{min-height:75px;padding:10px 12px;font-size:17px}
+  #props{padding:7px 6px 19px;gap:10px;min-height:68px}
+  .opening #props{gap:12px 8px}
+  .opening .guess{padding:8px 10px;font-size:15px}
+  .forecast{width:85%}
+  #nav{display:flex;justify-content:space-between;gap:4px;margin:18px 0}
+  .press{font-size:16px;padding:8px 14px}
+  #nav .row{gap:5px}
+}
+@media(max-width:560px){
+  .brand{font-size:17px;gap:6px;letter-spacing:.3px}.brand svg{width:35px}.links{gap:4px}.links .pill{font-size:14px;padding:6px 11px}.hero h1{letter-spacing:0;font-size:31px}
+  .step{font-size:14px;gap:6px}.step .num{font-size:12px;min-width:21px;line-height:23px;border-radius:7px}
+  .contents{padding:0 10px 5px}.route-head{padding:12px 10px 3px}.route-head h2{font-size:20px}
+  .book{grid-template-columns:34% 1fr}.cover svg{width:125%;margin-left:-12.5%}.cover{overflow:hidden}
+  .start{font-size:14px}footer{font-size:12px;padding:24px 0}
+  dialog{padding:20px}.pill{padding:8px 12px}
+  body[data-route] .pill{padding:4px 8px;font-size:13px}body[data-route] .pill .icon,#badge,#trail,#nav .press .icon{display:none}
+  body[data-route] .brand svg{width:29px}#basename{font-size:14px;line-height:1.35}
+  #nav .press{white-space:normal;font-size:15px;padding:7px 10px}
+  #nav .row:last-child{min-width:0}#next{max-width:153px}
+  .forecast{gap:6px}.forecast input{padding:7px}.forecast input::placeholder{font-size:13px}#nav .row{gap:2px}
+  #board.opening #caption{font-size:18px}
+}
+@media(max-width:370px){
+  .step .icon{display:none}.hero h1{font-size:27px}.hero p{font-size:14px}.book{grid-template-columns:31% 1fr}.step{font-size:13.5px}
+  body[data-route] .brand svg{width:26px}
+  body[data-route] #basename{font-size:13px;margin-left:1px}
+  body[data-route] .pill{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#home" aria-label="好奇心俱乐部，回到首页">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 4Q26 0 29 9L32 14 42 13Q49 15 43 23L38 28 41 39Q41 45 32 41L24 37 15 43Q8 47 9 37L10 28 3 21Q-1 16 7 15L16 14Z" fill="#ffd465" stroke="#172e3c" stroke-width="2.6" stroke-linejoin="round"/><path d="M19 21v4m10-4v4m-9 4q4 5 8 0" fill="none" stroke="#172e3c" stroke-width="3" stroke-linecap="round"/></svg><span>好奇心俱乐部</span>
+  </a>
+  <div id="basename" hidden></div><div class="links"><button hidden class="pill" id="recall">题目</button><button hidden class="pill" id="settings">换条件</button><button class="pill" id="guide" aria-haspopup="dialog">家长手册</button></div>
+</header>
+<main id="main"></main>
+<footer>数学游乐场　·　简易方程与多边形的面积</footer>
+</div>
+<dialog id="manual" aria-labelledby="guide-title">
+  <div class="spread"><h2 id="guide-title">陪他玩第一局</h2><form method="dialog"><button class="close" aria-label="关闭手册">×</button></form></div>
+  <div id="advice"></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ink='#172e3c', coral='#ff7e5d', gold='#ffd465', mint='#9ce3ce', ivory='#fffdf4';
+const icons={
+  arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  hint:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4',
+  again:'M3 11a9 9 0 1 1 3 8M3 4v7h7',
+  shuffle:'M3 5h3c6 0 6 14 12 14h3m-4-4 4 4-4 4M3 19h3q2 0 4-4m4-6q2-4 4-4h3m-4-4 4 4-4 4'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="${icons[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const routes=[
+  {name:'魔术师',tag:'把秘密演出来',links:['读心术','花坛剪拼','梯形卡']},
+  {name:'小侦探',tag:'专挑爸爸的错',links:['鸡兔案','木框案','顶点案']},
+  {name:'游园会总管',tag:'今天你管钱',links:['买门票','刷墙面','订旗子']}
+];
+// 各角色的纸偶和实验道具共用同一套图形。
+const group=(x,y,k,body,angle=0)=>`<g transform="translate(${x} ${y}) scale(${k}) rotate(${angle})">${body}</g>`;
+const dot=(x,y,r,fill=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const path=(d,fill='none',w=3,stroke=ink,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;
+const rect=(x,y,w,h,fill,r=0,sw=2.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${ink}" stroke-width="${sw}"/>`;
+const label=(x,y,str,sz=18,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${sz}">${str}</text>`;
+const line=(x,y,a,b,w=2,c=ink,dashed=false)=>path(`M${x} ${y}L${a} ${b}`,'none',w,c,dashed?'stroke-dasharray="5 5"':'');
+const stroke='stroke-linecap="round" stroke-linejoin="round"';
+const sparkle=(x,y,k=1,fill=ivory)=>group(x,y,k,path('M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z',fill,2.4));
+const ears=path('M-29-12Q-56-70-34-73Q-18-75-10-28L9-28Q17-80 36-73Q52-68 29-10',ivory)+path('M-24-30L-34-58M22-30 33-58','none',8,'#ffb498');
+const smile=dot(-15,-2,4)+dot(15,-2,4)+path('M-6 7Q0 15 6 7','none',3)+path('M-28 7h5m46 0h5','none',6,'#ffac98');
+const rabbit=ears+path('M-24-21C-52-13-50 30 0 30S51-14 24-21Q0-32-24-21Z',ivory)+smile;
+const chick=path('M-10-26Q-28-52-4-38Q1-56 10-28',coral)+path('M0-31C-22-31-40-18-40 5Q-39 33 0 33Q39 33 40 5C40-18 22-31 0-31Z',gold)+dot(-15,-2,4)+dot(15,-2,4)+path('M-10 7Q0-2 10 7L0 15Z',coral,2.5)+path('M-29 9h6m46 0h6','none',6,'#ffa488');
+const cat=path('M-39-5L-40-37Q-40-44-31-39L-14-26Q0-30 14-26L31-39Q40-44 40-37L39-5C53 41-53 41-39-5Z',gold)+smile+path('M-31 1l-17-4m17 10-16 5m78-11 17-4M31 7l16 5M0-26v9m-10-7 2 6m18-6-2 6','none',2.5);
+const covers=[
+  group(0,0,1,`
+  ${group(162,100,1.04,rabbit,-9)}
+  ${path('M103 122H231L218 191Q169 206 116 191Z',ink)}
+  ${path('M106 137Q167 157 228 137L225 155Q165 178 109 155Z',coral)}
+  ${path('M92 114Q165 130 242 114Q265 112 248 128Q165 151 85 128Q67 110 92 114Z','#416181')}
+  ${group(224,103,1,rect(-5,-66,10,95,ink,3)+rect(-5,-68,10,23,ivory,2),33)}
+  ${group(119,122,1,rect(-12,-9,24,20,ivory,10),7)}${group(209,122,1,rect(-12,-9,24,20,ivory,10),-9)}
+  ${sparkle(161,170,.82,gold)}${sparkle(254,31,1,ivory)}${sparkle(75,77,1.1,coral)}${sparkle(280,115,.7)}
+  ${path('M85 150l-16 7m22 3-9 12M109 47l-16-9m15 19-9 1')}
+  `),
+  `${group(166,132,1.42,chick)}
+  ${path('M113 114Q113 57 164 57Q215 58 221 112Q180 98 113 114Z','#d58d52')}
+  ${path('M160 59Q187 72 185 102M153 59Q134 70 132 108','none',2.5)}
+  ${dot(160,54,6,'#9b6343')}${path('M103 106Q157 86 220 104L234 115Q171 103 107 123Q89 121 103 106Z','#f0b575')}
+  ${path('M116 112Q90 123 106 151L124 137Z','#d58d52')}
+  ${path('M133 174Q168 187 198 174L207 191Q169 202 123 188Z',coral)}
+  ${group(187,128,1,rect(-7,20,14,55,'#875939',6)+rect(-8,26,16,12,gold,2)+dot(0,0,31,ivory)+dot(0,0,24,'#c7edf6')+dot(0,0,7)+dot(9,-9,6,'white'),-53)}
+  ${group(223,158,1,path('M-14 1Q0-23 13-9Q24 6 3 12Q-18 17-14 1Z',gold))}
+  ${path('M75 77Q76 56 93 58C116 64 95 85 91 89','none',6)}${dot(89,100,3.8)}
+  ${sparkle(251,77,1.1)}${sparkle(84,163,.85,gold)}${path('M137 35l-8-12m-4 18-11-3m120 72 13-4m-9 13 14 3')}`,
+  `${rect(99,76,151,108,'#db8764',4)}${rect(111,86,127,82,'#724c44',2)}
+  ${group(174,132,1,cat)}
+  ${rect(86,154,177,39,'#fff2c7',6)}${rect(82,151,185,10,'#ed966a',5)}
+  ${[0,1,2,3,4].map(i=>path(`M${104+28*i} 47h28l${-14+7*(i+1)} 34v4q-17.5 26-35 0v-4Z`,i%2?ivory:coral,2.5)).join('')}
+  ${rect(101,39,146,12,'#ffe294',4)}
+  ${group(177,175,.75,path('M-38-11H38V-5Q27 0 38 5V11H-38V5Q-27 0-38-5Z',mint,3)+path('M-17-4v8m10-8v8m10-8v8m10-8v8','none',3))}
+  ${path('M115 39V8L149 19L115 29Z',gold)}${sparkle(270,61,.9)}${sparkle(69,118,1,gold)}${path('M260 110l12-6m-10 16 17 2M91 46l-9-11m2 20-13-3')}`
+];
+function portrait(i){
+  return `<svg aria-hidden="true" viewBox="0 0 346 218" ${stroke}>
+   <ellipse cx="173" cy="193" rx="98" ry="10" fill="${ink}" opacity=".13"/>
+   ${dot(49,54,3)}${dot(298,159,3)}${dot(265,24,2.5)}
+   <g class="glyph">${covers[i]}</g></svg>`;
+}
+const dim=(x,y,a,b,txt,side=1)=>{
+  const flat=y===b, dx=flat?0:5,dy=flat?5:0;
+  return line(x,y,a,b,1.5)+line(x-dx,y-dy,x+dx,y+dy)+line(a-dx,b-dy,a+dx,b+dy)
+    +label((x+a)/2+(flat?0:10*side),(y+b)/2+(flat?(side===1?23:-9):6),txt,18,flat?'middle':(side===1?'start':'end'));
+};
+const right=(x,y,dir=1)=>path(`M${x} ${y-10}h${10*dir}v10`,'none',1.8);
+function home(){
+  document.body.removeAttribute('data-route');
+  $('main').innerHTML=`<section class="hero"><h1>今天，你想<em>当谁<svg viewBox="0 0 150 14" aria-hidden="true"><path d="M3 11Q53 0 145 6" stroke="#ff8057" stroke-width="6" fill="none" stroke-linecap="round"/></svg></em>？</h1>
+   <p>演一次魔术，查一份报告，或者替全家管钱。</p></section>
+   <div class="shelves">${routes.map((r,i)=>`<section class="book" data-route="${i}">
+     <a class="cover" href="#${lessons[i*3].key}" aria-label="${r.name}，开始第一幕">${portrait(i)}</a>
+     <div class="route-head"><h2>${r.name}</h2><span>${r.tag}</span></div>
+     <div class="contents">${lessons.slice(i*3,i*3+3).map((l,j)=>`<a class="step" href="#${l.key}"><span class="num">0${j+1}</span>${l.name}${icon('arrow')}</a>`).join('')}</div>
+   </section>`).join('')}</div>
+   <a class="start" href="#garden">${icon('shuffle')}第一次来？<u>试试把斜花坛剪成长方形</u>${icon('arrow')}</a>`;
+}
+// 一张画纸，不动的道具留在原处。只移动这一拍发生了改变的部分。
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const scratch=document.createElementNS('http://www.w3.org/2000/svg','g');
+const digits=/-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g;
+const prediction={
+  mind:['小兔说它绝对没报错。你信它吗？','我信小兔','我怀疑它'],
+  garden:['爸爸准备订 30 盆花，快帮他拿个主意！','让他下单','等一下，买多了'],
+  card:['不许拿尺子！你猜下底比 6 厘米长吗？','比 6 厘米长','不超过 6 厘米'],
+  animals:['爸爸说他一条腿都没数错。你信不信？','我信爸爸','肯定有破绽'],
+  frame:['木条都没短，就能保证地盘一样大吗？','一样大','推斜会变小'],
+  peak:['让顶点跑到底边外面，面积一定会变吗？','一定变','有办法不变'],
+  tickets:['表弟说也想来。多买一张散票，还是换家庭票？','买散票','换家庭票'],
+  wall:['店主说先买 5 桶就够了，听他的吗？','够刷整面墙','还得补几桶'],
+  flag:['缺口剪得更深，哪家店可能降价？','我猜是甲','我猜是乙']
+};
+const tweenAttr=new Set(['transform','d','points','x','y','x1','y1','x2','y2','cx','cy','width','height','r']);
+const challenges={
+  mind:['试试报 35','换成 31'],garden:['少一排呢？','换宽花坛'],card:['换大卡片','换短上底'],
+  animals:['查 35 个头','多一条腿呢？'],frame:['换小木框','换大木框'],peak:['底缩短了','再换块草地'],
+  tickets:['涨价 5 角','家庭票打折'],wall:['每桶少刷点','换大桶漆'],flag:['乙店降价','乙店涨价']
+};
+function tween(node,k,from,to){
+  if(!tweenAttr.has(k)||!from||from.replace(digits,'#')!==to.replace(digits,'#'))return;
+  const start=from.match(digits)?.map(Number),end=to.match(digits)?.map(Number);
+  if(!start||start.length!==end?.length)return;
+  return amount=>{
+    let i=0;
+    node.setAttribute(k,amount===1?to:to.replace(digits,()=>{const j=i++;return start[j]+amount*(end[j]-start[j])}));
+  };
+}
+function patchLayer(node,target,changes,locked=false){
+  const keep=[...node.children],keys=new Map(keep.filter(c=>c.hasAttribute('data-id')).map(c=>[c.getAttribute('data-id'),c]));
+  let at=0;
+  for(const src of [...target.children]){
+    const id=src.getAttribute('data-id');
+    const before=node.children[at]||null;
+    let live=id?keys.get(id):before;
+    if(!live||live.tagName!==src.tagName||live.getAttribute('data-id')!==id){
+      live=src.cloneNode(true);
+      node.insertBefore(live,before);
+      if(changes&&id&&!/^(clipPath|defs|mask)$/.test(live.tagName)){
+        const reveal=live.animate([{opacity:.18},{opacity:1}],{duration:225,easing:'ease-out'});
+        changes.push(u=>{if(u===1)reveal.finish()});
+      }
+    }else{
+      if(live!==before)node.insertBefore(live,before);
+      const movable=locked||!!id;
+      for(const attr of [...live.attributes])if(!src.hasAttribute(attr.name))live.removeAttribute(attr.name);
+      for(const {name,value} of src.attributes){
+        const prev=live.getAttribute(name);
+        if(prev===value)continue;
+        const motion=movable&&changes&&tween(live,name,prev,value);
+        if(motion)changes.push(motion);
+        else live.setAttribute(name,value);
+      }
+      if(src.children.length)patchLayer(live,src,changes,movable);
+      else if(live.textContent!==src.textContent||live.children.length)live.textContent=src.textContent;
+    }
+    at++;
+  }
+  while(node.children.length>at)node.lastElementChild.remove();
+}
+const lessons=[], add=lesson=>lessons.push(lesson);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const read=(t,s)=>typeof t==='function'?t(s):t??'';
+const registry=new Map();
+let round=null, lesson=null, lessonIndex=-1, movement=null, gesture=null;
+function finish(){
+  if(!movement)return;
+  const {motion,raf,after}=movement;
+  movement=null;
+  cancelAnimationFrame(raf);
+  for(const set of motion)set(1);
+  after();
+}
+function showDrawing(markup,animate,after){
+  const layer=$('drawing'),motion=[];
+  scratch.innerHTML=markup;
+  const play=animate&&!reduced.matches;
+  patchLayer(layer,scratch,play?motion:null);
+  if(!play){after();return}
+  const began=performance.now(),duration=motion.length?310:225;
+  movement={motion,after,raf:0};
+  function advance(t){
+    const u=Math.min(1,Math.max(0,(t-began)/duration));
+    if(u>=1){finish();return}
+    const v=1-(1-u)**3;
+    for(const set of motion)set(v);
+    movement.raf=requestAnimationFrame(advance);
+  }
+  movement.raf=requestAnimationFrame(advance);
+}
+function displayMessage(msg,tone=''){
+  $('caption').dataset.tone=tone;
+  $('caption').textContent=msg;
+}
+function buttons(list){
+  const props=$('props');
+  if(!round.i){
+    if(!$('guess')){
+      const [,a,b]=prediction[lesson.key];
+      props.innerHTML=`<button class="press tool guess">${a}</button><button class="press tool guess">${b}</button><label class="forecast"><input aria-label="写下自己的猜想，选填" id="guess" maxlength="24" autocomplete="off" placeholder="也可以写下自己的猜想"></label>`;
+      $('guess').value=round.guess;
+      $('guess').oninput=e=>{round.guess=e.target.value};
+      props.querySelectorAll('.guess').forEach(button=>button.onclick=()=>{
+        round.guess=button.textContent;
+        finish();move(1);
+      });
+    }
+    return;
+  }
+  if(round.i===round.model.steps.length-1){
+    props.innerHTML=`<p class="invite"><b>换你出题</b>${read(round.model.invite,round.s)}</p>`;
+    if(round.guess.trim()){
+      const revisit=document.createElement('button');
+      revisit.className='press tool';revisit.textContent='看看我的猜想';
+      revisit.onclick=()=>{dialog('你当时这样猜','<blockquote id="memory"></blockquote><p id="actual"></p><p>哪一次动手，让你改变了想法，或者更确定了？</p>');
+        $('memory').textContent=round.guess.trim();
+        $('actual').textContent=(lesson.key==='mind'&&round.s.report!==round.model.initial.report?'中途换成了报数 '+round.s.report+'。':'')+read(round.model.steps.at(-1).note,round.s);
+      };
+      props.append(revisit);
+    }
+    return;
+  }
+  if(!list.length){
+    props.innerHTML='';
+    return;
+  }
+  if(!props.firstElementChild?.matches('button[data-act]'))props.replaceChildren();
+  list.forEach(([key,title,off],i)=>{
+    let btn=props.children[i];
+    if(!btn){
+      btn=document.createElement('button');props.append(btn);
+    }
+    btn.className='press tool';
+    btn.dataset.act=key;
+    btn.disabled=!!off;
+    if(btn.textContent!==title)btn.textContent=title;
+  });
+  while(props.children.length>list.length)props.lastElementChild.remove();
+}
+function paint(animate=false,feedback='',tone=''){
+  finish();
+  const {model:m,i,s}=round,step=m.steps[i],last=i===m.steps.length-1;
+  const ask=read(step.ask,s),note=i===0?prediction[lesson.key][0]:read(step.note,s);
+  const list=m.tools?.(i,s)||[];
+  $('board').classList.toggle('opening',i===0);
+  $('question').textContent=i===0?read(m.intro,s):ask;
+  $('canvas').setAttribute('aria-label',ask+' '+list.map(t=>t[1]).join('、'));
+  $('prev').disabled=!i;
+  $('prev').title=i?'回到刚才的现场':'已经在开场了';
+  $('help').hidden=last;
+  $('help').setAttribute('aria-pressed','false');
+  $('help').title='需要一点提示';
+  $('next').toggleAttribute('data-final',last);
+  $('next').toggleAttribute('data-wait',!last&&!!m.gate?.(i,s));
+  const next=last?(challenges[lesson.key][round.v]||'换一件事'):read(step.next,s)||'往下看';
+  $('next').innerHTML=next+icon('arrow');
+  $('trail').innerHTML=m.steps.map((_,j)=>`<i class="${j===i?'current':j<i?'past':''}"></i>`).join('')+`<span>${i+1} / ${m.steps.length}</span>`;
+  $('trail').setAttribute('aria-label',`第 ${i+1} 步，共 ${m.steps.length} 步`);
+  buttons(list);
+  if(animate&&!reduced.matches)displayMessage('');
+  showDrawing(m.draw(i,s),animate,()=>displayMessage(feedback||note,tone||(last?'done':'')));
+}
+function move(direction){
+  if(gesture)return;
+  if(movement)finish();
+  const {model:m,s,i}=round;
+  if(direction<0){
+    if(!i)return;
+    round.s=round.history.pop();
+    round.i--;
+    paint(true);return;
+  }
+  if(i===m.steps.length-1){
+    if(round.v<lesson.variants.length-1)start(round.v+1);
+    else location.hash='home';
+    return;
+  }
+  const wait=m.gate?.(i,s);
+  if(wait){displayMessage(wait,'stop');return}
+  round.history.push(clone(s));
+  round.i++;
+  m.enter?.(round.i,s);
+  paint(true);
+}
+function perform(token){
+  if(gesture)return;
+  finish();
+  const {model:m,i,s}=round;
+  const response=m.act(i,s,token);
+  paint(true,response);
+}
+function help(){
+  finish();
+  const {model:m,i,s}=round;
+  if($('help').getAttribute('aria-pressed')==='true'){paint();return}
+  $('help').setAttribute('aria-pressed','true');
+  $('help').title='收起提示';
+  const step=m.steps[i];
+  displayMessage(read(step.hint,s)||m.gate?.(i,s)||'指着图说一说，哪一部分没变？','hint');
+}
+function start(v=0){
+  finish();
+  const model=lesson.make(v);
+  round={model,v,i:0,s:clone(model.initial),history:[],guess:''};
+  registry.set(lesson.key,round);
+  showStage();
+}
+function showStage(){
+  const route=routes[Math.floor(lessonIndex/3)];
+  $('basename').innerHTML=`<b>${route.name}</b>${lesson.name}`;
+  $('settings').title='换一组条件，当前是'+lesson.variants[round.v];
+  $('main').innerHTML=`<section id="board" aria-labelledby="question">
+    <div id="prompt"><div id="badge">${portrait(Math.floor(lessonIndex/3))}</div><h1 id="question"></h1></div>
+    <svg xmlns="http://www.w3.org/2000/svg" id="canvas" viewBox="0 0 800 340" role="img" ${stroke}><g id="drawing"></g></svg>
+    <div id="caption" role="status" aria-live="polite"></div><div id="props"></div>
+  </section>
+  <nav id="nav" aria-label="操作与进度">
+    <div class="row"><button id="prev" class="press">${icon('back')}上一步</button>
+    <button class="textbtn" id="again" aria-label="这题重来" title="这题重来">${icon('again')}<span>重来</span></button></div>
+    <div id="trail"></div>
+    <div class="row"><button class="textbtn" id="help" aria-label="看提示">${icon('hint')}<span>提示</span></button>
+    <button class="press" id="next"></button></div>
+  </nav>`;
+  $('prev').onclick=()=>move(-1);
+  $('next').onclick=()=>move(1);
+  $('again').onclick=()=>start(round.v);
+  $('help').onclick=help;
+  $('props').onclick=e=>{
+    const button=e.target.closest('button[data-act]');
+    if(button&&!button.disabled)perform(button.dataset.act);
+  };
+  $('board').onclick=e=>{
+    if(e.target.closest('#props, [data-drag], [data-do], button'))return;
+    if(window.getSelection()?.toString())return;
+    if(round.i<round.model.steps.length-1)move(1);
+  };
+  bindPointer();
+  paint();window.scrollTo(0,0);
+}
+function bindPointer(){
+  const svg=$('canvas');
+  let suppressClick=false;
+  function point(e){
+    return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function drag(e,phase){
+    const {x,y}=point(e),{model:m,i,s}=round;
+    const message=m.drag(i,s,gesture.key,x,y,phase,gesture.origin);
+    paint(phase==='end',message);
+  }
+  svg.onpointerdown=e=>{
+    if(e.button!==0||!e.isPrimary||gesture)return;
+    suppressClick=false;
+    const handle=e.target.closest('[data-drag]');
+    if(!handle||!round.model.drag)return;
+    finish();
+    const {x,y}=point(e);
+    gesture={id:e.pointerId,key:handle.dataset.drag,tap:e.target.closest('[data-do]')?.dataset.do,origin:{x,y,s:clone(round.s)},moved:false};
+    e.preventDefault();svg.setPointerCapture(e.pointerId);svg.classList.add('grabbing');
+    drag(e,'start');
+  };
+  svg.onpointermove=e=>{
+    if(!gesture||gesture.id!==e.pointerId)return;
+    const {x,y}=point(e),o=gesture.origin;
+    if(Math.hypot(x-o.x,y-o.y)>4)gesture.moved=true;
+    if(gesture.moved)drag(e,'move');
+  };
+  svg.onpointerup=e=>{
+    if(!gesture||gesture.id!==e.pointerId)return;
+    const g=gesture;
+    suppressClick=true;
+    svg.classList.remove('grabbing');
+    if(!g.moved&&g.tap){
+      round.s=g.origin.s;gesture=null;
+      perform(g.tap);
+    }else{
+      drag(e,'end');gesture=null;
+    }
+    if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);
+  };
+  svg.onpointercancel=svg.onlostpointercapture=e=>{
+    if(!gesture||gesture.id!==e.pointerId)return;
+    round.s=gesture.origin.s;gesture=null;
+    svg.classList.remove('grabbing');paint();
+  };
+  svg.onclick=e=>{
+    if(suppressClick){suppressClick=false;e.stopPropagation();return}
+    const obj=e.target.closest('[data-do]');
+    if(obj){e.stopPropagation();perform(obj.dataset.do)}
+  };
+}
+const dlg=$('manual');
+function dialog(title,content){
+  $('guide-title').textContent=title;
+  $('advice').innerHTML=content;
+  dlg.showModal();dlg.scrollTop=0;
+}
+$('settings').onclick=()=>{
+  dialog('换一组条件',`<p>选一题从开头试。可以先说说你猜会变什么。</p>${lesson.variants.map((v,i)=>`<button class="decision" data-case="${i}" ${i===round.v?'aria-current="true"':''}>${v}${icon('arrow')}</button>`).join('')}`);
+};
+$('recall').onclick=()=>{
+  const prompt=read(round.model.intro,round.s),custom=lesson.key==='mind';
+  const story=custom?prompt.replace(/报出 \d+/,'报出 '+round.s.report):prompt;
+  const variant=custom?'报数 '+round.s.report:lesson.variants[round.v];
+  dialog(lesson.name,`<blockquote>${story}</blockquote><p>${lesson.page}　·　${variant}</p>`);
+};
+$('guide').onclick=()=>{
+  const text=lesson?`<h3>这一拍只问这一句</h3><blockquote>${read(round.model.steps[round.i].ask,round.s)}</blockquote><p>等他说完，若还卡住，再问一句。${read(round.model.steps[round.i].hint,round.s)||'哪一部分改变了？'}</p><small>取材于课本${lesson.page}，数值变式和故事为改编。</small>`:
+    `<blockquote>“我俩打个赌，你能把花坛的一角剪下来，挪到另一边，一点缝也不留吗？”</blockquote>
+    <p>让孩子自己拿鼠标。想演给你看，就玩魔术师。喜欢找破绽，就查鸡兔案。喜欢自己做主，就请他管游园会的钱。</p>`;
+  dialog('陪他玩这一局',text+`<h3>给他留一点没说完的地方</h3>
+    <p>猜错时，先别把道具复原。请他指给你看哪里对不上，再由他决定要改哪一步。没思路就点“提示”。</p>
+    <p>开场可以点一句猜想，也能自己写，或直接用右下角的按钮跳过。最后点“看看我的猜想”，请他指给你看，哪一步让他改了主意。做完一题就能停。如果他想考你，点“换条件”，让他先动手，你来猜。</p>
+    <small>方向键可前进或回看。点空白处只走一步。点“题目”能找回已知条件。所有操作只留在本次打开的页面里。角色分别以纯银的体验设计、tombkeeper 的反例思维和 caoz 的生活决策为创作视角，均为原创设定。</small>`);
+};
+$('advice').onclick=e=>{
+  const btn=e.target.closest('[data-case]');
+  if(btn){dlg.close();start(+btn.dataset.case)}
+};
+dlg.onclick=e=>{if(e.target===dlg){
+  const r=dlg.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+}};
+function navigate(){
+  finish();gesture=null;dlg.close();
+  lessonIndex=lessons.findIndex(l=>l.key===location.hash.slice(1));
+  lesson=lessons[lessonIndex];
+  $('basename').hidden=$('settings').hidden=$('recall').hidden=!lesson;
+  $('guide').innerHTML=icon('book')+(lesson?'陪玩':'家长手册');
+  document.title=(lesson?lesson.name:'数学游乐场')+' · 好奇心俱乐部';
+  if(!lesson){round=null;home();window.scrollTo(0,0);return}
+  document.body.dataset.route=Math.floor(lessonIndex/3);
+  round=registry.get(lesson.key);
+  if(round)showStage();else start();
+}
+document.addEventListener('keydown',e=>{
+  if(!lesson||dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.isComposing)return;
+  if(e.target.matches('input')){
+    if(e.key==='Enter'){e.preventDefault();move(1)}
+    return;
+  }
+  if(e.key===' '&&e.target.closest('a,button'))return;
+  if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(e.key)){
+    e.preventDefault();move(['ArrowLeft','PageUp'].includes(e.key)?-1:1);
+  }
+});
+window.addEventListener('hashchange',navigate);
+
+(() => {
+  const fix = (n,low,high) => Math.min(high,Math.max(low,n));
+  const move = (id,x,y,body) => `<g data-id="${id}" transform="translate(${x} ${y})">${body}</g>`;
+  const tap = (key,title,body) => `<g data-do="${key}" aria-label="${title}">${body}</g>`;
+  const handle = (key,body) => `<g data-drag="${key}">${body}</g>`;
+  const outline = (d,fill='none') => path(d,fill,2.5,ink,'stroke-dasharray="7 7"');
+  const bracket = (x,y,w,txt,up=false) => path(`M${x} ${y-6}v12m0-6h${w}m0-6v12`,'none',2)+label(x+w/2,y+(up?-10:30),txt,23);
+  const height = (x,y,h,txt) => path(`M${x+6} ${y}h-12m6 0v${h}m6 0h-12`,'none',2)+label(x-13,y+h/2+8,txt,23,'end');
+  const row = (n,fn) => Array.from({length:n},(_,j)=>fn(j)).join('');
+  const open = '已经知道什么？你要找出什么？';
+
+  // 读心术。卡在先拆哪步。只报总数 → 拿掉尾包 → 轮流发珠 → 三袋倒回验算，换报数识破余珠或越界。
+  add({
+    key:'mind',name:'我能猜出你的数',page:'第 75 页',
+    variants:['报数 34','报数 35','报数 31'],
+    make(v){
+      const n=[34,35,31][v];
+      const count=s=>Math.floor((s.report-10)/3);
+      const rest=s=>s.report-10-3*count(s);
+      const valid=s=>rest(s)===0&&count(s)>=1&&count(s)<=10;
+      const after=s=>s.report-10-3*s.rounds;
+      const poured=s=>s.pours.filter(Boolean).length;
+      const tally=s=>`${count(s)} × 3 + 10 = ${3*count(s)+10}`;
+      const conclusion=s=>valid(s)?`秘密数是 ${count(s)}。${tally(s)}，和报数一致。`:
+        rest(s)?`${tally(s)}，比报数少 ${rest(s)} 颗。没有符合条件的整数。`:
+        `${tally(s)}，但 ${count(s)} 不在 1 至 10 内。报数不合规则。`;
+      return {
+        initial:{report:n,bag:false,early:false,rounds:0,pours:[false,false,false],back:false},
+        intro:`小兔想了个 1 至 10 的整数，乘 3，再加 10，报出 ${n}。每颗珠子代表 1。你能猜出原数，或证明报数有问题吗？`,
+        steps:[
+          {ask:open,next:'轮到你表演',note:'',hint:'先把小兔做过的两步按顺序说一遍。'},
+          {ask:'用小兔的报数，还是请家人出一个？',next:'倒放魔术',note:s=>`秘密数 x　→　乘 3　→　加 10　→　${s.report}`,hint:'按加减键可以换报数。也可以直接用小兔的。'},
+          {ask:'把报数变成珠子，哪一部分是最后添进去的？',next:'打开口袋',note:s=>s.bag?`3x + 10 = ${s.report}，两边减 10，3x = ${s.report-10}。`:'先拆哪一步？试错了，可以把珠子倒回来。',hint:'最后添的珠子，原来在那三份里吗？'},
+          {ask:'每次给每袋 1 颗，能分到哪一轮？',next:'倒回去数',note:s=>s.rounds?`分了 ${s.rounds} 轮，每袋 ${s.rounds} 颗，盘里还剩 ${after(s)} 颗。`:`${s.report} − 10 = ${s.report-10}。先让三袋一样多。`,hint:'一轮要从盘里取走 3 颗。装不满一轮就停。'},
+          {ask:'把三袋分别倒回盘里，哪几颗从来没进过袋子？',next:'加回最后一包',note:s=>`${s.report-10} ÷ 3 = ${count(s)}${rest(s)?' 余 '+rest(s):''}。每袋的颗数要在 1 至 10 之间。`,hint:'点三个口袋。留意盘里有没有落单的黄珠。'},
+          {ask:'只用三袋和最后一包，能演回原来的报数吗？',next:'公布秘密',note:s=>s.back?`${tally(s)}。再检查整数的范围。`:`三袋共有 ${count(s)} × 3 = ${count(s)*3} 颗。`,hint:'点右边的一包。别把落单的黄珠算进三袋。'},
+          {ask:s=>valid(s)?'原来一袋装的是什么？':'你会用哪条证据拆穿这个报数？',note:conclusion,hint:'把袋子里的数正着演一遍，再对照 1 至 10 的约定。'}
+        ],
+        invite:'换你暗选一个整数，报一次真结果，再偷偷给结果多加 1。家人能识破哪次动了手脚吗？',
+        draw(i,s){
+          const q=count(s),r=rest(s),sent=poured(s);
+          const take=s.early?Math.floor(s.report/3):s.rounds;
+          const amount=s.early?s.report:s.report-(s.bag?10:0);
+          const loose=amount-3*take;
+          const top=i>=4?`三袋倒回 ${sent*q} 颗${s.back?' ＋ 10 颗':''}`:s.bag||s.early?`盘里还有 ${loose} 颗`:`小兔报数　${s.report}`;
+          let a=label(247,35,top,25)+rect(35,51,422,146,ivory,17,3);
+          let packet=rect(495,51,265,146,s.bag&&!s.back?'#ffe2d4':ivory,17,3);
+          packet+=label(628,35,i<2?'小兔的秘密':'最后加的 10 颗',23);
+          if(!s.bag)packet+=group(628,147,.88,rabbit);
+          else if(s.back)packet+=label(627,133,'已倒回',25);
+          if(s.bag&&!s.back)packet+=label(628,180,i===5?'点我倒回':'暂放在这里',22);
+          a+=i===2&&!s.bag?tap('pack','拿出 10 颗',packet):i===5&&!s.back?tap('restore','加回 10 颗',packet):packet;
+          for(let b=0;b<3;b++){
+            const cx=151+249*b;
+            let pocket=path(`M${cx-111} 219h222v67q0 35-35 35h-152q-35 0-35-35Z`,s.pours[b]?ivory:mint,3);
+            pocket+=line(cx-110,227,cx+110,227,2);
+            if(i<3&&!s.early)pocket+=label(cx,284,i===0?'？':'x',30);
+            else if(s.pours[b])pocket+=label(cx,283,i===6?`原有 ${q} 颗`:'已倒回',23);
+            else if(!take)pocket+=label(cx,284,'空袋',23);
+            a+=i===4&&!s.pours[b]?tap('pour'+b,'倒回第 '+(b+1)+' 袋',pocket):i===3?tap('round','每袋加 1 颗',pocket):pocket;
+          }
+          const tray=j=>[66+36*(j%11),76+32*Math.floor(j/11)];
+          a+='<g data-id="beads" pointer-events="none">';
+          for(let j=0;j<s.report;j++){
+            let pos=tray(j),color=gold;
+            if(s.bag&&j>=s.report-10){
+              const p=j-s.report+10;
+              pos=s.back?tray(3*q+p):[547+p%5*40,88+40*Math.floor(p/5)];
+              color=coral;
+            }else if(j<3*take){
+              const b=j%3,p=Math.floor(j/3);
+              pos=s.pours[b]?tray(s.pours.slice(0,b).filter(Boolean).length*q+p):
+                [151+b*249+(p%7-(Math.min(7,take-7*Math.floor(p/7))-1)/2)*28,254+35*Math.floor(p/7)];
+              color=mint;
+            }else if(i>=4&&r){
+              pos=tray(3*q+10+j-3*q);
+            }else if(take)pos=tray(j-3*take);
+            a+=move('pearl'+j,pos[0],pos[1],dot(0,0,12,ink)+dot(0,0,9.7,color)+dot(-3,-4,2.6,ivory));
+          }
+          return a+'</g>';
+        },
+        tools(i,s){
+          if(i===1)return [['tensDown','−10',s.report<20],['less','−1',s.report<=10],['more','＋1',s.report>=43],['tensUp','＋10',s.report>33]];
+          if(i===2)return [['split','先分三袋',s.bag||s.early],['pack','拿出 10 颗',s.bag],['reset','全部倒回',!s.early&&!s.bag]];
+          if(i===3)return [['round','发一轮',after(s)<3],['deal','分完整轮',!s.rounds||after(s)<3],['return','收回一轮',!s.rounds]];
+          if(i===4)return ['左','中','右'].map((name,b)=>['pour'+b,'倒回'+name+'袋',s.pours[b]]);
+          if(i===5)return [['restore','加回 10 颗',s.back]];
+          return [];
+        },
+        act(i,s,k){
+          if(i===1){
+            const d={tensDown:-10,less:-1,more:1,tensUp:10}[k]||0;
+            s.report=fix(s.report+d,10,43);
+            return `现在报 ${s.report}。这里能演 10 至 43 的报数。`;
+          }
+          if(i===2){
+            if(k==='split'&&!s.bag){s.early=true;return '最后加的那包也混进去了。这样每袋还是原来的数吗？';}
+            if(k==='pack'){s.bag=true;s.early=false;}
+            if(k==='reset'){s.bag=s.early=false;}
+          }
+          if(i===3){
+            s.rounds=fix(k==='deal'?count(s):s.rounds+(k==='return'?-1:1),0,count(s));
+            if(after(s)<3&&after(s)>0)return `还剩 ${after(s)} 颗。要再发一轮，还缺 ${3-after(s)} 颗。`;
+          }
+          if(i===4&&/^pour[012]$/.test(k)){
+            s.pours[+k[4]]=true;
+            return `倒回 ${poured(s)} 袋，共 ${poured(s)*count(s)} 颗。`+(rest(s)?`还有 ${rest(s)} 颗黄珠没进过袋子。`:'');
+          }
+          if(i===5&&k==='restore')s.back=true;
+          return '';
+        },
+        gate(i,s){
+          if(i===2&&!s.bag)return '最后加进来的那一包还混在里面，先把它拿出来。';
+          if(i===3&&after(s)>=3)return '盘里还能再发一轮，让每袋再多 1 颗。';
+          if(i===4&&poured(s)<3)return '还有口袋没倒回。点一下没倒过的口袋。';
+          if(i===5&&!s.back)return '右边暂放的那包还没有加回来。';
+          return '';
+        }
+      };
+    }
+  });
+
+  // 花坛。斜边能当高吗？试切一刀 → 拖角补缺 → 一排排种花 → 横推和压低 → 还原数格，换底或高度再试。
+  add({
+    key:'garden',name:'花坛真的变大了吗？',page:'第 85 至 86 页',
+    variants:['底 6 米，高 4 米','底 6 米，高 3 米','底 7 米，高 4 米'],
+    make(v){
+      const [w,h,d]=[[6,4,3],[6,3,2],[7,4,2]][v];
+      const unit=46,x=144,y=267,width=w*unit,total=w*h;
+      const fit=s=>s.dx===width&&s.dy===0;
+      const message=s=>!fit(s)?'缺口还没补好。试着把两条斜边靠在一起。':
+        s.cut===2?'右下多出一角，左下漏了一角。能换一刀，让左右都竖直吗？':'斜边贴合了。检查四个角，哪里有缝，哪里有重叠？';
+      const cut=s=>s.cut===2?'剪口斜着。试着拼一拼，看能否得到长方形。':'剪口和底垂直。这条线就是这组底对应的高。';
+      const flower=path('M0 0v10m0-4-7-3m7 5 7-5','none',2.4)+
+        path('M-3-7Q0-15 4-7Q14-8 9-1Q11 7 3 4Q-4 11-6 3Q-15-1-8-6Z',gold,1.9)+dot(1,-2,3);
+      return {
+        initial:{cut:0,dx:0,dy:0,rows:0,shift:d,high:h},
+        intro:`小兔的平行四边形花坛底 ${w} 米，高 ${h} 米${v===0?'，斜边长 5 米':''}。方格边长 1 米，按总面积每平方米配 1 盆花。该订多少盆？`,
+        steps:[
+          {ask:open,next:'拿起剪刀',note:'',hint:'看清配花是按面积还是按边长。'},
+          {ask:'只剪一刀，怎样让花坛拼成一个长方形？',next:'试拼一角',note:s=>s.cut?cut(s):'从左上角出发，点下边的一个圆点试剪。',hint:'想象剪口会成为长方形的左边。'},
+          {ask:'不翻面，把左角拖到右边，能补成四个直角吗？',next:'一排排种',note:s=>s.dx||s.dy?message(s):'让橙色的角盖住虚线缺口。如果拼不齐，可以重剪。',hint:'注意左下角和右下角。少一块、多一块都不算拼好。'},
+          {ask:'按每格 1 盆，从下往上能种满几排？',next:'推一推上边',note:s=>s.rows?`每排 ${w} 盆，已种 ${s.rows} 排。共 ${w} × ${s.rows} = ${s.rows*w} 盆。`:'点长方形种下一排。拼成的长方形用了原来的每一块。',hint:'沿竖直的格线数排。斜着的边能当排数吗？'},
+          {ask:'把上边水平拖一拖，花会少一排吗？',next:'换个方向推',note:s=>s.shift===d?'先把剪下的角还回去。虚线留下花坛原来的样子。':`上边错开 ${s.shift} 格，高仍是 ${h} 米。底 × 高 = ${total} 平方米。`,hint:'手指沿着上边左右走，不要往下。'},
+          {ask:'改成把上边往下压一格，会少多少盆？',next:'还原花坛',note:s=>s.high<h?`高度少 1 米，少了整整一排，${w} × ${s.high} = ${w*s.high} 盆。`:'底还没动。先猜哪一排会消失，再拖上边。',hint:'看虚线和新上边之间空了几排。'},
+          {ask:v===0?'爸爸用 6 × 5 订花，为什么会多买一排？':'怎样让爸爸相信不用订 30 盆？',note:`面积 ${w} × ${h} = ${total} 平方米。订 ${total} 盆，帮爸爸省了 ${30-total} 盆。`,hint:'请在图上指一下和底垂直的那条高。'}
+        ],
+        invite:'画一个更斜的花坛，底和高都不变。请家人猜会不会多买花，再剪开给他看。',
+        draw(i,s){
+          const q=i===4||i===5?s.shift:d,high=i===5?s.high:h;
+          const a=x+q*unit,r=x+width,z=a+width,t=y-high*unit;
+          const start=i<=3&&s.cut===2?a+unit:a;
+          const shape=(d0,h0)=>`M${x} ${y}H${r}l${d0*unit} ${-h0*unit}h${-width}Z`;
+          const tri=`M${x} ${y}H${start}L${a} ${t}Z`,body=`M${start} ${y}H${r}L${z} ${t}H${a}Z`;
+          const tile=(p,c)=>path(p,c,0)+path(p,'url(#bed)',3);
+          let out=`<defs><pattern id="bed" width="46" height="46" x="144" y="267" patternUnits="userSpaceOnUse">${path('M46 0H0V46','none',2.6,'#5e968b')}</pattern></defs>`;
+          out+=label(399,36,i===4?'左右拖动上边':i===5?'向下拖动上边':'每格 1 平方米',24);
+          out+=height(x-14,t,y-t,high+' 米');
+          if(i===2)out+=outline(`M${a} ${t}H${z}V${y}H${a}Z`,'#ffecb8');
+          if(i===1||i===2||i===3){
+            if(s.cut===0)out+=tile(shape(q,high),mint);
+            else{
+              out+=tile(body,mint);
+              const piece=move('wedge',s.dx,s.dy,tile(tri,coral));
+              out+=i===2?handle('corner',piece):'<g>'+piece+'</g>';
+            }
+            if(i===1){
+              [0,1].forEach(j=>{
+                const bx=a+j*unit;
+                out+=tap(j?'skew':'cut',j?'斜剪':'竖剪',line(a,t,bx,y,4,ink,true)+line(a,t,bx,y,24,'transparent')+dot(bx,y,18,ink)+dot(bx,y,15,s.cut===j+1?coral:gold)+dot(bx,y,4));
+              });
+              out+=dot(a,t,8);
+            }
+          }else out+='<g data-id="plot">'+tile(shape(q,high),mint)+'</g>';
+          if(i===4||i===5){
+            out+=outline(shape(i===4?d:q,h));
+            const mid=(a+z)/2;
+            out+=handle('rim',line(a,t,z,t,38,'transparent')+line(a,t,z,t,8,ink)+line(a,t,z,t,4,gold)+
+              rect(mid-33,t-17,66,34,gold,15)+path(i===4?`M${mid-19} ${t}h38m-7-7 7 7-7 7m-24 0-7-7 7-7`:`M${mid} ${t-9}v18m-8-8 8 8 8-8`));
+          }
+          if(i===3||i===6||i<=1&&s.cut===1)out+=line(a,t,a,y,2,ink,true)+right(a,y);
+          if((i===0||i===6)&&v===0)out+=line(r+19,y,z+19,t,2)+label(z+22,t+96,'5 米',24);
+          if(i===2&&fit(s)&&s.cut===2){
+            out+=path(`M${a} ${t}V${y}h46Z`,'#ffe997',2,ink,'stroke-dasharray="6 6"')+label(a-14,y-20,'缺',24,'end')+label(z+58,y-12,'多',24,'start');
+          }
+          if(i>=3){
+            const planted=(i===3?s.rows:high)*w;
+            const beds=row(30,p=>{
+              const j=Math.floor(p/w),c=p%w,spare=29-p;
+              const px=x+(c+.5)*unit+(i===3?q:q*(j+.5)/high)*unit,py=y-(j+.5)*unit;
+              return p<planted?move('plant'+p,px,py,flower):move('plant'+p,655+spare%6*24,110+Math.floor(spare/6)*31,flower);
+            });
+            out+='<g data-id="flowers"'+(i===3?' data-do="plant" aria-label="种一排"':'')+'>'+(i===3?rect(a,t,width,y-t,'transparent',0,0):'')+beds+'</g>';
+            out+=label(715,79,`还剩 ${30-planted} 盆`,22);
+          }
+          const begin=i===3?a:x;
+          if(i!==1&&i!==2)out+=bracket(begin,y+16,width,`底 ${w} 米`);
+          return out;
+        },
+        tools(i,s){
+          if(i===1)return [['cut','竖剪'],['skew','斜剪']];
+          if(i===2)return [['fit','挪到右边',fit(s)],['back','挪回去',!s.dx&&!s.dy],['cut','重新竖剪'],['skew','重新斜剪']];
+          if(i===3)return [['plant','种一排',s.rows===h],['lift','搬走一排',!s.rows]];
+          if(i===4)return [['left','左推一格',s.shift===0],['right','右推一格',s.shift===4]];
+          if(i===5)return [['low','压低一格',s.high<h],['high','抬回去',s.high===h]];
+          return [];
+        },
+        act(i,s,k){
+          if(k==='cut'||k==='skew'){s.cut=k==='cut'?1:2;s.dx=s.dy=0;return cut(s);}
+          if(k==='fit'){s.dx=width;s.dy=0;return message(s);}
+          if(k==='back'){s.dx=s.dy=0;return '左角已经放回去了，试试另一种剪法。';}
+          if(i===3)s.rows=fix(s.rows+(k==='plant'?1:-1),0,h);
+          if(i===4)s.shift=fix(s.shift+(k==='left'?-1:1),0,4);
+          if(i===5)s.high=k==='low'?h-1:h;
+          return '';
+        },
+        drag(i,s,k,px,py,phase,o){
+          if(phase==='start')return '';
+          if(i===2&&k==='corner'){
+            s.dx=fix(o.s.dx+px-o.x,40-x,750-x-(d+1)*unit);
+            s.dy=fix(o.s.dy+py-o.y,49-y+h*unit,315-y);
+            if(phase==='end'){
+              if(Math.hypot(s.dx-width,s.dy)<30){s.dx=width;s.dy=0;}
+              return message(s);
+            }
+          }
+          if(k==='rim'&&i===4)s.shift=fix(o.s.shift+Math.round((px-o.x)/unit),0,4);
+          if(k==='rim'&&i===5)s.high=fix(o.s.high-Math.round((py-o.y)/unit),h-1,h);
+          return '';
+        },
+        gate(i,s){
+          if(i===1&&!s.cut)return '先点一个圆点，选好这一刀怎么剪。';
+          if(i===2&&(!fit(s)||s.cut!==1))return message(s);
+          if(i===3&&s.rows<h)return '上面还有空格，继续种一排。';
+          if(i===4&&s.shift===d)return '试试把上边往左或往右推一格。';
+          if(i===5&&s.high===h)return '请把上边往下压一格，看看花的变化。';
+          return '';
+        }
+      };
+    }
+  });
+
+  // 遮住的下底。卡在一张和两张混淆。转半圈 → 拖齐斜腰 → 逐张计面积 → 按高分层 → 移开已知段 → 退一张验算，改变目标面积。
+  add({
+    key:'card',name:'消失的下底',page:'第 93、96 页',
+    variants:['一张 15 cm²','一张 18 cm²','上底 4 cm'],
+    make(v){
+      const [a,h,area]=[[4.5,3,15],[4.5,3,18],[4,3,15]][v];
+      const both=2*area,whole=both/h,b=whole-a;
+      const x=130,y=100,u=35,head=a*u,base=b*u,H=h*u,z=x+head,edge=z+base;
+      const joined=s=>s.tx===z&&s.ty===y;
+      const stamps=s=>Number(s.green)+Number(s.orange);
+      const ready=s=>s.turn&&joined(s);
+      const joinTip=s=>!s.turn?'两张都朝上，斜边没有贴合。把橙色卡转半圈再试。':
+        !joined(s)?'把橙色卡拖到虚线里，让两条斜边贴合。':'两条斜边贴合了。上下各有一条长边，高还是原来的高。';
+      const countTip=s=>!stamps(s)?'点一张卡，记下这一张的面积。':stamps(s)===1?
+        `只记了 ${area} 平方厘米，另一张还没算进去。`:
+        `两张拼起来，${area} × 2 = ${both} 平方厘米。`;
+      return {
+        initial:{turn:false,tx:495,ty:y,green:false,orange:false,layers:0,remove:'',single:false},
+        intro:`小兔遮住了一张直角梯形卡的下底。上底长 ${a} 厘米，高 ${h} 厘米，面积 ${area} 平方厘米。下底长多少厘米？`,
+        steps:[
+          {ask:open,next:'借一张卡',note:'',hint:'先指出两条平行边。哪一条被遮住了长度？'},
+          {ask:'借来同样一张，怎样让两条斜边正好靠在一起？',next:'试着拼上',note:s=>s.turn?'转了半圈。看看短边跑到了哪里。':'点橙色卡，让它转一转。两颗星标着两条要贴合的边。',hint:'两张卡的长边最好一条在上，一条在下。'},
+          {ask:'拖动橙色卡，让两颗星碰头，能拼出什么图形？',next:'清点面积',note:joinTip,hint:'长边和短边排成一条直线，上下都要对齐。'},
+          {ask:'这个长方形有多大？点卡片，一张张算。',next:'按高分层',note:countTip,hint:'点过的卡片有勾。还有没有没打勾的？'},
+          {ask:'每层高 1 厘米，把大长方形分满，能知道它的底长吗？',next:'拆开长底',note:s=>s.layers===h?`每层面积 ${both} ÷ ${h} = ${whole} 平方厘米，高 1 厘米，底长 ${whole} 厘米。`:`两张共 ${both} 平方厘米。已标出 ${s.layers} 层。`,hint:'每层和整个长方形一样长。用总面积平分给各层。'},
+          {ask:'把长底上已知的那段移开，剩下的是什么？',next:'验一张卡',note:s=>s.remove==='known'?`x + ${a} = ${whole}。两边减 ${a}，只留下原卡的下底。`:s.remove==='unknown'?'移走的是盖住长度的那段。把它留下，试试另一段。':`拼成的底长 ${whole} 厘米。点下方的一段，试着移开它。`,hint:'橙色卡转过半圈。它现在贴着下面的边，原来在哪里？'},
+          {ask:'把借来的卡还回去，一张卡的面积能对上吗？',next:'揭开下底',note:s=>s.single?`一张占一半，${both} ÷ 2 = ${area} 平方厘米，和题目相同。`:`先算下底，${whole} − ${a} = ${b}（厘米）。现在还留着两张卡。`,hint:'还回去的卡和原卡完全一样。总面积要怎样分？'},
+          {ask:'哪一步要乘 2，哪一步又要除以 2？',note:`下底 ${b} 厘米。(${a} + ${b}) × ${h} ÷ 2 = ${area} 平方厘米。`,hint:'指一指你算的是一张还是两张。'}
+        ],
+        invite:'自己画一张梯形卡。偷偷量好两底和高，算出面积，再遮住一条底考考家人。',
+        draw(i,s){
+          const p=`M0 0H${head}L${base} ${H}H0Z`;
+          const seal=path('M0-13 4-5 13-4 6 3 8 12 0 7-8 12-6 3-13-4-4-5Z',gold,2.4);
+          const stamped=yes=>yes?dot(0,0,15,ink)+path('M-7 0l5 5 10-11','none',3.3,ivory):'';
+          const size=(px,py,ok)=>label(px,py+(ok?-2:8),area+' cm²',23)+(ok?group(px,py+26,1,stamped(ok)):'');
+          const face=(c)=>path(p,c,3)+right(0,H)+(i===1||i===2?group((head+base)/2,H/2,1,seal):'');
+          const away=i>=6&&s.single;
+          const full=i>=5&&!away;
+          let out=height(x-14,y,H,h+' cm')+bracket(x,y-17,full?whole*u:head,(full?whole:a)+' cm',true);
+          const orig=move('original',x,y,face(mint)+size(head/2,H/2,s.green&&i===3));
+          out+=i===3?tap('green','计入原卡',orig):orig;
+          if(i===2)out+=outline(`M${z} ${y}h${base}v${H}h${-head}Z`,'#fff0c8');
+          if(i>0){
+            const xx=away?495:s.tx,yy=away?y:s.ty;
+            const turned=`<g data-id="spin" transform="rotate(${s.turn?180:0} ${base/2} ${H/2})">${face(coral)}</g>`;
+            const twin=move('copy',xx,yy,turned+size(s.turn?base-head/2:head/2,H/2,s.orange&&i===3));
+            if(i===1)out+=tap('turn','转半圈',twin);
+            else if(i===2)out+=handle('twin',twin);
+            else if(i===3)out+=tap('orange','计入借来的卡',twin);
+            else if(i===6&&!away)out+=tap('give','还回橙色卡',twin);
+            else out+='<g>'+twin+'</g>';
+            if(away)out+=label(495+base/2,258,'已归还',22);
+          }
+          if(i===1)out+=label(495+base/2,259,s.turn?'转过半圈':'点我转半圈',23);
+          if(i<=3||away)out+=bracket(x,y+H+17,base,i===7?`${b} cm`:'？ cm');
+          if(i===3&&stamps(s))out+=label(660,155,'已算 '+stamps(s)+' 张',23)+label(660,197,area*stamps(s)+' cm²',26);
+          if(i===4){
+            out+=tap('layer','标一层',rect(x,y,edge-x,H,'transparent',0,0));
+            let strips='';
+            for(let j=0;j<s.layers;j++){
+              const cy=y+H-(j+1)*u;
+              strips+=rect(x,cy,edge-x,u,'#fff0b0',0,2)+label(edge+18,cy+25,'1 cm',22,'start');
+            }
+            out+=tap('layer','再标一层',strips);
+            out+=label((x+edge)/2,262,s.layers===h?`${whole} cm`:`一共 ${both} cm²`,25);
+          }
+          if((i===5||i===6)&&!away){
+            const strip=(key,X,L,c,txt)=>move(key,X,218+(s.remove===key?57:0),rect(0,0,L,43,c,8)+label(L/2,30,txt,23));
+            const left=strip('unknown',x,base,mint,i===5?'x cm':b+' cm');
+            const tail=strip('known',x+base,head,coral,a+' cm');
+            out+=i===5?tap('unknown','移开原卡的下底',left)+tap('known','移开已知的一段',tail):left+tail;
+          }
+          return out;
+        },
+        tools(i,s){
+          if(i===1)return [['turn','转半圈']];
+          if(i===2)return [['join','贴到斜边',joined(s)],['turn','转半圈'],['apart','分开',s.tx===495&&s.ty===y]];
+          if(i===3)return [['green',s.green?'撤回原卡':'计入原卡'],['orange',s.orange?'撤回借卡':'计入借卡']];
+          if(i===4)return [['layer','标一层',s.layers===h],['erase','擦去一层',!s.layers]];
+          if(i===5)return [['unknown','移开左段'],['known','移开右段']];
+          if(i===6)return [['give','还回橙色卡',s.single]];
+          return [];
+        },
+        act(i,s,k){
+          if(k==='turn')s.turn=!s.turn;
+          if(k==='join'){s.tx=z;s.ty=y;}
+          if(k==='apart'){s.tx=495;s.ty=y;}
+          if(i===3)s[k]=!s[k];
+          if(i===4)s.layers=fix(s.layers+(k==='layer'?1:-1),0,h);
+          if(i===5)s.remove=s.remove===k?'':k;
+          if(i===6)s.single=true;
+          return '';
+        },
+        drag(i,s,k,px,py,phase,o){
+          if(i!==2||k!=='twin'||phase==='start')return '';
+          s.tx=fix(o.s.tx+px-o.x,x,782-base);
+          s.ty=fix(o.s.ty+py-o.y,46,319-H);
+          if(phase==='end'){
+            if(Math.hypot(s.tx-z,s.ty-y)<32){s.tx=z;s.ty=y;}
+            return joinTip(s);
+          }
+          return '';
+        },
+        gate(i,s){
+          if(i===1&&!s.turn)return '先把借来的卡转半圈，让两条长边一上一下。';
+          if(i===2&&!ready(s))return joinTip(s);
+          if(i===3&&stamps(s)!==2)return countTip(s);
+          if(i===4&&s.layers<h)return '还有没标到的地方，继续分出一层。';
+          if(i===5&&s.remove!=='known')return '找一找转过半圈的上底，把这段已知的长度移开。';
+          if(i===6&&!s.single)return '要验一张，先还回借的那张卡。';
+          return '';
+        }
+      };
+    }
+  });
+})();
+(()=>{
+const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const tapped=(k,txt,body)=>`<g data-do="${k}" aria-label="${txt}">${body}</g>`;
+const move=(id,x,y,body)=>`<g data-id="${id}" transform="translate(${x} ${y})">${body}</g>`;
+const dragger=(token,txt,body)=>`<g data-drag="${token}" aria-label="${txt}">${body}</g>`;
+const ring=(x,y,r,c)=>dot(x,y,r+2)+dot(x,y,r,c);
+const chalk=(x,y,msg,sz=23)=>label(x,y,msg,sz);
+const clip=(v,min,max)=>Math.max(min,Math.min(v,max));
+const opening={ask:'你知道了什么？要查清什么？',note:'',hint:'先把爸爸的报告用自己的话讲一遍。'};
+
+// 卡点是每次为何只多两条。全笼配腿、比报告、单只补腿、成对补回、复核头和腿，改成奇数时留下孤腿。
+add({
+  key:'animals',name:'鸡兔报告可信吗？',page:'第 79 页第 5 题改编',
+  variants:['小笼 10 / 26','课本 35 / 94','挑错 35 / 95'],
+  make(v){
+    const [heads,total]=[[10,26],[35,94],[35,95]][v];
+    const basic=2*heads,extra=total-basic,pairs=Math.floor(extra/2),odd=extra%2;
+    const size=heads===10 ? .73 : .39;
+    const spot=j=>heads===10?[76+(j%5)*95,110+Math.floor(j/5)*128]:[58+(j%7)*70,51+Math.floor(j/7)*58];
+    const n=s=>s.r.length;
+    const feet=s=>2*s.base.length+2*n(s)+(s.half>=0?1:0);
+    const report=s=>feet(s)===total?'和报告一样多了。':`${feet(s)} 条，比报告${feet(s)>total?'多':'少'} ${Math.abs(total-feet(s))} 条。`;
+    const open=s=>list(heads,j=>j).find(j=>!s.r.includes(j));
+    const leg=(c,dir)=>path(`M0 0v11h${dir*3}`,'none',6,ink)+path(`M0 0v11h${dir*3}`,'none',3.3,c);
+    const head=j=>`head-${j}`;
+    return {
+      initial:{base:[],r:[],half:-1,shown:false,marked:false,checked:false},
+      intro:`爸爸说，笼里只有鸡和兔，共有 ${heads} 个头、${total} 条腿。鸡有 2 条腿，兔有 4 条腿。这份报告可信吗？如果可信，各有几只？`,
+      steps:[
+        {...opening,next:'给小鸡装腿'},
+        {ask:'先假装全是鸡。给每个头配上两条腿，一共有几条？',next:'对照报告',
+         note:s=>s.base.length?`已配 ${s.base.length} 只，${s.base.length} × 2 = ${feet(s)}（条）。`:'点一只试试，也可以一次配齐。',
+         hint:'每个圆脸代表一只动物。点一个圆脸，看看下面。'},
+        {ask:'把爸爸数的腿和笼子里的比一比，还差几条？',next:'只换一只',
+         note:s=>s.shown?`${total} − ${basic} = ${extra}（条）。这批腿该给谁？`:`全当鸡，${heads} × 2 = ${basic}（条）。`,
+         hint:'留在笼外的腿，是报告比全当鸡多出来的部分。'},
+        {ask:'把同一只鸡变成兔。一次只补一条，要补几次？',next:'轮到你分腿',
+         note:s=>n(s)?'4 − 2 = 2（条）。头没增加，只多了一双腿。':s.half>=0?'只有 3 条，鸡和兔都对不上。再点同一只。':'点你挑中的鸡，看看它脚下。',
+         hint:'鸡已经有了两条腿。看看离四条还差几条。'},
+        {ask:'点鸡补一双，点兔退一双。能把剩下的腿分完吗？',next:odd?'再试一双':'清点鸡群',
+         note:s=>`兔有 x 只，就有 ${basic} + 2x 条腿。${report(s)}`,hint:'把剩下的腿两两配成一双。多换了可以点兔子退回。'},
+        odd?{ask:'只剩一条。硬要再换一只，报告还能对上吗？',next:'找找跳过的数',
+          note:s=>n(s)>pairs?`刚才 ${total-1} 条，现在 ${total+1} 条。${total} 跑哪儿去了？`:'试着再借一条，给一只鸡凑满一双。',hint:'只换一只，想想需要一条还是一双。'}:
+         {ask:'兔子都找到了，剩下的鸡怎样一眼认出来？',next:'核对两项',
+          note:s=>s.marked?`${heads} − ${n(s)} = ${heads-n(s)}（只）。没有补腿的都是鸡。`:`${extra} ÷ 2 = ${n(s)}（只）。一双新腿就找到一只兔。`,
+          hint:'找找脚下没有橙色腿的那些小家伙。'},
+        {ask:odd?'退回最后一双，为什么一定跳过报告里的数？':'把鸡和兔分开数，能还原爸爸报的头数和腿数吗？',next:'签发报告',
+         note:s=>s.checked?(odd?`从 ${basic} 起每次加 2，只能到偶数。`:`${n(s)} × 4 + ${heads-n(s)} × 2 = ${feet(s)}（条）。`):(odd?`${total-1} 加一双就到了 ${total+1}。`:`头数先核对，${n(s)} + ${heads-n(s)} = ${heads}（个）。`),
+         hint:odd?'从全是鸡开始，每次都加一双，能出现单数吗？':'先数兔子的腿，再数鸡的腿，把两份合起来。'},
+        {ask:odd?'爸爸得把哪条记录改掉？':'你能指着笼子，把查证过程讲给爸爸听吗？',
+         note:odd?`${heads} 个头，${total-1} 跳到 ${total+1}。${total} 是奇数，报告有误。`:`兔 ${pairs} 只，鸡 ${heads-pairs} 只。${pairs*4} + ${2*(heads-pairs)} = ${total}（条）。`,
+         hint:'指出每次换动物时，哪些数量变了，哪些没变。'}
+      ],
+      invite:odd?`爸爸改口说“偶数就行”。如果他报 ${heads*4+2} 条腿，你怎么反驳？`:`把 ${total} 条改成 ${total+1} 条，考考爸爸能不能凑出来。`,
+      draw(i,s){
+        let out=rect(18,16,500,308,ivory,24,3);
+        const sticks=[];
+        for(let j=0;j<heads;j++){
+          const [x,y]=spot(j),given=s.base.includes(j),isRabbit=s.r.includes(j),half=s.half===j;
+          const radius=heads===10?43:25;
+          let body=dot(x,y,radius,'transparent');
+          if(half||(i===3&&isRabbit)||(s.marked&&!isRabbit))
+            body+=ring(x,y,radius-1,half?coral:mint);
+          if(given)for(const d of [-1,1])body+=group(x+d*5*size/.39,y+size*27,size/.39,leg(mint,d));
+          body+=group(x,y,size,given?(isRabbit?rabbit:chick):dot(0,0,38)+dot(0,0,34,'#f7ecd5')+dot(-11,-1,4)+dot(11,-1,4)+path('M-6 10q6 6 12 0'));
+          if((i===1&&!given)||(i===3&&!n(s))||i===4||(i===5&&odd&&!isRabbit&&!s.marked)){
+            body=tapped(head(j),`第 ${j+1} 只，${i===1?'配两条腿':i===3?'补一条腿':isRabbit?'退一双腿':'补一双腿'}`,body);
+          }
+          out+=body;
+        }
+        out+=chalk(650,48,`报告 ${heads} 个头`,24)+chalk(650,83,`共 ${total} 条腿`,26);
+        if(!s.shown){
+          out+=group(593,193,.87,chick)+group(703,193,.87,rabbit)+chalk(593,252,'2 条')+chalk(703,252,'4 条');
+        }else{
+          const need=2*n(s)+(s.half>=0?1:0);
+          for(let t=0;t<Math.max(extra,need);t++){
+            const k=Math.floor(t/2),d=t%2?1:-1,j=s.r[k]??s.half;
+            const tx=i===2?556+(t%6)*37:577+(k%3)*70+d*9;
+            const ty=115+Math.floor(t/6)*30;
+            const used=t<need;
+            if(used&&t<extra)out+=dot(tx,ty+10,3,'#9b9686');
+            if(used&&t>=extra)out+=ring(tx,ty+9,7,coral)+line(tx-4,ty+9,tx+4,ty+9,3);
+            if(!used&&t===extra-1&&odd&&need===extra-1)out+=ring(tx,ty+9,14,gold);
+            const [x,y]=used?spot(j):[tx,ty];
+            sticks.push(move('leg'+t,used?x+d*13*size/.39:x,used?y+size*22:y,group(0,0,used?size/.39:1.55,leg(coral,d))));
+          }
+          if(i>=2&&i<=6){
+            const left=extra-need;
+            out+=chalk(650,279,left>0?`还剩 ${left} 条`:left<0?`借了 ${-left} 条`:'正好分完',23);
+          }
+        }
+        out+=`<g data-id="feet" pointer-events="none">${sticks.join('')}</g>`;
+        if(i===7){
+          out+=odd?chalk(650,283,`${total-1} → ${total+1}`,25)+chalk(650,314,'总是成双',22):
+            chalk(650,265,`${pairs} + ${heads-pairs} = ${heads}`)+chalk(650,303,`${pairs*4} + ${(heads-pairs)*2} = ${total}`);
+        }else if(i>0)out+=chalk(650,314,`已配 ${feet(s)} 条`,24);
+        return out;
+      },
+      tools(i,s){
+        if(i===1)return [['all','全配两条腿',s.base.length===heads]];
+        if(i===2)return [['lay','摆出多的腿',s.shown]];
+        if(i===3)return [['one','补一条腿',!!n(s)],['clear','从两条重试',!n(s)&&s.half<0]];
+        if(i===4)return [['plus','换一只兔',n(s)>pairs],['minus','换回一只鸡',!n(s)],...(heads===35?[['five','连换五只',n(s)+5>pairs+1]]:[])];
+        if(i===5)return odd?[['borrow','借一条再换',s.marked]]:[['mark','圈出鸡',s.marked]];
+        if(i===6)return [[odd?'return':'count',odd?'退回这一双':'合计两种腿',s.checked]];
+        return [];
+      },
+      act(i,s,k){
+        const j=k.startsWith('head-')?Number(k.slice(5)):-1;
+        if(i===1){
+          if(k==='all')s.base=list(heads,a=>a);
+          else if(j>=0&&j<heads&&!s.base.includes(j))s.base.push(j);
+        }
+        if(i===2&&k==='lay')s.shown=true;
+        if(i===3){
+          if(k==='clear'){s.half=-1;s.r=[];}
+          else if(!n(s)){
+            if(s.half<0)s.half=j<0?0:j;
+            else if(j<0||j===s.half){s.r.push(s.half);s.half=-1;}
+            else return '这只已经有了第三条腿。再点圈里的同一只。';
+          }
+        }
+        if(i===4){
+          if(k==='minus')s.r.pop();
+          else if(s.r.includes(j))s.r.splice(s.r.indexOf(j),1);
+          else if(k==='five'&&n(s)+5<=pairs+1)for(let q=0;q<5;q++)s.r.push(open(s));
+          else if(n(s)<=pairs)s.r.push(j<0?open(s):j);
+          else return '已经借了腿，点一只兔退回一双试试。';
+        }
+        if(i===5&&!s.marked){
+          if(odd)s.r.push(j<0?open(s):j);
+          s.marked=true;
+        }
+        if(i===6&&!s.checked){
+          if(odd)s.r.pop();
+          s.checked=true;
+        }
+        return '';
+      },
+      gate(i,s){
+        if(i===1&&s.base.length<heads)return '还有圆脸没配上腿。把它们也当成鸡吧。';
+        if(i===2&&!s.shown)return '把报告里多出来的腿摆出来，先别分。';
+        if(i===3&&!n(s))return s.half<0?'挑一只鸡，给它添一条腿。':'这只才有三条腿，接着补。';
+        if(i===4&&n(s)!==pairs)return n(s)>pairs?'借来的腿不算，退回一双。':'还有一整双可分，点一只鸡试试。';
+        if(i===5&&!s.marked)return odd?'再借一条腿，试着凑成一双。':'圈出没添过腿的鸡。';
+        if(i===6&&!s.checked)return odd?'退回借的那双，盯着腿数。':'再数数鸡和兔一共几条腿。';
+        return '';
+      }
+    };
+  }
+});
+// 四边不变能否保住面积？沿边绕绳，留印，实推上边，验斜边与高，反求目标高后再叠回原图。
+add({
+  key:'frame',name:'木条没短，地盘呢？',page:'第 88 页第 8 题改编',
+  variants:['木框 18 × 15','木框 12 × 10','木框 24 × 20'],
+  make(v){
+    const [base,side]=[[18,15],[12,10],[24,20]][v];
+    const perimeter=(base+side)*2,area=base*side,goal=side*3/5,target=base*goal,min=side*2/5;
+    const u=216/base,L=128,R=344,B=277,T=B-side*u;
+    const dx=h=>Math.sqrt(Math.max(0,side**2-h**2))*u;
+    const feedback=s=>s.h===goal?'正好压到目标，检查四根木条。':`还${s.h>goal?'多':'少'} ${Math.abs(base*s.h-target)} 平方厘米。试着改变高。`;
+    const toolsForSlide=s=>[['tilt','再斜一点',s.h<=min],['raise','扶起一点',s.h>=side],['up','回到直立',s.h===side]];
+    return {
+      initial:{rope:false,stamp:false,h:side,measured:'',areaShown:false},
+      intro:`爸爸用两根 ${base} 厘米和两根 ${side} 厘米的硬木条铰成一个长方形。固定长边作底，推斜成平行四边形。他说周长没变，面积就一定没变。你能查证吗？`,
+      steps:[
+        {...opening,next:'沿边检查'},
+        {ask:'沿着木框绕一圈，绳子要多长？',next:'留下原样',
+         note:s=>s.rope?`(${base} + ${side}) × 2 = ${perimeter}（厘米）。`:'点一根木条，把绳子沿四边绕一圈。',
+         hint:'数数长边和短边各有几条。'},
+        {ask:'先把原来的地盘印下来。印子有多大？',next:'动手推一推',
+         note:s=>s.stamp?`原来是长方形，${base} × ${side} = ${area}（平方厘米）。`:'点木框中间，给桌面留个印子。',
+         hint:'底乘直立时的高。'},
+        {ask:'抓住上边往右推。绳子没变短，哪里变了？',next:'验一验高度',
+         note:s=>s.h<side?`绳子仍长 ${perimeter} 厘米。看看上边离虚线有多远。`:'手指按住上方黄色木条，向右拖一段再松开。',
+         hint:'盯着两条平行边之间的距离。'},
+        {ask:'要算新面积，该沿斜边量，还是直直量到底？',next:'把两幅图叠起来',
+         note:s=>s.measured==='side'?`木条有 ${side} 厘米，可它和底边没有成直角。`:s.measured==='height'?`高 ${s.h} 厘米，侧边仍有 ${side} 厘米。`:'点斜边或虚线，把尺放到你选的地方。',
+         hint:'找找哪条线与底边成直角。'},
+        {ask:'印子和新木框的周长相同，面积也相同吗？',next:'换个目标',
+         note:s=>s.areaShown?`${base} × ${s.h} = ${base*s.h}（平方厘米），比原来少 ${area-base*s.h}。`:'点框里的地盘，算一算。',
+         hint:'把底乘刚才量出的高。'},
+        {ask:`木框扶正了。再推一次，能恰好围出 ${target} 平方厘米吗？`,next:'重新核验',
+         note:s=>s.h===side?`设高为 x 厘米，${base} × x = ${target}。`:feedback(s),
+         hint:`把 ${target} 除以固定的底 ${base}，先想好需要多高。`},
+        {ask:'用这一副木框，你能推翻爸爸的哪句话？',
+         note:`周长都是 ${perimeter} 厘米，面积从 ${area} 变为 ${base} × ${goal} = ${target}（平方厘米）。`,
+         hint:'说出一个不变的量和一个改变的量。'}
+      ],
+      invite:'让爸爸也推一次。花坛的上边只平移，木框的上边却降了下来。你能解释区别吗？',
+      draw(i,s){
+        const d=dx(s.h),top=B-s.h*u,x=L+d,f=(L+d+R)/2,mid=(top+B)/2,sliding=i===3||i===6;
+        const alpha=Math.atan2(d,B-top)*180/Math.PI;
+        const shape=`M${L} ${B}H${R}L${R+d} ${top}H${x}Z`;
+        const bar=(x,y,w,h,fill)=>rect(x,y,w,h,fill,9,3);
+        const pin=(x,y)=>ring(x,y,5,ivory)+dot(x,y,2);
+        let out='';
+        if(s.stamp)out+=`<g opacity=".54">${rect(L,T,216,180,mint,1,0)}${list(9,j=>line(L+j*24,T,L+(j+1)*24,B,1.3,'#508e80')).join('')}</g>`+
+          path(`M${L} ${B}V${T}H${R}V${B}`,'none',3,'#427064','stroke-dasharray="7 6"');
+        const fill=path(shape,(s.areaShown&&i===5)||i===7?gold:s.stamp?'#fdf2d2':ivory,1,ink,`data-id="field" fill-opacity="${s.stamp ? .78 : 1}"`);
+        out+=i===2&&!s.stamp?tapped('stamp','印下原框',fill):i===5&&!s.areaShown?tapped('area','测量新地盘',fill):fill;
+        for(const a of [L,R]){
+          let sideBar=`<g data-id="rod${a}" transform="rotate(${alpha} ${a} ${B})">${bar(a-10,T-6,20,192,s.measured==='side'?coral:'#edb16f')}${s.rope?line(a,T,a,B,4,'#23675b'):''}</g>`;
+          if(i===1)sideBar=tapped('rope','沿着木条绕绳',sideBar);
+          if(i===4)sideBar=tapped('side','沿斜边量',sideBar);
+          out+=sideBar;
+        }
+        let bottom=bar(L-8,B-10,232,20,'#edb16f')+(s.rope?line(L,B,R,B,4,'#23675b'):'')+pin(L,B)+pin(R,B);
+        let beam=bar(-8,-10,232,20,sliding?gold:'#edb16f')+(s.rope?line(0,0,216,0,4,'#23675b'):'')+pin(0,0)+pin(216,0);
+        if(sliding)beam+=rect(-8,-20,232,40,'transparent',5,0)+rect(72,-16,72,32,gold,15)+path('M87 0h42m-35-6-7 6 7 6m28-12 7 6-7 6');
+        beam=move('top',x,top,beam);
+        out+=(i===1?tapped('rope','沿着木条绕绳',bottom):bottom)+(i===1?tapped('rope','沿着木条绕绳',beam):sliding?dragger('beam','左右拖动上边',beam):beam);
+        out+=chalk((L+R)/2,320,`${base} 厘米`)+label(L+d/2-22,mid+4,`${side} 厘米`,22,'end');
+        if(i===1||i===2){
+          out+=chalk((L+R)/2,65,`${base} 厘米`)+label(R+22,mid+4,`${side} 厘米`,22,'start');
+          if(i===2&&!s.stamp)out+=tapped('stamp','印下原框',chalk(236,196,'点这里留印'));
+        }
+        if(i>=4){
+          let ruler=line(f,top+12,f,B-10,4,s.measured==='height'||i>=5?'#975031':ink,true)+right(f,B-10);
+          if(i===4)ruler=tapped('height','沿垂线量高',line(f,top+12,f,B-12,32,'transparent')+ruler);
+          out+=ruler;
+          if(s.measured==='height'||i>=5)out+=rect(x+19,top-53,178,31,ivory,12,0)+chalk(x+108,top-29,`高 ${s.h} 厘米`,23);
+        }
+        if(i===3)out+=chalk(x+108,top-31,'抓住上边推一推',22);
+        if(i===0)out+=chalk(630,143,'爸爸的猜想',23)+chalk(630,185,'周长一样',28)+chalk(630,227,'面积也一样？',28);
+        else{
+          out+=chalk(649,65,'绳长',22)+chalk(649,102,s.rope?`${perimeter} 厘米`:'？',27);
+          if(s.stamp)out+=chalk(649,155,'原来的面积',22)+chalk(649,193,`${area} 平方厘米`,25);
+          if(i===5||i===7){
+            const q=chalk(649,248,'现在的面积',22)+chalk(649,288,s.areaShown?`${base*s.h} 平方厘米`:'点框测量',25);
+            out+=s.areaShown?q:tapped('area','测量新地盘',q);
+          }
+          if(i===6)out+=chalk(649,248,'目标面积',22)+chalk(649,288,`${target} 平方厘米`,25);
+        }
+        return out;
+      },
+      tools(i,s){
+        if(i===1)return [['rope','绕一圈',s.rope]];
+        if(i===2)return [['stamp','印下原框',s.stamp]];
+        if(i===3||i===6)return toolsForSlide(s);
+        if(i===4)return [['side','沿斜边量',s.measured==='side'],['height','沿垂线量',s.measured==='height']];
+        if(i===5)return [['area','测新面积',s.areaShown]];
+        return [];
+      },
+      act(i,s,k){
+        if(k==='rope')s.rope=true;
+        if(k==='stamp')s.stamp=true;
+        if(k==='tilt')s.h=Math.max(min,s.h-1);
+        if(k==='raise')s.h=Math.min(side,s.h+1);
+        if(k==='up')s.h=side;
+        if(k==='height'||k==='side')s.measured=k;
+        if(k==='area')s.areaShown=true;
+        return '';
+      },
+      drag(i,s,k,x,y,phase,origin){
+        if(k!=='beam'||![3,6].includes(i)||phase==='start')return '';
+        const d=clip(dx(origin.s.h)+x-origin.x,0,dx(min));
+        const h=Math.sqrt(Math.max(0,side**2-(d/u)**2));
+        s.h=phase==='end'?Math.round(h):Math.round(h*10)/10;
+        return phase==='end'?'':'松手后停在最接近的整厘米高度。';
+      },
+      enter(i,s){if(i===6)s.h=side;},
+      gate(i,s){
+        if(i===1&&!s.rope)return '点木条，沿四条边绕一圈。';
+        if(i===2&&!s.stamp)return '先在桌面印下原来的地盘。';
+        if(i===3&&s.h===side)return '把上边往右拖远一些，让木框斜起来。';
+        if(i===4&&s.measured!=='height')return '找一条和底成直角的线，沿它量。';
+        if(i===5&&!s.areaShown)return '点中间的地盘，和原印子比一比。';
+        if(i===6&&s.h!==goal)return feedback(s);
+        return '';
+      }
+    };
+  }
+});
+// 卡点是高可以落在底边外。拼双份、反求高、留印、横拖出界、补延长线、竖拖反证，最后复验两个高度。
+add({
+  key:'peak',name:'逃到外面的顶点',page:'第 92 页第 7、8 题改编',
+  variants:['底 22 米','底 16 米','底 20 米'],
+  make(v){
+    const [base,goal]=[[22,16],[16,12],[20,16]][v],target=base*goal/2,newH=goal-4,newArea=base*newH/2;
+    const L=150,B=274,u=240/(goal+4),R=L+base*u,mid=L+base*u/2,Y=B-goal*u;
+    const calc=s=>base*s.h/2;
+    const rise=(s,h,aim)=>s.h===h?`${base} × ${s.h} ÷ 2 = ${aim}（平方米）。`:
+      `现在 ${calc(s)} 平方米，还${s.h<h?'差':'多'} ${Math.abs(aim-calc(s))} 平方米。`;
+    const point=(s)=>[L+s.p*u,B-s.h*u];
+    const triangle=(x,y)=>`M${L} ${B}L${x} ${y}L${R} ${B}Z`;
+    return {
+      initial:{p:base/2,h:goal/2,paired:false,stamp:false,line:false},
+      intro:`三角形草地底 ${base} 米，面积 ${target} 平方米。爸爸说，底边固定，只要移动对面的顶点，面积就会变。先找出原来的高，再检验他的说法。`,
+      steps:[
+        {...opening,next:'拼一拼草地'},
+        {ask:'再拼一块一模一样的草地，两块合起来有多大？',next:'把顶点放回去',
+         note:s=>s.paired?`两块拼成平行四边形，共 ${target} × 2 = ${target*2}（平方米）。`:'点草地，复制一块并转半圈。',
+         hint:'两块一样大，拼好后底和高都没变。'},
+        {ask:`上下拖顶点，恢复 ${target} 平方米的草地。原来的高是多少米？`,next:'留下原来的三角形',
+         note:s=>s.h===goal/2?`${base} × x = ${target*2}。现在的草地只有 ${calc(s)} 平方米。`:rise(s,goal,target),
+         hint:`拼起来的面积 ${target*2} 平方米，除以共同的底 ${base} 米。`},
+        {ask:'给这块草地留个印，等会儿拿什么作比较？',next:'让顶点横着跑',
+         note:s=>s.stamp?`原来的高 ${goal} 米，面积 ${target} 平方米。虚线记住了位置。`:`x = ${target*2} ÷ ${base} = ${goal}（米）。`,
+         hint:'印下三角形，也记下顶点在哪条横线上。'},
+        {ask:'沿横线向右拖，把顶点拖过底边右端。高跑哪儿去了？',next:'追踪消失的高',
+         note:s=>s.p>base?'顶点到了外面，垂直往下走，碰不到原来的线段了。':'让顶点在虚线上滑行。别动底边。',
+         hint:'试着让顶点停在右端再往右一点。'},
+        {ask:'给底边接一小段虚线。高还和原来一样吗？',next:'再改一次条件',
+         note:s=>s.line?`底仍是 ${base} 米，高仍是 ${goal} 米，面积还是 ${target} 平方米。`:'点底边右端，看垂线落在哪里。',
+         hint:'高量到的是底边所在的直线。虚线不计入底长。'},
+        {ask:`爸爸又说“随便动都不变”。只上下拖顶点，能改成 ${newArea} 平方米吗？`,next:'改写爸爸的报告',
+         note:s=>s.h===goal?'这次顶点可以离开横线。':rise(s,newH,newArea),
+         hint:`新面积乘 2，再除以 ${base} 米。`},
+        {ask:'把“随便动”换成什么条件，爸爸的话才站得住？',
+         note:`横移仍是 ${target} 平方米。下降后 ${base} × ${newH} ÷ 2 = ${newArea}（平方米）。`,
+         hint:'说清底边固定，顶点沿哪一条线走。'}
+      ],
+      invite:'请爸爸画一个看起来更歪、面积却完全一样的三角形。你来检查他的高。',
+      draw(i,s){
+        const [x,y]=point(s),vertical=i===2||i===6,drag=vertical||i===4;
+        const diagram=i<2;
+        const shape=triangle(x,y);
+        const copy=path(shape,coral,3,ink,'fill-opacity=".68"');
+        let out='';
+        if(s.stamp){
+          out+=line(L-55,Y,R+4*u+30,Y,2.5,'#287760',true)+
+            path(triangle(mid,Y),mint,3,'#287760','fill-opacity=".36" stroke-dasharray="7 5"')+
+            dot(mid,Y,7,'#287760');
+        }
+        if(i===7){
+          out+=path(triangle(x,Y),'none',3,'#287760','stroke-dasharray="7 5"')+line(x,Y,x,y,3,'#287760',true)+dot(x,Y,7,'#287760');
+        }
+        if(i===1){
+          out+=`<g data-id="copy" transform="rotate(${s.paired?180:0} ${(x+R)/2} ${(y+B)/2})">${copy}</g>`;
+        }
+        const grass=path(shape,gold,3,ink,'data-id="grass" fill-opacity=".79"');
+        out+=i===1&&!s.paired?tapped('double','拼第二块草地',grass):i===3&&!s.stamp?tapped('stamp','印下三角形',grass):grass;
+        out+=line(L,B,R,B,7)+ring(L,B,6,mint)+ring(R,B,6,mint);
+        if(s.line)out+=line(R+8,B,x+27,B,3,ink,true);
+        if(i>0&&(s.p<=base||s.line)){
+          out+=line(x,y+13,x,B,3,ink,true)+right(x,B,s.p===base?-1:1);
+          if(diagram)out+=chalk(x+22,(y+B)/2+7,'x',25);
+        }
+        if(i===5&&!s.line){
+          out+=tapped('extend','延长底边',ring(R,B,14,coral)+line(R-6,B,R+6,B,3)+line(R,B-6,R,B+6,3)+dot(R,B,23,'transparent'));
+        }
+        if(vertical)out+=line(x,34,x,y-14,2,'#287760',true);
+        if(i===4)out+=line(R,B-13,R,Y+21,2,'#577584',true);
+        let knob=ring(0,0,drag?16:7,coral);
+        if(drag)knob+=path(vertical?'M0-10V10m-5-15 5-5 5 5M-5 5l5 5 5-5':'M-10 0H10m-15-5-5 5 5 5M5-5l5 5-5 5','none',2.4)+dot(0,0,24,'transparent');
+        out+=move('apex',x,y,drag?dragger('tip',vertical?'上下拖动顶点':'水平拖动顶点',knob):knob);
+        out+=chalk((L+R)/2,316,`底 ${base} 米`,24);
+        if(i<2){
+          out+=chalk(650,86,'一块草地',23)+chalk(650,129,`${target} 平方米`,26);
+          if(s.paired)out+=chalk(650,199,'两块合计',23)+chalk(650,239,`${target*2} 平方米`,26);
+          out+=chalk(275,67,'示意图 · 高待定',22);
+        }else if(i===4||i===5&&!s.line){
+          out+=chalk(650,108,'原来的高',23)+chalk(650,148,`${goal} 米`,28)+chalk(650,218,'现在的高呢？',24);
+        }else{
+          out+=chalk(650,87,'垂直的高',22)+chalk(650,126,`${s.h} 米`,28);
+          out+=chalk(650,199,'现在的面积',22)+chalk(650,240,`${calc(s)} 平方米`,25);
+          if(s.line)out+=label(x+18,(y+B)/2+7,`${s.h} 米`,22,'start');
+        }
+        return out;
+      },
+      tools(i,s){
+        if(i===1)return [['double','再拼一块',s.paired]];
+        if(i===2||i===6)return [['lift','升高 1 米',s.h>=goal+4],['lower','降低 1 米',s.h<=goal/2],['up4','升高 4 米',s.h>goal],['down4','降低 4 米',s.h<goal/2+4]];
+        if(i===3)return [['stamp','留下原印',s.stamp]];
+        if(i===4)return [['right','向右挪',s.p>base],['left','向左挪',s.p<=0]];
+        if(i===5)return [['extend','延长底边',s.line]];
+        return [];
+      },
+      act(i,s,k){
+        if(k==='double')s.paired=true;
+        if(k==='stamp')s.stamp=true;
+        if(k==='extend')s.line=true;
+        if(['lift','lower','up4','down4'].includes(k))
+          s.h=clip(s.h+({lift:1,lower:-1,up4:4,down4:-4})[k],goal/2,goal+4);
+        const points=[0,base/2,base,base+4];
+        if(k==='right')s.p=points.find(p=>p>s.p)??s.p;
+        if(k==='left')s.p=points.filter(p=>p<s.p).pop()??s.p;
+        return '';
+      },
+      drag(i,s,k,x,y,phase,origin){
+        if(k!=='tip'||phase==='start')return '';
+        if(i===4)s.p=clip(Math.round(origin.s.p+(x-origin.x)/u),0,base+4);
+        if(i===2||i===6)s.h=clip(Math.round(origin.s.h+(origin.y-y)/u),goal/2,goal+4);
+        return '';
+      },
+      gate(i,s){
+        if(i===1&&!s.paired)return '先点三角形，拼出两块。';
+        if(i===2&&s.h!==goal)return rise(s,goal,target);
+        if(i===3&&!s.stamp)return '先留下原来的顶点和边。';
+        if(i===4&&s.p<=base)return '继续向右，把顶点移到底边右端以外。';
+        if(i===5&&!s.line)return '点底边的右端，看看垂足落在哪里。';
+        if(i===6&&s.h!==newH)return rise(s,newH,newArea);
+        return '';
+      }
+    };
+  }
+});
+})();
+(()=>{
+const at=(id,x,y,body)=>`<g data-id="${id}" transform="translate(${x} ${y})">${body}</g>`;
+const tap=(k,name,body)=>k?`<g data-do="${k}" aria-label="${name}">${body}</g>`:body;
+const dragHandle=(k,name,body)=>k?`<g data-drag="${k}" aria-label="${name}">${body}</g>`:body;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const copy=(n,k)=>Array(n).fill(k);
+const money=n=>`${n} 元`;
+const yuan=(n,p)=>`${n} × ${p} = ${money(n*p)}`;
+const opening=next=>({ask:'你知道了什么？要帮我解决什么问题？',next,note:'',hint:'先指给我看哪些数是题目给的。'});
+const bill=(x,y,w,name,price,k,selected=false)=>tap(k,name,group(x,y,1,
+  rect(-w/2,-27,w,54,selected?gold:ivory,9)+line(-w/2+114,-25,-w/2+114,25,2,ink,true)+
+  label(-w/2+57,8,name,24)+label(52,8,price,25)+(selected?path(`M${w/2-36} 0l7 8 15-17`,'none',4):'')));
+
+// 卡点是把合计当单价。重现四张散票，分出成人票款，平分零钱，再添一张票验账。改变家庭票价，买法会反转或打平。
+add({
+  key:'tickets',name:'表弟来了，换票吗？',page:'第 76 页“做一做”',
+  variants:['家庭票 12 元','家庭票 12.5 元','家庭票 10.5 元'],
+  make(v){
+    const total=11,adult=4,pack=[12,12.5,10.5][v],rest=total-2*adult,child=rest/2,n=rest*2;
+    const cost=kids=>2*adult+kids*child;
+    const winner=kids=>cost(kids)<pack?'single':cost(kids)>pack?'family':'tie';
+    const order=kids=>winner(kids)==='single'?'散票':winner(kids)==='family'?'家庭票':'两种都行';
+    const xpos=j=>101+149*j;
+    const count=(s,d)=>s.coins.filter(a=>a===d).length;
+    const divided=s=>count(s,1)===n/2&&count(s,2)===n/2;
+    function split(s){
+      if(divided(s))return `两张票一样多了。${rest} ÷ 2 = ${child}（元），这是一张的价钱。`;
+      if(count(s,0))return `还剩 ${count(s,0)} 枚没分。两张儿童票要同价。`;
+      return '钱都用完了，可两张票不一样贵。把多的一枚挪过去试试。';
+    }
+    function verdict(s,kids){
+      if(!s.pick)return '点下面的一张订单，看看该付多少钱。';
+      const d=Math.abs(cost(kids)-pack);
+      if(!d)return `两张订单都要 ${money(pack)}，选哪张都可以。`;
+      return s.pick===winner(kids)?`这张订单省 ${money(d)}。`:`这张要多花 ${money(d)}。可以直接改点另一张。`;
+    }
+    function locate(s,j){
+      const d=s.coins[j],index=s.coins.slice(0,j).filter(a=>a===d).length;
+      return !d?[345+60*j,277]:[xpos(d+1)+(index%3-1)*39,138+39*Math.floor(index/3)];
+    }
+    const price=kids=>`${adult*2} + ${kids} × ${child} = ${cost(kids)}（元）`;
+    const purchase=kids=>({
+      ask:`2 大 ${kids} 小，点哪张订单更省钱？`,next:kids===2?'接表弟的电话':'拿回两次订单',
+      note:s=>s.pick?verdict(s,kids):`${price(kids)}。家庭票能带 2 大、最多 3 小。`,
+      hint:'家庭票就算空一个名额，也收全价。'
+    });
+    return {
+      initial:{paid:[false,false],coins:copy(n,0),pick:'',joined:false,checked:false},
+      intro:`游园会散票 2 大 2 小共 ${money(total)}，成人每张 ${money(adult)}。家庭票 ${money(pack)}，限 2 大、最多 3 小（虚构）。儿童票每张多少？表弟加入前后怎么买省钱？`,
+      steps:[
+        opening('摊开旧小票'),
+        {ask:'两张成人票的钱放在哪儿？',next:'分剩下的零钱',note:s=>s.paid.every(Boolean)?`设儿童票每张 x 元。2 × ${adult} + 2x = ${total}，剩下的 ${rest} 元是 2x。`:'点两张成人票，把各自的票钱放上去。',
+         hint:'一张成人票配一份钱。'},
+        {ask:'怎么分，才能让两张儿童票同价？',next:'把钱放回算式',note:split,hint:'每给左边一枚，试试也给右边一枚。'},
+        {ask:'把单价写回旧小票，金额对得上吗？',next:'给四个人订票',note:s=>s.checked?`${price(2)}，跟旧小票一样。`:`2x = ${rest}，两边都除以 2，x = ${child}。`,
+         hint:'两张成人票和两张儿童票都要算进去。'},
+        purchase(2),
+        {ask:'“我也要去！”表弟来了，哪笔钱跟着变？',next:'再下一次单',note:s=>s.joined?`散票多 ${money(child)}，家庭票仍是 ${money(pack)}。`:'点空位添一张儿童票。',hint:'看看家庭票还有没有空位。'},
+        purchase(3),
+        {ask:'只多来了一个人，为什么要重新比一次？',note:`儿童票 ${money(child)}。2 小选${order(2)}，3 小${winner(3)==='tie'?'两种都行':'选'+order(3)}。`,hint:'看看两次订单里，哪个总价一直没动。'}
+      ],
+      invite:'你来定家庭票价，能让我带两个孩子时买哪种都一样吗？',
+      draw(i,s){
+        let g=label(400,37,`旧小票共 ${money(total)}　·　家庭票 ${money(pack)}，限 2 大、最多 3 小`,24);
+        for(let j=0;j<5;j++){
+          if(j===4&&!s.joined&&i!==5)continue;
+          const empty=j===4&&!s.joined,k=j<2?`adult${j}`:j===2?'left':'right';
+          const title=j<2?'成人票':j===4?'表弟':j===2?'小青':'小乐';
+          const token=i===1&&j<2?k:i===2&&(j===2||j===3)?k:empty?'addKid':'';
+          let ticket=empty?path('M-65 59H65V206H-65Z',ivory,2.5,ink,'stroke-dasharray="7 6"'):
+            path('M-65 58H65V98a10 10 0 0 0 0 20V205H-65V118a10 10 0 0 0 0-20Z',j<2?mint:j===4?coral:ivory);
+          ticket+=line(-54,108,54,108,2,ink,true)+label(0,92,title,24);
+          if(empty)ticket+=label(0,165,'＋',30);
+          else if(j<2&&!s.paid[j])ticket+=label(0,164,money(adult),25);
+          else if(j>=2&&(i!==2||!count(s,j-1)))ticket+=label(0,164,j===4||i>=3?money(child):'x 元',26);
+          g+=tap(token,title,group(xpos(j),0,1,ticket));
+          if(i===2&&(j===2||j===3))g+=label(xpos(j),232,money(count(s,j-1)/2),22);
+        }
+        for(let j=0;j<2;j++)g+=tap(i===1?'adult'+j:'','付成人票款',at('note'+j,xpos(j),s.paid[j]?157:277,rect(-52,-25,104,50,gold,7)+label(0,8,money(adult),23)));
+        if(i<=2){
+          g+=repeat(n,j=>{
+            const [x,y]=s.hold?.j===j?[s.hold.x,s.hold.y]:locate(s,j);
+            return dragHandle(i===2?'cash'+j:'','拖动五角硬币',at('coin'+j,x,y,dot(0,0,19)+dot(0,0,16,gold)+label(0,8,'5',22)));
+          });
+          g+=label(725,285,'每枚 5 角',22);
+          if(i===2)g+=label(153,287,`剩下 ${money(count(s,0)/2)}`,23);
+        }else if(i===3)g+=tap('check','合计',rect(182,244,436,63,gold,12)+label(400,284,s.checked?`${adult} + ${adult} + ${child} + ${child} = ${money(total)}`:'点这里合计四张票',26));
+        else if(i<7){
+          g+=bill(224,272,310,'散票',money(cost(s.joined?3:2)),i===5?'':'single',s.pick==='single')+
+             bill(576,272,310,'家庭票',money(pack),i===5?'':'family',s.pick==='family');
+        }else{
+          g+=label(400,257,`原来　${price(2)}　${order(2)}`,25)+label(400,304,`现在　${price(3)}　${order(3)}`,25);
+        }
+        return g;
+      },
+      tools(i,s){
+        if(i===1)return [['adult0','左边成人票'],['adult1','右边成人票']];
+        if(i===2)return [['left','给小青一枚'],['right','给小乐一枚'],['clear','收回零钱']];
+        if(i===3)return [['check','核对旧小票']];
+        if(i===4||i===6)return [['single','订散票'],['family','订家庭票']];
+        if(i===5)return [['addKid','给表弟加票',s.joined]];
+        return [];
+      },
+      act(i,s,k){
+        if(i===1&&/^adult[01]$/.test(k)){
+          const j=+k.slice(-1);s.paid[j]=!s.paid[j];
+          return s.paid.every(Boolean)?'':`现在付了 ${money(adult*s.paid.filter(Boolean).length)}，还剩 ${money(total-adult*s.paid.filter(Boolean).length)}。`;
+        }
+        if(i===2){
+          if(k==='clear')s.coins.fill(0);
+          if(k==='left'||k==='right'){
+            const d=k==='left'?1:2,j=s.coins.includes(0)?s.coins.indexOf(0):s.coins.lastIndexOf(3-d);
+            if(j<0)return '这边已经拿了全部硬币。试试另一边。';
+            s.coins[j]=d;
+          }
+          return split(s);
+        }
+        if(i===3&&k==='check')s.checked=true;
+        if((i===4||i===6)&&['single','family'].includes(k)){s.pick=k;return verdict(s,i===4?2:3);}
+        if(i===5&&k==='addKid')s.joined=true;
+        return '';
+      },
+      drag(i,s,k,x,y,phase){
+        if(i!==2||!/^cash[0-5]$/.test(k))return '';
+        if(phase==='move'){s.hold={j:+k.slice(-1),x,y};return '';}
+        if(phase!=='end')return '';
+        delete s.hold;
+        const d=y>=244&&y<=325?0:y>=49&&y<=220?Math.abs(x-xpos(2))<73?1:Math.abs(x-xpos(3))<73?2:-1:-1;
+        if(d<0)return '硬币没落在儿童票上。再试一次。';
+        s.coins[+k.slice(-1)]=d;
+        return split(s);
+      },
+      enter(i,s){if(i===5)s.pick='';},
+      gate(i,s){
+        if(i===1&&!s.paid.every(Boolean))return '看看哪张成人票上还没放钱。';
+        if(i===2&&!divided(s))return split(s);
+        if(i===3&&!s.checked)return '点合计，核对这四张散票。';
+        if(i===4||i===6){const kids=i===4?2:3;if(!s.pick||winner(kids)!=='tie'&&winner(kids)!==s.pick)return verdict(s,kids);}
+        if(i===5&&!s.joined)return '表弟还没拿到票，点空位把他加上。';
+        return '';
+      }
+    };
+  }
+});
+// 同一堵墙。沿屋檐切出斜顶，翻一片补成平行四边形，拆回一半。下单试刷，撤一桶再补回，比较整除和有余漆的订单。
+add({
+  key:'wall',name:'一桶都不能退',page:'第 97 页例 4',
+  variants:['每桶刷 5 m²','每桶刷 4 m²','每桶刷 7 m²'],
+  make(v){
+    const per=[5,4,7][v],unit=8,side=5,h=2,square=side*side,roof=side*h/2,area=square+roof;
+    const min=Math.ceil(area/per),missing=area-(min-1)*per,extra=min*per-area,max=10;
+    const areaOf=n=>Math.min(area,n*per);
+    const yOf=a=>a<=square?288-36*a/side:36+36*h*Math.sqrt((area-a)/roof);
+    const ready=s=>s.painted===min&&s.cans===min;
+    const evidence=s=>s.painted<min?`还有 ${area-areaOf(s.painted)} m² 没刷。${s.painted===s.cans?'手边没漆了，试着添一桶。':'看看下一桶能刷到哪里。'}`:
+      s.cans>min?`刷完了。还有 ${s.cans-min} 桶原封没动，能省下来吗？`:
+        extra?`整面墙都刷到了。最后一桶还够刷 ${extra} m²。`:'最后一滴正好刷到屋顶。';
+    const outline='M154 288V108L244 36L334 108V288Z',tri='M154 108L244 36L334 108Z';
+    const sqa=`${side} × ${side} = ${square} m²`;
+    const tin=(fill,number)=>path('M-20 1V-11A20 20 0 0 1 20-11V1','none',2.8)+rect(-23,-13,46,43,fill,5)+
+      rect(-26,-18,52,10,ivory,4)+label(0,20,number,22);
+    return {
+      initial:{cut:false,turned:false,joined:false,gap:false,apart:false,cans:0,painted:0,less:false,back:false},
+      intro:`拍照墙下部是边长 ${side} 米的正方形，顶上是底 ${side} 米、高 ${h} 米的三角形。只刷正面一次，无损耗。每整桶 ${unit} 元，刷 ${per} 平方米（模拟）。怎么买最省？`,
+      steps:[
+        opening('看看墙的形状'),
+        {ask:'沿屋檐划一道，下面这块有多大？',next:'借一块同样的屋顶',note:s=>s.cut?`正方形有 ${sqa}，还要算上三角形。`:'点屋檐，把墙分成上下两部分。',hint:'找两条直墙碰到斜边的地方。'},
+        {ask:'怎样把两个一样的屋顶拼成平行四边形？',next:'只留下真的屋顶',note:s=>s.joined?`两片合起来是 ${side} × ${h} = ${2*roof} m²。`:s.turned?'让两条斜边严丝合缝。':'点右边的纸片，试试翻转半圈。',hint:'两个尖都朝上时，斜边能贴紧吗？'},
+        {ask:'我把借来的那片拿走，屋顶还剩多大？',next:'去漆店下单',note:s=>s.apart?`屋顶 ${side} × ${h} ÷ 2 = ${roof} m²。整面墙 ${square} + ${roof} = ${area} m²。`:'点黄色纸片还给我，看看为什么要除以 2。',hint:'两片面积相同，拿走其中一片。'},
+        {ask:'你想先订几桶漆？',next:'打开漆桶试刷',note:s=>s.cans?`订单上写着 ${s.cans} 桶，一共 ${money(s.cans*unit)}。先试刷，还能改。`:`一共要刷 ${area} m²。点空位选桶数，只能买整桶。`,hint:`想想几桶合起来够 ${area} m²。`},
+        {ask:'把漆拖到墙上，能刷满又不多买一桶吗？',next:'试试少买一桶',note:evidence,hint:'有白墙就还得刷，有没开封的桶就能少买。'},
+        {ask:'凭什么断定一桶也不能再省了？',next:'核对最低花费',note:s=>s.back?`补回一桶才能刷满。${min} 桶里每一桶都用上了。`:s.less?`${min-1} × ${per} = ${(min-1)*per} m²，屋顶还差 ${missing} m²。`:'撤回刚用的最后一桶，找一找哪里没刷到。',hint:'看墙面白色的地方，再把这桶补回来。'},
+        {ask:'怎么向店主证明你没多买？',note:`少一桶差 ${missing} m²。最少 ${min} 桶，${yuan(min,unit)}。${extra?'余漆可刷 '+extra+' m²。':'刚好用完。'}`,hint:'把少一桶和现在能刷的面积都跟整面墙比。'}
+      ],
+      invite:'你来定每桶能刷几平方米，考考我最后会不会剩漆。',
+      draw(i,s){
+        let g=path(outline,ivory);
+        if(s.painted){
+          const y=yOf(areaOf(s.painted)),prev=yOf(areaOf(s.painted-1));
+          g+=`<defs><clipPath id="wholeWall"><path d="${outline}"/></clipPath></defs><g clip-path="url(#wholeWall)"><rect data-id="paint" x="154" y="${y}" width="180" height="${288-y}" fill="${mint}"/>`+
+            (i===5?rect(154,y,180,prev-y,gold,0,0):'')+'</g>'+path(outline);
+        }
+        g+=label(244,318,`${side} 米`,23)+label(105,208,`${side} 米`,23)+line(137,108,137,288,2)+line(130,108,144,108)+line(130,288,144,288);
+        if(!s.painted)g+=path(tri,s.cut&&i<4?mint:ivory,3);
+        g+=line(244,36,244,108,2,ink,true)+right(244,108,-1)+line(137,36,137,108,2)+line(130,36,144,36)+line(137,36,244,36,1.5,ink,true)+label(105,79,`${h} 米`,22);
+        if(i===1&&!s.cut)g+=tap('cut','沿屋檐分开',line(154,108,334,108,8,gold,true)+rect(142,85,204,46,'transparent',0,0));
+        if(s.cut)g+=line(154,108,334,108,2.4,ink,true)+label(244,210,s.painted?`${areaOf(s.painted)} m²`:`${square} m²`,26);
+        if(i<2)g+=label(550,152,`每桶 ${money(unit)}，能刷 ${per} m²`,25)+group(550,224,1.4,tin(gold,'漆'));
+        if(i===2||i===3&&!s.apart){
+          const piece=`<g data-id="roof-turn" transform="rotate(${s.turned?180:0} 244 72)">${path(tri,gold)}</g>`;
+          if(s.gap)g+=path('M244 36H424L334 108Z','#ffdfd3',2,ink,'stroke-dasharray="6 5"');
+          g+=tap(i===3?'apart':s.joined?'undoJoin':s.turned?'join':'turn','移动屋顶纸片',at('roof-shift',s.joined?90:s.gap?180:310,0,piece));
+          g+=label(553,177,`底 ${side} 米，高 ${h} 米`,25)+label(553,231,s.joined?`两片共 ${2*roof} m²`:s.gap?'中间留了一个缺口':s.turned?'斜边朝向哪里？':'借来的纸片',25);
+        }
+        if(i===3&&s.apart)g+=label(555,132,`屋顶 ${2*roof} ÷ 2 = ${roof} m²`,24)+label(555,199,`墙面 ${square} + ${roof} = ${area} m²`,25);
+        if(i>=4){
+          g+=label(594,49,`每桶 ${money(unit)}，能刷 ${per} m²`,24)+label(594,89,`共 ${s.cans} 桶　·　${money(s.cans*unit)}`,25);
+          g+=repeat(max,j=>{
+            const x=464+65*(j%5),y=145+89*Math.floor(j/5);
+            const have=j<s.cans,used=j<s.painted;
+            let body=have?tin(used?mint:gold,j+1):path('M-23 -17H23V30H-23Z','none',2,'#6e786f','stroke-dasharray="5 6"')+label(0,16,i===4?j+1:'',22);
+            if(i===5&&have&&!used)return dragHandle('pour','把一桶漆拖到墙上',tap('paint','刷一桶',group(x,y,1,body)));
+            const k=i===4?'pick'+(j+1):i===6&&!s.back&&j===min-1?s.less?'restore':'remove':'';
+            return tap(k,'选择第 '+(j+1)+' 桶',group(x,y,1,body));
+          });
+          g+=label(594,309,i===4?`墙面共 ${area} m²`:i===7?`${min} × ${per} = ${min*per} m²`:s.painted===min?extra?`余漆能刷 ${extra} m²`:'刷完了':'还差 '+(area-areaOf(s.painted))+' m²',24);
+        }
+        if(s.heldTin)g+=group(s.heldTin.x,s.heldTin.y,1,tin(gold,'漆'),-20);
+        return g;
+      },
+      tools(i,s){
+        if(i===1)return [['cut','沿屋檐分开']];
+        if(i===2)return [['turn','转半圈',s.joined],['join','贴到斜边',s.joined],['undoJoin','重新拼']];
+        if(i===3)return [['apart','归还纸片',s.apart]];
+        const order=[['buy','多一桶',s.cans===max],['refund','少一桶',!s.cans]];
+        if(i===4)return order;
+        if(i===5)return [['paint','刷一桶'],...order,['clean','重新刷']];
+        if(i===6)return [['remove','试着少一桶',s.less],['restore','补回最后一桶',!s.less||s.back]];
+        return [];
+      },
+      act(i,s,k){
+        if(i===1&&k==='cut')s.cut=true;
+        if(i===2){
+          if(k==='turn'&&!s.joined){s.gap=false;s.turned=!s.turned;}
+          if(k==='join'){if(!s.turned){s.gap=true;return '两个尖朝上，斜边之间留了个空。把纸片转半圈试试。';}s.joined=true;}
+          if(k==='undoJoin')s.gap=s.joined=s.turned=false;
+        }
+        if(i===3&&k==='apart')s.apart=true;
+        if(i===4&&/^pick([1-9]|10)$/.test(k))s.cans=+k.slice(4);
+        if(i===4||i===5){
+          if(k==='buy')s.cans=Math.min(max,s.cans+1);
+          if(k==='refund'&&s.cans){s.cans--;s.painted=Math.min(s.painted,s.cans);}
+        }
+        if(i===5){
+          if(k==='clean')s.painted=0;
+          if(k==='paint'&&s.painted<Math.min(s.cans,min))s.painted++;
+          return evidence(s);
+        }
+        if(i===6&&k==='remove'&&!s.less){s.less=true;s.cans=s.painted=min-1;}
+        if(i===6&&k==='restore'&&s.less){s.back=true;s.cans=s.painted=min;}
+        return '';
+      },
+      drag(i,s,k,x,y,phase){
+        if(i!==5||k!=='pour')return '';
+        if(phase==='move'){s.heldTin={x,y};return '';}
+        if(phase!=='end')return '';
+        delete s.heldTin;
+        if(y>288||y<36||Math.abs(x-244)>Math.min(90,(y-36)*90/72))return '这一桶没落在墙上。拖进屋顶或正方形里面。';
+        if(s.painted<Math.min(min,s.cans))s.painted++;
+        return evidence(s);
+      },
+      gate(i,s){
+        if(i===1&&!s.cut)return '先沿屋檐划一条线。';
+        if(i===2&&!s.joined)return '让借来的纸片贴上斜边。';
+        if(i===3&&!s.apart)return '借来的屋顶不用刷，先还给我。';
+        if(i===4&&!s.cans)return '先选几桶试刷，随时能改。';
+        if(i===5&&!ready(s))return evidence(s);
+        if(i===6&&!s.back)return s.less?'漏刷的地方还在，补回那桶漆。':'试试撤回最后一桶。';
+        return '';
+      }
+    };
+  }
+});
+// 缺口的高横着量。先补布再抽掉三角形，倒推同价应剪面积，实拖尖点验算，再用深浅两张订单复核。乙店改价后重新找分界。
+add({
+  key:'flag',name:'剪一刀，谁家便宜？',page:'第 99 页第 2 题',
+  variants:['乙店 42 元','乙店 39 元','乙店 45 元'],
+  make(v){
+    const fixed=[42,39,45][v],start=[10,20,5][v],w=80,h=60,full=w*h,rate=100;
+    const target=fixed*rate,cut=full-target,depth=cut*2/h,lo=depth-5,hi=depth+5;
+    const removed=x=>h*x/2,left=x=>full-removed(x),price=x=>left(x)/rate;
+    const diff=x=>Math.abs(target-left(x))/rate;
+    const outcome=s=>s.depth===depth?`缺口 ${removed(s.depth)} cm²，剩 ${left(s.depth)} cm²。两张报价单对上了！`:
+      `已剪 ${removed(s.depth)} cm²，和目标还差 ${Math.abs(cut-removed(s.depth))} cm²。`;
+    const store=x=>price(x)<fixed?'A':'B';
+    const shop=k=>k==='A'?'甲':'乙';
+    const choose=s=>!s.shop?'点一张报价单下单。':s.shop===store(s.depth)?`${shop(s.shop)}店省 ${money(diff(s.depth))}。`:`这张要多付 ${money(diff(s.depth))}，看看另一张。`;
+    const order=(x,next)=>({
+      ask:`客人要剪 ${x} 厘米深，你把订单给哪家？`,next,
+      note:s=>s.shop?choose(s):`甲按剩下的 ${left(x)} cm² 计价，乙仍收 ${money(fixed)}。`,
+      hint:'从同价位置往这边移，留下的布多了还是少了？'
+    });
+    function setDepth(s,x){s.depth=Math.max(1,Math.min(50,Math.round(x)));return outcome(s);}
+    return {
+      initial:{depth:start,patched:false,cutOut:false,priced:false,shop:''},
+      intro:`旗布长 ${w}、高 ${h} 厘米，右边剪掉底 ${h} 厘米的三角形。甲按成品每 ${rate} 平方厘米收 1 元，乙收 ${money(fixed)}（模拟）。缺口多深同价？深浅不同怎么选？`,
+      steps:[
+        opening('把样旗铺开'),
+        {ask:'把剪掉的纸片放回去，整张布有多大？',next:'找一找缺口的高',note:s=>s.patched?`${w} × ${h} = ${full} cm²。甲只收留下的布钱。`:'点右边三角形，把样旗补成一整张。',hint:'先看上下两条长边。'},
+        {ask:'抽出三角形，哪一段是跟右边垂直的高？',next:'把报价换成面积',note:s=>s.cutOut?`底 ${h} 厘米，高 ${start} 厘米。剪掉 ${h} × ${start} ÷ 2 = ${removed(start)} cm²。`:'点黄色纸片，把它从旗上拿下来。',hint:'竖着的边当底，高就要横着量。'},
+        {ask:`要让甲也收 ${money(fixed)}，该剪掉多大一块？`,next:'动手找同价点',note:s=>s.priced?`剪掉 ${full} − ${target} = ${cut} cm²。深 x 厘米，${h/2}x = ${cut}。`:`甲店每 ${rate} cm² 收 1 元。点报价单，把钱换成留下的面积。`,
+         hint:'留下的面积加上剪掉的面积，正好是一整张布。'},
+        {ask:'拖动缺口的尖点，能让两家恰好同价吗？',next:'接一张浅缺口订单',note:outcome,hint:`尖点往左移 1 厘米，剪掉的面积就多 ${h/2} cm²。`},
+        order(lo,'再接一张深缺口订单'),order(hi,'复查两张订单'),
+        {ask:'再给一张订单，你能不算价钱就选店吗？',note:`${full} − ${cut} = ${target} cm²，同收 ${money(fixed)}。浅选乙，深选甲。`,
+         hint:'缺口越深，谁的账单就越小？'}
+      ],
+      invite:'要是甲店连剪下来的布都要收钱，我还能靠改缺口省钱吗？',
+      draw(i,s){
+        const x=s.depth,a=405-4*x,filled=i===1?s.patched:i===2&&!s.cutOut;
+        const cloth=`M85 50H405L${a} 170L405 290H85Z`;
+        let g=rect(70,43,15,279,'#d58d52',5)+dot(77.5,35,13)+`<path data-id="flag-cloth" d="${cloth}" fill="${mint}" stroke="${ink}" stroke-width="3"/>`+
+          label(245,37,`${w} 厘米`,23)+label(245,320,`缺口深 ${x} 厘米`,23)+
+          line(405,50,405,290,2,ink,true)+label(458,74,`${h} 厘米`,22);
+        if(i===1||i===2){
+          const piece=at('patch',filled?0:252,0,path(`M405 50V290L${a} 170Z`,gold));
+          g+=tap(i===1?'patch':'unpatch','移动三角形',piece);
+          if(!filled)g+=label(633,320,'剪下的一块',22);
+          else g+=label(612,179,`${w} × ${h} cm²`,26);
+        }
+        if(i>1){
+          g+=line(a,170,405,170,2.4,ink,true)+right(405,170,-1);
+          if(i===2&&s.cutOut)g+=line(a+252,170,657,170,2.4,ink,true)+right(657,170,-1);
+        }
+        if(i===0)g+=label(616,144,`甲　${rate} cm² 收 1 元`,24)+label(616,207,`乙　${money(fixed)}一面`,24);
+        if(i===3){
+          g+=bill(625,115,286,'乙店',money(fixed),'price',s.priced);
+          if(s.priced)g+=label(625,191,`${fixed} × ${rate} = ${target} cm²`,23)+label(625,240,`剪掉 ${cut} cm²`,25)+label(625,290,`${h} × x ÷ 2 = ${cut}`,24);
+          else g+=label(625,206,'点一下报价单',24);
+        }
+        if(i===4){
+          g+=label(624,107,`目标　${cut} cm²`,25)+label(624,166,`剪掉　${removed(x)} cm²`,25)+
+            label(624,226,`甲 ${money(price(x))}`,24)+label(624,273,`乙 ${money(fixed)}`,24);
+          g+=dragHandle('notch','左右拖动缺口',at('notch-tip',a,170,dot(0,0,25)+dot(0,0,22,coral)+path('M-5 -7L-13 0L-5 7M5 -7L13 0L5 7')));
+        }
+        if(i>=5){
+          g+=line(405-4*depth,137,405-4*depth,203,2.5,ink,true)+dot(a,170,7,coral);
+          if(i<7)g+=label(622,91,`虚线深 ${depth} 厘米`,23)+
+            bill(624,153,286,'甲店',money(price(x)),'A',s.shop==='A')+bill(624,239,286,'乙店',money(fixed),'B',s.shop==='B');
+          else g+=label(615,119,`浅 ${lo} 厘米　选乙`,24)+label(615,176,`${depth} 厘米　同价`,26)+label(615,233,`深 ${hi} 厘米　选甲`,24);
+        }
+        return g;
+      },
+      tools(i,s){
+        if(i===1)return [['patch','补回缺口',s.patched]];
+        if(i===2)return [['unpatch','抽出三角形',s.cutOut]];
+        if(i===3)return [['price','换算面积',s.priced]];
+        if(i===4)return [['shallow','浅 1 厘米',s.depth===1],['deep','深 1 厘米',s.depth===50],['less5','浅 5 厘米',s.depth<6],['more5','深 5 厘米',s.depth>45]];
+        if(i===5||i===6)return [['A','向甲下单'],['B','向乙下单']];
+        return [];
+      },
+      act(i,s,k){
+        if(i===1&&k==='patch')s.patched=true;
+        if(i===2&&k==='unpatch')s.cutOut=true;
+        if(i===3&&k==='price')s.priced=true;
+        if(i===4){const d={shallow:-1,deep:1,less5:-5,more5:5}[k];if(d)return setDepth(s,s.depth+d);}
+        if((i===5||i===6)&&(k==='A'||k==='B')){s.shop=k;return choose(s);}
+        return '';
+      },
+      enter(i,s){if(i>=5&&i<=7){s.depth=i===5?lo:i===6?hi:depth;s.shop='';}},
+      drag(i,s,k,x,y,phase,origin){
+        if(i!==4||k!=='notch'||phase==='start')return '';
+        return setDepth(s,origin.s.depth+(origin.x-x)/4);
+      },
+      gate(i,s){
+        if(i===1&&!s.patched)return '把右边的三角形补回去。';
+        if(i===2&&!s.cutOut)return '拿走那块纸片，找一找对应的高。';
+        if(i===3&&!s.priced)return '点报价单，把钱换成面积。';
+        if(i===4&&s.depth!==depth)return outcome(s);
+        if((i===5||i===6)&&s.shop!==store(s.depth))return choose(s);
+        return '';
+      }
+    };
+  }
+});
+})();
+navigate();
+</script>
+</body>
+</html>

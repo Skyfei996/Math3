@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程中心 · 数学小站</title>
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7q0-2.6 2.4-1.3l12 7.3q2 1.3 0 2.6l-12 7.3Q6 22 6 19.3Z"/></symbol>
+  <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5V19q6-1.6 10 1.4 4-3 10-1.4V4.5Q16 3 12 6v14"/></symbol>
+  <symbol id="write" viewBox="0 0 24 24"><path d="M11 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-6"/><path d="m9 15 1-4 8.5-8.5q1-1 2 0l1 1q1 1 0 2L13 14Z"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z"/></symbol>
+  <symbol id="tree" viewBox="0 0 60 100">
+    <path d="M30 2C15 2 1 42 3 57c2 14 14 20 27 20s26-6 27-21C58 38 44 2 30 2" fill="currentColor"/>
+    <path d="M26 76C60 66 40 14 30 2c14 0 29 38 27 56-1 13-16 21-31 18" fill="#12583f" opacity=".18"/>
+    <path d="M30 94V38m0 29L15 53m15 6 12-14" stroke="#284f42" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./index.html">
+      <svg viewBox="0 0 48 44" width="44" aria-hidden="true">
+        <path d="M2 12Q12 11 22 18V42Q14 36 2 36Z" fill="#126c60"/>
+        <path d="M46 12Q35 11 25 18V42Q35 36 46 36Z" fill="#19a389"/>
+        <path d="M7 6Q16 7 22 15V36Q17 29 7 28Z" fill="#56c9aa"/>
+        <use href="#star" x="23" width="17" height="17" fill="#ffa532"/>
+      </svg>数学小站
+    </a>
+    <nav>
+      <a href="./index.html" id="home" aria-current="page">课程中心</a>
+      <button id="special">趣味课堂</button>
+    </nav>
+    <label class="search"><svg class="icon"><use href="#search"/></svg>
+      <input id="query" type="search" placeholder="搜索课程或知识点编号" aria-label="搜索课程或知识点编号" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1>课程总览<svg width="26" height="25" viewBox="0 0 26 25" aria-hidden="true"><path d="m5 11 1-8m6 11 8-9m-4 16 8-2" stroke="#ffac38" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></h1>
+    <button id="all" aria-pressed="true"><svg class="icon"><use href="#grid"/></svg>全部章节</button>
+  </div>
+  <div id="chapters">
+    <button class="chapter c0">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <ellipse cx="131" cy="122" rx="90" ry="7" fill="#359778" opacity=".15"/>
+        <path d="M33 95q-33-36 13-34M199 29q42-19 41 22" fill="none" stroke="#5bb49b" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <use href="#star" fill="#fff" x="55" y="24" width="20" height="20"/><use href="#star" fill="#ffae37" x="215" y="46" width="17" height="17"/>
+        <path d="M124 38q6-10 12 0l8 79h-28Z" fill="#1e8e78"/>
+        <path d="M130 43v74h14l-8-79Z" fill="#126354"/>
+        <path d="M96 123q2-12 13-12h42q11 0 13 12Z" fill="#235550"/>
+        <path d="m41 91 26-46 26 46m74 0 26-46 26 46" fill="none" stroke="#286d60" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M60 47h140" stroke="#235550" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="130" cy="46" r="12" fill="#f0962c"/><circle cx="130" cy="44" r="9" fill="#ffd05e"/><circle cx="130" cy="44" r="3" fill="#fff4c0"/>
+        <rect x="51" y="59" width="32" height="32" rx="6" fill="#ffb535"/><path d="m60 68 13 13m0-13L60 81" stroke="#784121" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="183" cy="81" r="10" fill="#fa8153"/><circle cx="203" cy="81" r="10" fill="#ffb635"/><circle cx="193" cy="64" r="10" fill="#fff"/>
+        <path d="M34 89q6 19 33 19t33-19Zm126 0q6 19 33 19t33-19Z" fill="#159580"/>
+        <path d="M35 90h64m62 0h64" stroke="#24534a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M116 22h28m-28 8h28" stroke="#177362" stroke-width="4" stroke-linecap="round" transform="rotate(-10 130 26)"/>
+      </svg><b>01</b><strong>简易方程</strong><small>18 节动画课</small><span class="go"><svg class="icon"><use href="#arrow"/></svg></span></button>
+    <button class="chapter c1">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <defs><pattern id="squares" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12V0H12" fill="none" stroke="#91bdf2" stroke-width="1.3"/></pattern></defs>
+        <ellipse cx="130" cy="123" rx="98" ry="6" fill="#407ad2" opacity=".14"/>
+        <g transform="rotate(-12 135 70)">
+          <rect x="75" y="25" width="111" height="88" rx="5" fill="#fff"/>
+          <rect x="75" y="25" width="111" height="88" rx="5" fill="url(#squares)"/>
+          <path d="M89 87 111 39h60l-22 48Z" fill="#75abea" stroke="#336db6" stroke-width="2.5"/>
+          <path d="M111 39v48h60V39" stroke="#27568b" stroke-dasharray="4 4" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="rotate(5 190 96)">
+          <path d="M138 119h87l-87-77Zm16-15h31l-31-28Z" fill="#ffbd43" fill-rule="evenodd" stroke="#de862a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M149 119v-7m10 7v-4m10 4v-7m10 7v-4m10 4v-7m10 7v-4" stroke="#914f27" stroke-width="2"/>
+        </g>
+        <path d="M35 117 67 61l32 56Z" fill="#3084da" stroke="#2765b5" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M67 61v56h32Z" fill="#559cef"/><path d="M67 68v48" stroke="#fff" stroke-dasharray="4 4" stroke-width="2"/>
+        <path d="M201 26q43-5 32 47" fill="none" stroke="#6597d5" stroke-dasharray="4 5" stroke-width="1.7"/>
+        <use href="#star" fill="#fff" x="204" y="42" width="22" height="22"/><use href="#star" fill="#ffae37" x="57" y="32" width="15" height="15"/>
+      </svg><b>02</b><strong>多边形的面积</strong><small>14 节动画课</small><span class="go"><svg class="icon"><use href="#arrow"/></svg></span></button>
+    <button class="chapter c2">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <circle cx="178" cy="42" r="24" fill="#ffb23b"/>
+        <path d="M60 42q-1-8 9-9 5-18 20-6 16-2 17 15Zm127 12q-2-9 10-10 10-14 17 2 11-2 12 8Z" fill="#fffefa"/>
+        <path d="M21 112Q50 78 87 90T158 91Q205 67 241 110 175 132 21 112" fill="#f5c369"/>
+        <path d="M30 112Q60 82 114 101T234 104Q186 132 30 112" fill="#99bc62"/>
+        <path d="M144 92q-77 12 34 31h-54q-61-23 20-31" fill="#fff9db"/>
+        <use href="#tree" x="84" y="39" width="39" height="65" color="#69b26f"/>
+        <use href="#tree" x="137" y="45" width="33" height="55" color="#278c67"/>
+        <use href="#tree" x="34" y="39" width="48" height="80" color="#1e906c"/>
+        <use href="#tree" x="166" y="23" width="57" height="95" color="#41a66f"/>
+        <g stroke="#c27f37" stroke-width="1.8" stroke-linecap="round"><path d="M58 123h136" stroke-dasharray="3 5"/><path d="M58 119v8m136-8v8"/></g>
+        <path d="M118 33q6-2 9 4 3-7 10-7m-31-10q4-1 6 3 2-5 7-5" fill="none" stroke="#996036" stroke-width="2.5" stroke-linecap="round"/>
+      </svg><b>03</b><strong>植树问题</strong><small>6 节动画课</small><span class="go"><svg class="icon"><use href="#arrow"/></svg></span></button>
+    <button class="chapter c3">
+      <svg class="scene" viewBox="0 0 260 140" aria-hidden="true">
+        <ellipse cx="130" cy="123" rx="94" ry="7" fill="#694dbe" opacity=".15"/>
+        <path d="M30 82q-6-34 46-33t24-31q-17-10-19 5t69 7" stroke="#997bd5" fill="none" stroke-width="1.7" stroke-dasharray="4 5"/>
+        <path d="M53 62q35-9 76 8 40-17 78-8l15 54q-45-6-85 9h-16q-33-15-84-9Z" fill="#7050b6" stroke="#604699" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 58q30-8 69 9 39-17 70-9l15 52q-48-2-85 11-40-14-84-11Z" fill="#c6b6f3"/>
+        <path d="M64 49q35-7 65 11v56q-37-15-80-11Z" fill="#fff"/>
+        <path d="M194 49q-35-7-65 11v56q37-15 80-11Z" fill="#faf7ff"/>
+        <path d="M129 60v54M75 64q23-1 39 7M72 76q23-1 41 7M69 88q25-1 44 7m31-5q19-7 43-7" fill="none" stroke="#c6b5ec" stroke-width="3" stroke-linecap="round"/>
+        <path d="m85 107-3 19 9-4 7 6 3-19" fill="#ff835b"/>
+        <g transform="rotate(41 179 48)">
+          <rect x="170" y="4" width="18" height="74" rx="5" fill="#ea835d"/>
+          <path d="M170 17h18v57l-9 19-9-19Z" fill="#ffc549"/>
+          <path d="M182 18h6v56h-6Z" fill="#ed9636"/>
+          <path d="M170 74h18l-9 19Z" fill="#ffdbad"/><path d="m175 85 4 8 4-8Z" fill="#4a3e6f"/>
+          <path d="M170 18h18" stroke="#7353af" stroke-width="6"/>
+        </g>
+        <path d="m123 8 6 11 13 2-9 9 2 13-12-6-11 6 2-13-9-9 12-2Z" fill="#ffb731" transform="rotate(-12 123 26)"/>
+        <use href="#star" fill="#fff" x="217" y="46" width="19" height="19"/>
+      </svg><b>04</b><strong>总复习</strong><small>10 节动画课</small><span class="go"><svg class="icon"><use href="#arrow"/></svg></span></button>
+  </div>
+  <section id="library" aria-label="课件目录"><div class="tools"><div id="tabs"><button><svg class="icon"><use href="#movie"/></svg>知识点动画<small>48</small></button><button><svg class="icon"><use href="#star" fill="currentColor"/></svg>趣味课堂<small>3</small></button></div></div><div id="filters" hidden><span id="label"></span><button id="clear">清除筛选</button></div><div id="results"><article class="row c0" data-kind="0" data-unit="0"><span class="code">K01</span><div class="info"><h3><a href="animations/K01.html">天平称水，什么才是方程？</a></h3><p>从偏斜到平衡，区分算式、等式、不等式和含未知数的等式。</p></div><a class="action" href="animations/K01.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K02</span><div class="info"><h3><a href="animations/K02.html">把图和文字翻译成方程</a></h3><p>先说清字母表示什么，再把天平两盘或线段的各部分与总量写成等式。</p></div><a class="action" href="animations/K02.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K03</span><div class="info"><h3><a href="animations/K03.html">等式的性质一，同加与同减</a></h3><p>用茶壶、茶杯和花瓶演示两边添上或拿走相同的量，天平仍平衡。</p></div><a class="action" href="animations/K03.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K04</span><div class="info"><h3><a href="animations/K04.html">等式的性质二，同乘与同除</a></h3><p>把两盘同时加倍或平分。说明除数不能为 0，两边乘 0 也无法求出原来的未知数。</p></div><a class="action" href="animations/K04.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K05</span><div class="info"><h3><a href="animations/K05.html">方程的解和解方程有什么区别？</a></h3><p>用盒子里的球区分“一个值”和“求值的过程”，把候选值代回原式检验。</p></div><a class="action" href="animations/K05.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K06</span><div class="info"><h3><a href="animations/K06.html">一步方程，怎样让 x 单独留下？</a></h3><p>比较 x + 3 = 9 和 3x = 18，选择同减、同加、同除或同乘。</p></div><a class="action" href="animations/K06.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K07</span><div class="info"><h3><a href="animations/K07.html">当 x 是减数或除数</a></h3><p>从 20 − x = 9 出发，先把未知减数变成加数。遇到未知除数，先明确它不能为 0。</p></div><a class="action" href="animations/K07.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K08</span><div class="info"><h3><a href="animations/K08.html">两步方程，先算哪一步？</a></h3><p>3 盒笔再加 4 支散装笔共 40 支。把 3x 看成整体，先去掉散装部分。</p></div><a class="action" href="animations/K08.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K09</span><div class="info"><h3><a href="animations/K09.html">带括号的方程</a></h3><p>比较先把括号看成一个数和先用分配律两种解法，检查括号里每一项。</p></div><a class="action" href="animations/K09.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K10</span><div class="info"><h3><a href="animations/K10.html">几个 x 可以合在一起吗？</a></h3><p>把 x 看作 1 份，用分配律解释 x + 2.4x 以及 8x − 3x。</p></div><a class="action" href="animations/K10.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K11</span><div class="info"><h3><a href="animations/K11.html">从题意找等量关系</a></h3><p>用跳远纪录讲清设未知数、统一单位、列式、求解、检验和作答。</p></div><a class="action" href="animations/K11.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K12</span><div class="info"><h3><a href="animations/K12.html">“比几倍多或少”怎样列式？</a></h3><p>用足球黑白皮找准 1 倍量，分辨先乘几倍再加减的顺序。</p></div><a class="action" href="animations/K12.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K13</span><div class="info"><h3><a href="animations/K13.html">两种商品，一题两种列法</a></h3><p>苹果和梨各买 2 千克。比较分开算总价和按份合算，说明什么时候能合并单价。</p></div><a class="action" href="animations/K13.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K14</span><div class="info"><h3><a href="animations/K14.html">和倍与差倍</a></h3><p>用陆地和海洋面积讲和倍，再用果树比较已知总数与已知差值时怎样列式。</p></div><a class="action" href="animations/K14.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K15</span><div class="info"><h3><a href="animations/K15.html">用一个未知数表示两个量</a></h3><p>鸡兔总数固定时用总数减 x，两个相邻自然数则用 x 和 x + 1。</p></div><a class="action" href="animations/K15.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K16</span><div class="info"><h3><a href="animations/K16.html">相遇、背向与合作</a></h3><p>画两段路程，找出什么时候用速度和。分清经过几分钟与几点相遇，再迁移到合挖隧道。</p></div><a class="action" href="animations/K16.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K17</span><div class="info"><h3><a href="animations/K17.html">同向行驶，为什么要用速度差？</a></h3><p>画出两船从同一地点出发后相差的路程，找出每小时多走的部分。</p></div><a class="action" href="animations/K17.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c0" data-kind="0" data-unit="0"><span class="code">K18</span><div class="info"><h3><a href="animations/K18.html">等号两边都有 x</a></h3><p>从天平同时拿走相同的块，再用玻璃球理解一方减少、另一方增加时怎样列式。</p></div><a class="action" href="animations/K18.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K19</span><div class="info"><h3><a href="animations/K19.html">花坛有多大，怎样找底和高？</a></h3><p>从校园图圈出占地边界。数方格填表，对照长方形的长和宽找平行四边形的底和高。</p></div><a class="action" href="animations/K19.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K20</span><div class="info"><h3><a href="animations/K20.html">平行四边形为什么用底乘高？</a></h3><p>沿高剪开并平移成长方形，说明长和宽分别对应什么，用花坛的方格数验算。</p></div><a class="action" href="animations/K20.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K21</span><div class="info"><h3><a href="animations/K21.html">等底等高与木框变形</a></h3><p>比较顶边平移和拉斜木框两种变化，分别追踪底、高、周长和面积。</p></div><a class="action" href="animations/K21.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K22</span><div class="info"><h3><a href="animations/K22.html">三角形的面积为什么要除以 2？</a></h3><p>用两个完全一样的三角形拼图，再给红领巾选底、找对应的高。</p></div><a class="action" href="animations/K22.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K23</span><div class="info"><h3><a href="animations/K23.html">等面积三角形和中点</a></h3><p>比较共底等高、同高底减半和同时减去公共部分，区分面积的一半与四分之一。</p></div><a class="action" href="animations/K23.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K24</span><div class="info"><h3><a href="animations/K24.html">梯形的两底为什么相加？</a></h3><p>把车窗沿对角线分成两个三角形，或用两个相同梯形拼图。补全公式，再算大坝横截面积。</p></div><a class="action" href="animations/K24.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K25</span><div class="info"><h3><a href="animations/K25.html">梯形少标了一条底怎么办？</a></h3><p>从虚线、平移和篱笆长度中找出未知底或两底之和，注意竖着放的平行边。</p></div><a class="action" href="animations/K25.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K26</span><div class="info"><h3><a href="animations/K26.html">已知面积，反求底、高或周长</a></h3><p>比较三种面积公式，先看是否需要把面积乘 2，再确定要找的长度。</p></div><a class="action" href="animations/K26.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K27</span><div class="info"><h3><a href="animations/K27.html">从面积算用料、费用和数量</a></h3><p>先统一单位，区分每平方米花多少钱与每棵树占多少平方米，再决定乘或除。</p></div><a class="action" href="animations/K27.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K28</span><div class="info"><h3><a href="animations/K28.html">组合图形怎样分开算？</a></h3><p>把房子侧墙横切成正方形和三角形，再竖切成两个梯形。比较哪种分法能直接利用已知长度。</p></div><a class="action" href="animations/K28.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K29</span><div class="info"><h3><a href="animations/K29.html">有缺口的图形怎样补齐？</a></h3><p>把中队旗补成长方形，再扣掉三角形。检查孔洞、凹口有没有漏减或重复减。</p></div><a class="action" href="animations/K29.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K30</span><div class="info"><h3><a href="animations/K30.html">树叶和池塘的面积怎样估？</a></h3><p>用满格和边缘格确定范围，再比较半格估计与近似成规则图形两种方法。</p></div><a class="action" href="animations/K30.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K31</span><div class="info"><h3><a href="animations/K31.html">按面积要求剪图与设计</a></h3><p>从最大平行四边形到校园花圃，找出不能改变的边界，用各部分面积之和核对方案。</p></div><a class="action" href="animations/K31.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c1" data-kind="0" data-unit="1"><span class="code">K32</span><div class="info"><h3><a href="animations/K32.html">一堆圆木与梯形有什么关系？</a></h3><p>画出每层多 1 根的圆木堆，用首尾配对解释顶层、底层和层数的作用。</p></div><a class="action" href="animations/K32.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c2" data-kind="0" data-unit="2"><span class="code">K33</span><div class="info"><h3><a href="animations/K33.html">两端都栽，为什么多 1 棵？</a></h3><p>把 100 米缩成 20 米试画，区分点数和间隔数，再回到原题。</p></div><a class="action" href="animations/K33.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c2" data-kind="0" data-unit="2"><span class="code">K34</span><div class="info"><h3><a href="animations/K34.html">两端都不栽，路的两旁怎么算？</a></h3><p>先画动物园小路的一侧，去掉两个端点，再考虑另一侧。</p></div><a class="action" href="animations/K34.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c2" data-kind="0" data-unit="2"><span class="code">K35</span><div class="info"><h3><a href="animations/K35.html">只栽一端，点数为什么等于间隔数？</a></h3><p>给每段配一个端点，比较只计起点和只计终点两种画法。</p></div><a class="action" href="animations/K35.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c2" data-kind="0" data-unit="2"><span class="code">K36</span><div class="info"><h3><a href="animations/K36.html">绕一圈，起点算几次？</a></h3><p>把池塘边线拉直再合拢，迁移到项链和方形花园，避免重复计算四角。</p></div><a class="action" href="animations/K36.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c2" data-kind="0" data-unit="2"><span class="code">K37</span><div class="info"><h3><a href="animations/K37.html">已知点数、段数，怎样反推？</a></h3><p>用相邻树、锯木头和重新插旗，分别找间隔数、切口数和不变的总长。</p></div><a class="action" href="animations/K37.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c2" data-kind="0" data-unit="2"><span class="code">K38</span><div class="info"><h3><a href="animations/K38.html">拼桌时座位怎样增加？</a></h3><p>画出相接的边，用第一张的座位数和每次新增的座位数，正推人数、反推桌数。</p></div><a class="action" href="animations/K38.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K39</span><div class="info"><h3><a href="animations/K39.html">小数乘除法中的小数点</a></h3><p>对照整数算式，观察积随因数变化的规律，解释除数和被除数为什么要同时扩大相同倍数。</p></div><a class="action" href="animations/K39.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K40</span><div class="info"><h3><a href="animations/K40.html">小数四则运算与简算</a></h3><p>从加减时对齐数位，到用交换律、结合律凑整和分配律提取相同因数。</p></div><a class="action" href="animations/K40.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K41</span><div class="info"><h3><a href="animations/K41.html">近似数、估算与比较大小</a></h3><p>分清保留几位小数与只判断大小，试着用 1 或整十数作参照。</p></div><a class="action" href="animations/K41.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K42</span><div class="info"><h3><a href="animations/K42.html">小数应用题，先算一份还是总量？</a></h3><p>对比买水果、买箱送盒和节省材料，先找出单价、数量与保持不变的总量。</p></div><a class="action" href="animations/K42.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K43</span><div class="info"><h3><a href="animations/K43.html">用字母表示数量关系并代入</a></h3><p>用路程和加工零件写关系式，区分 4x 与 4 + x，代入后按运算顺序计算。</p></div><a class="action" href="animations/K43.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K44</span><div class="info"><h3><a href="animations/K44.html">数对定位与图形放大</a></h3><p>先看行列方向再读棋子位置，比较单独改变一个数与两个数都加倍时小鱼的形状。</p></div><a class="action" href="animations/K44.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K45</span><div class="info"><h3><a href="animations/K45.html">怎样列全可能的结果？</a></h3><p>固定一个人的出法，依次列出另一人的选择。用相同方法区分两枚硬币的正反面。</p></div><a class="action" href="animations/K45.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K46</span><div class="info"><h3><a href="animations/K46.html">转盘上的哪种颜色最容易转到？</a></h3><p>先看扇形是否等大，再把同色区域合起来比较，区别可能性大和一定发生。</p></div><a class="action" href="animations/K46.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K47</span><div class="info"><h3><a href="animations/K47.html">直角三角形外的三个正方形</a></h3><p>用三组边长计算正方形面积，观察两个小正方形的面积之和与大正方形的关系。</p></div><a class="action" href="animations/K47.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="0" data-unit="3"><span class="code">K48</span><div class="info"><h3><a href="animations/K48.html">往返、折返与火车过桥</a></h3><p>在图上标清起止位置，区分单程、往返和车头为让车尾过桥而多走的车长。</p></div><a class="action" href="animations/K48.html"><svg class="icon"><use href="#play"/></svg>看动画</a></article>
+<article class="row c3" data-kind="1" data-unit="-1"><span class="code">01</span><div class="info"><h3><a href="field-lab/index.html">好奇心俱乐部</a></h3><p>当魔术师、小侦探或游园会总管，动手验证猜想。</p></div><a class="action" href="field-lab/index.html"><svg class="icon"><use href="#play"/></svg>去体验</a></article>
+<article class="row c3" data-kind="1" data-unit="-1"><span class="code">02</span><div class="info"><h3><a href="20261227-beaver.html">小河狸锯木头 · 动画</a></h3><p>先猜锯几次，再听讲解、看动画。</p></div><a class="action" href="20261227-beaver.html"><svg class="icon"><use href="#play"/></svg>去体验</a></article>
+<article class="row c3" data-kind="1" data-unit="-1"><span class="code">03</span><div class="info"><h3><a href="20261227-beaver-steps.html">小河狸锯木头 · 逐步讲解</a></h3><p>试着改变木头长度、段数和每次用时。</p></div><a class="action" href="20261227-beaver-steps.html"><svg class="icon"><use href="#play"/></svg>去体验</a></article><p class="empty" id="empty" hidden>没有找到匹配课程，试试“方程”或“河狸”。</p></div></section></main><script>(function interactions() {
+  const $ = id => document.getElementById(id)
+  const query = $('query')
+  const cards = [...document.querySelectorAll('.chapter')]
+  const tabs = [...document.querySelectorAll('#tabs button')]
+  const rows = [...document.querySelectorAll('.row')]
+  const normalize = s => s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
+  let unit = -1
+  function select(index, topic = -1) {
+    unit = topic
+    query.value = ''
+    tabs.forEach((b,i) => b.setAttribute('aria-pressed', i === index))
+    render()
+  }
+  function render() {
+    const keys = query.value.trim().split(/\s+/).map(normalize)
+    const counts = [0,0]
+    const active = unit >= 0 ? cards[unit].querySelector('strong').textContent : ''
+    for (const [i,card] of cards.entries()) card.setAttribute('aria-pressed', i === unit)
+    $('all').setAttribute('aria-pressed', unit === -1)
+    for (const row of rows) {
+      const i = Number(row.dataset.kind)
+      const name = i ? '趣味课堂' : cards[row.dataset.unit].querySelector('strong').textContent
+      const match = (!active || active === name) && keys.every(k => normalize(name + row.textContent).includes(k))
+      if (match) counts[i]++
+      row.hidden = !match
+    }
+    let current = tabs.findIndex(b => b.getAttribute('aria-pressed') === 'true')
+    if (query.value && !counts[current] && counts[1-current]) current = 1-current
+    tabs.forEach((b,i) => {
+      b.setAttribute('aria-pressed', i === current)
+      b.querySelector('small').textContent = i && active ? 3 : counts[i]
+    })
+    for (const row of rows) if (+row.dataset.kind !== current) row.hidden = true
+    $('empty').hidden = !!counts[current]
+    $('filters').hidden = !active && !query.value
+    $('label').textContent = active || '搜索“' + query.value.trim() + '”'
+    $('special').toggleAttribute('aria-current', current === 1)
+    $('home').toggleAttribute('aria-current', current === 0)
+  }
+  cards.forEach((b,i) => b.onclick = () => select(0, i === unit ? -1 : i))
+  tabs.forEach((b,i) => b.onclick = () => {
+    if (i && unit >= 0) select(i)
+    else {
+      tabs.forEach((t,n) => t.setAttribute('aria-pressed', n === i))
+      render()
+    }
+  })
+  $('clear').onclick = $('all').onclick = () => select(0)
+  $('special').onclick = () => { select(1); $('library').scrollIntoView() }
+  query.oninput = () => { unit = -1; render() }
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== query && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault()
+      query.focus()
+      query.select()
+    } else if (e.key === 'Enter' && document.activeElement === query && !e.isComposing) {
+      query.blur()
+      $('library').scrollIntoView()
+    }
+  })
+  select(0)
+})()</script></body></html>
