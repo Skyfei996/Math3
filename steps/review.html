@@ -61,8 +61,10 @@ footer{position:sticky;bottom:0;background:#f6f5eef7;z-index:2;padding:10px 0;ga
 footer button{padding:11px 9px}.row{gap:7px}#count{min-width:48px}
 }
 @media(max-width:365px){h1{font-size:16px}h2{font-size:18px}aside{padding:11px 13px}footer button{font-size:14px;padding:11px 6px}p,#reply{font-size:15px}.row{gap:4px}}
+.course-home{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 12px;border:1px solid #a6cdc0;border-radius:12px;background:#fff;color:#096455;font:700 15px/1.3 "Microsoft YaHei",sans-serif;text-decoration:none;white-space:nowrap}.course-home:hover,.course-home:focus-visible{background:#e2f6ec;outline:2px solid #128974;outline-offset:1px}
+#topic{margin-right:auto}header select{min-width:0}@media(max-width:880px){header select{flex:1}}
 </style>
-<header><strong id="topic"></strong><select id="book" aria-label="按题号选题"></select></header>
+<header><a class="course-home" href="../index.html#steps">← 返回首页</a><strong id="topic"></strong><select id="book" aria-label="按题号选题"></select></header>
 <main>
 <section id="question"><div><h1></h1><div id="note"></div></div><span id="code"></span></section>
 <div id="body">

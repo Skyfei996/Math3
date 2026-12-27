@@ -29,13 +29,41 @@ function button(label, fn, cls) {
 function link(label, href, cls) {
   const a = node('a', label, cls)
   a.href = href
-  a.target = '_blank'
-  a.rel = 'noopener'
+  a.onclick = rememberList
   return a
 }
 const tabs = [['movie','知识点动画'], ['write','逐步讲题'], ['photo','课本原图']]
 const chapters = [...$('chapters').children]
 let unit = -1, tab = 0, index = 0, selectedPage = 0, concept = ''
+const returnKey = 'math3.list.' + new URL('.', location.href).pathname
+function rememberList(event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  if ($('menu').open) $('menu').close()
+  const state = {unit, tab, index, selectedPage, concept, search:query.value, y:scrollY}
+  history.replaceState(state, '')
+  try { sessionStorage.setItem(returnKey, JSON.stringify(state)) } catch {}
+}
+function openList() {
+  const returning = ['#study','#steps','#home'].includes(location.hash)
+  let state = history.state
+  try {
+    if (returning && !state) state = JSON.parse(sessionStorage.getItem(returnKey))
+    sessionStorage.removeItem(returnKey)
+  } catch {}
+  tab = location.hash === '#steps' ? 1 : 0
+  if (state && tabs[state.tab] && Number.isInteger(state.index) && state.index >= 0) {
+    unit = units[state.unit] ? state.unit : -1
+    tab = state.tab
+    selectedPage = pages[state.selectedPage] ? state.selectedPage : 0
+    concept = byId.has(state.concept) ? state.concept : ''
+    query.value = state.search || ''
+    render(false, state.index)
+    if (returning) scrollTo(0, state.y)
+  } else {
+    render()
+    if (returning) goToList()
+  }
+}
 function reset() {
   unit = -1
   selectedPage = 0
@@ -214,6 +242,7 @@ function render(searching = false, number = 0) {
     return
   }
   const size = tab === 2 ? 10 : 12, total = Math.ceil(items.length / size)
+  index = Math.min(index, total - 1)
   list.append(...items.slice(size * index, size * (index + 1)).map(tab === 2 ? photo : row))
   if (total <= 1) return
   const turn = n => { render(false, n); goToList() }
@@ -256,6 +285,11 @@ function openMenu(title, entries) {
   $('links').replaceChildren()
   for (const [label, description, href] of entries) {
     const a = link(label, href)
+    if (!href.endsWith('/index.html') && title === '学习资料') {
+      a.onclick = null
+      a.target = '_blank'
+      a.rel = 'noopener'
+    }
     a.append(node('small', description))
     $('links').append(a)
   }
@@ -281,4 +315,4 @@ for (const dialog of document.querySelectorAll('dialog')) {
     if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close()
   }
 }
-render()
+openList()

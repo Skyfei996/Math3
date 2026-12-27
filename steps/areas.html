@@ -69,9 +69,11 @@ label{display:flex;align-items:center;justify-content:space-between;gap:12px;mar
 }
 @media(max-width:370px){#formula:empty{display:none}header{height:45px}.brand{font-size:14px}select{font-size:13px;padding:5px}#prompt{padding:6px 12px}#q{font-size:16px;line-height:1.42}#formula{min-height:38px;font-size:16px}#board{min-height:0;gap:6px;padding:10px 13px}h2{font-size:18px}#why,#response{font-size:15px;line-height:1.42}#choices button,#edit{font-size:14px;padding:6px 8px}footer button,#restart{padding:10px 5px;font-size:14px}.primary{min-width:74px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.course-home{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 12px;border:1px solid #a6cdc0;border-radius:12px;background:#fff;color:#096455;font:700 15px/1.3 "Microsoft YaHei",sans-serif;text-decoration:none;white-space:nowrap}.course-home:hover,.course-home:focus-visible{background:#e2f6ec;outline:2px solid #128974;outline-offset:1px}
+.brand{margin-right:auto}header select{min-width:0}@media(max-width:950px){header .brand{display:none}header select{flex:1;max-width:none}}
 </style>
 <main>
-<header>
+<header><a class="course-home" href="../index.html#steps">← 返回首页</a>
 <div class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><path fill="#087461" d="M1 34L14 5H30L17 34Z"/><path fill="#e69a3b" d="M21 34L32 10L41 34Z"/></svg>多边形的面积 <strong>五年级</strong></div>
 <select id="pick" aria-label="按页码和题号选题"></select>
 </header>
