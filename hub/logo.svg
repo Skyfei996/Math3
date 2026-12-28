@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 48 46" aria-hidden="true">
-        <path fill="#087765" d="M2 13Q10 13 23 20V43Q13 37 2 38Z"/>
-        <path fill="#22ad8c" d="M46 13Q36 13 25 20V43Q35 37 46 38Z"/>
-        <path fill="#59d1a6" d="M7 6Q17 8 22 16V36Q17 29 7 28Z"/>
-        <path fill="#ffac29" d="M32 0Q33 9 42 10Q33 11 32 20Q31 11 22 10Q31 9 32 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="15" fill="#087666"/>
+        <path d="M21 9Q24 3 27 9L31 16 39 17Q46 18 41 23L35 29 36 37Q37 43 31 40L24 36 17 40Q11 43 12 37L13 29 7 23Q2 18 9 17L17 16Z" fill="#ffba37"/>
+        <path d="M21 9Q24 3 27 9L31 16 39 17Q44 18 40 21L33 27 34 35Q35 39 31 37L24 33 16 37Q13 39 13 35L14 27 7 21Q4 18 9 17L17 16Z" fill="#ffe37a"/>
+        <path d="M18.5 22v2m11-2v2m-8 2q2.5 3.5 5 0" fill="none" stroke="#154744" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M38 4Q38 9 43 9Q38 9 38 14Q38 9 33 9Q38 9 38 4" fill="#fff"/>
       </svg>
