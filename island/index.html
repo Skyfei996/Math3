@@ -1,0 +1,2708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ddf5f1">
+  <title>星星的冒险岛</title>
+  <style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#153d55;background:radial-gradient(ellipse at 18% 0,#fffbdc 0,transparent 36%),linear-gradient(#d7f5f2,#9ee3e6 80%,#7ed4e2);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+#notice{background:#ffebbc;color:#642800;text-align:center;padding:8px;font-size:14px}
+button,input,select{font:inherit}
+button{cursor:pointer;color:#163f55;font-weight:750;border:2px solid #1c5066;border-radius:14px;box-shadow:0 3px #1c5066;background:#fffdf3;padding:8px 12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #dd4919;outline-offset:3px}
+button.primary{background:linear-gradient(#ffdc65,#ffb735);border-color:#753d19;box-shadow:0 3px #753d19;color:#562904}
+button:disabled{opacity:.55;cursor:default}
+.si-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;min-height:42px;white-space:nowrap;transition:transform .15s,filter .15s}
+.si-btn.si-square{width:43px;padding:0;flex-shrink:0}
+@media (hover:hover){.si-btn:enabled:hover{transform:translateY(-2px);filter:brightness(1.05)}}
+.si-btn:enabled:active{transform:translateY(2px);box-shadow:none}
+.si-btn svg,.si-modal svg{vertical-align:middle}
+.si-home{width:min(1230px,100% - 32px);margin:auto;padding:10px 0 24px}
+.si-header,.si-brand,.si-wallet,.si-wallet span,.si-header nav,.si-guide,.si-bar,.si-actions,.si-modal-head,.si-badges{display:flex;align-items:center;gap:12px}
+.si-header{padding-right:2px;gap:clamp(12px,2.4vw,36px)}
+.si-brand{margin-right:auto;gap:5px}
+.si-brand h1{font-size:clamp(22px,3vw,36px);margin:0;font-weight:1000;color:#075074;letter-spacing:.02em;text-shadow:0 3px white,0 5px #98e0d7;white-space:nowrap}
+.si-dodo{width:70px;display:block}
+.si-wallet{background:#12516b;color:white;font-weight:bold;padding:8px 14px;border-radius:24px;box-shadow:inset 0 3px #0a445d,0 2px #fff9;gap:0}
+.si-wallet span{gap:6px}
+.si-wallet span+span{border-left:1px solid #fff6;padding-left:12px;margin-left:12px}
+.si-guide,.si-rest{margin:10px 0 14px;padding:8px 10px 11px 18px;background:#fffdf2;border:2px solid #286379;box-shadow:0 4px #368b9840;border-radius:21px;font-size:16px;font-weight:650;line-height:1.65;justify-content:space-between}
+.si-guide b{font-size:15px;color:#097764}
+.si-route{display:flex;gap:9px}
+.si-route .si-btn{flex-direction:column;gap:1px;padding:4px 16px;font-size:15px}
+.si-route small{font-weight:600}
+.si-coach:not([hidden]){display:flex;gap:8px;margin-top:14px;align-items:center;justify-content:space-between;background:#fffbed;line-height:1.5;border-radius:14px;padding:8px 12px;font-size:14px}
+.si-coach b{color:#097764}
+@media(max-width:850px){
+  .si-guide:has(.si-route){display:block}
+  .si-route{margin-top:5px;gap:4px}
+  .si-guide .si-route .si-btn{flex:1;min-width:0;font-size:clamp(11px,3.3vw,14px);padding:5px 0;min-height:44px;white-space:normal}
+  .si-route small{font-size:clamp(10px,3vw,13px)}
+}
+.si-rest{text-align:center}
+.si-rest button{margin-left:8px}
+.si-play{width:min(1040px,100% - 24px);margin:auto;padding:12px 0 32px}
+.si-bar{padding-bottom:16px}
+.si-bar strong{font-size:clamp(18px,3vw,24px);margin-right:auto}
+.si-modal{border:3px solid #15435c;background:#fffbed;color:#153e55;border-radius:26px;box-shadow:0 7px #15435c,0 20px 60px #01274280;width:min(520px,100% - 24px);max-width:none;max-height:88dvh;padding:20px;overscroll-behavior:contain;scrollbar-width:thin}
+.si-modal::backdrop{background:#073546ab;backdrop-filter:blur(3px)}
+.si-modal h2,.si-modal h3,.si-modal p{margin:0}
+.si-modal p,.si-modal li{line-height:1.65;margin:10px 0;overflow-wrap:anywhere}
+.si-modal small{display:block;font-size:14px;color:#356075;line-height:1.5}
+.si-modal-head{justify-content:space-between;margin-bottom:16px}
+.si-modal h2{font-size:22px}
+.si-modal .si-square{border-radius:50%}
+.si-levels,.si-shop{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));padding-bottom:6px}
+.si-levels button,.si-shop button{flex-direction:column;gap:3px;padding:6px}
+.si-levels button{background:white;font-size:18px}
+.si-levels .si-selected{background:#bbf9ed}
+.si-stars{color:#ffbf1b;text-shadow:0 1px #8a5509;font-size:15px}
+.si-stars span{color:#c8d9db;text-shadow:none}
+.si-result{text-align:center}
+.si-result .si-dodo{margin:auto;width:140px}
+.si-score{margin:0 0 12px;line-height:1.15;animation:si-pop .48s ease-out}
+.si-score .si-stars{font-size:64px;letter-spacing:4px;-webkit-text-stroke:2px #7c400e;text-shadow:0 4px #c66d13}
+.si-score .si-stars span{-webkit-text-stroke:2px #91afba;text-shadow:0 3px #91afba}
+.si-story{padding:12px;border-radius:16px;background:#e1f7ee}
+.si-actions{justify-content:center;flex-wrap:wrap;margin-top:18px}
+.si-wide{width:min(700px,100% - 24px)}
+.si-modal summary{padding:12px;background:#dcf4ee;border-radius:12px;cursor:pointer;font-weight:bold}
+.si-row{display:grid;grid-template-columns:1fr auto;padding:16px 0;align-items:center;gap:6px}
+.si-row+.si-row{border-top:2px dashed #b1c8cb}
+.si-row p{margin:3px 0;font-size:14px}
+.si-row small{grid-column:1/-1}
+.si-scene{position:relative;overflow:hidden;border-radius:18px;border:2px solid #1c5066;margin:6px auto 14px}
+.si-scene>svg:first-child{width:100%;display:block}
+.si-scene .si-dodo{width:21%;position:absolute;left:1%;bottom:6%;animation:si-fly 3s ease-in-out infinite alternate}
+.si-sail{animation:si-arrive 2.7s ease-out}
+.si-beam{transform-origin:135px 46px;animation:si-light 2s ease-in-out infinite alternate}
+.si-badges{gap:5px;flex-wrap:wrap;margin:12px 0 16px}
+.si-badges span{border-radius:20px;background:#e5ecec;color:#436172;padding:5px 8px;font-size:13px}
+.si-badges .si-earned{background:#ffdf78;color:#754210;font-weight:bold}
+.si-shop{grid-template-columns:repeat(3,1fr)}
+.si-shop button{background:#e0f8ee}
+.si-shop small{font-size:12px}
+@keyframes si-arrive{from{transform:translateX(270px)}}
+@keyframes si-light{from{transform:rotate(-15deg);opacity:.5}to{transform:rotate(7deg);opacity:.95}}
+@keyframes si-fly{to{transform:translateY(-15%) rotate(6deg)}}
+@keyframes si-pop{0%{transform:scale(.1) rotate(-8deg)}75%{transform:scale(1.18)}}
+@media(max-width:760px){
+  .si-header{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+  .si-brand .si-dodo{width:49px}
+  .si-header nav{justify-self:end;gap:7px}
+  .si-header nav .si-btn:not(.si-square){padding:7px}
+  .si-wallet{justify-self:center;padding:7px 10px;font-size:14px}
+  .si-wallet span+span{padding-left:6px;margin-left:6px}
+  .si-guide{font-size:14px;padding:7px 9px 9px 12px;gap:6px}
+  .si-play,.si-home{width:calc(100% - 16px);padding-top:8px}
+}
+@media(max-width:620px){
+  .si-header{grid-template-columns:1fr auto}
+  .si-wallet{grid-row:2;justify-self:start}
+  .si-header nav{grid-row:2;grid-column:2}
+  .si-brand{grid-column:1/-1}
+  .si-brand h1{font-size:25px}
+  .si-header nav .si-btn{font-size:14px;min-height:39px}
+  .si-guide{flex-wrap:wrap;line-height:1.45;justify-content:flex-end}
+  .si-guide>div{flex:1 1 200px}
+  .si-guide .si-btn{padding:6px 9px;min-height:37px}
+  .si-bar{gap:6px;padding-bottom:12px}
+  .si-bar .si-btn{font-size:14px;padding:6px;gap:3px}
+  .si-bar .si-reset span{display:none}
+  .si-bar .si-reset,.si-bar .si-square{width:39px}
+  .si-modal{padding:14px}
+  .si-modal h2{font-size:19px}
+  .si-modal .si-btn{font-size:14px}
+  .si-actions{gap:7px}
+  .si-actions button{padding:6px 9px}
+  .si-shop{grid-template-columns:repeat(2,1fr)}
+  .si-row{font-size:14px}
+  .si-row .si-btn{padding:7px}
+  .si-row p{font-size:12px}
+}
+@media(max-width:374px){
+  .si-header nav .si-btn:not(.si-square) svg,.si-bar [data-si="levels"] svg,.si-bar [data-si="map"] svg{display:none}
+  .si-bar strong{font-size:16px}
+  .si-wallet{padding:7px}
+  .si-wallet span{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .si-dodo,.si-sail,.si-beam,.si-score{animation:none!important}
+}
+
+</style>
+</head>
+<body>
+  <div id="notice" hidden role="status">本次进度仅在当前页面有效，关闭或刷新后会丢失。</div>
+  <main id="app"></main>
+  <dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+  <script>window.Games = {}</script>
+  <script>
+(() => {
+  // Monetary values are in jiao, including discounts and till contents.
+  const stores = [
+    {name:'第一位客人', order:[1,1,1], paid:200},
+    {name:'渔港早市', order:[2,1,1], paid:300},
+    {name:'露营补给包', size:5, budget:160, goal:100, paid:300, tip:'把 1 个苹果、3 盒牛奶和 1 袋面包装在一起试试。'},
+    {name:'冲浪社团购', size:8, budget:280, goal:76, paid:400, tip:'牛奶打折后每盒仍赚 1 元。试试 2 个苹果、4 盒牛奶、2 袋面包。'},
+    {name:'船队大采购', size:9, budget:310, goal:130, paid:500, tip:'用完预算并凑足 50 元原价。试试 2 个苹果、4 盒牛奶、3 袋面包。'}
+  ]
+  const art = [
+    '<path fill="#f24e40" d="M39 22C10 5 -2 40 17 63Q27 77 39 69Q56 79 67 56C84 22 58 10 39 22Z"/><path d="M40 24Q39 15 31 9" fill="none"/><path fill="#77cb74" d="M40 18Q39 4 57 6Q55 22 40 18Z"/><path d="M20 40Q20 31 28 30" stroke="#ffd7aa" stroke-width="6"/>',
+    '<path fill="#fcfcec" d="M18 70V24L29 13V6H57V13L64 24V70Z"/><path fill="#9ccfed" d="M47 70V24L57 13L64 24V70Z"/><path d="M18 24H47M29 13H57"/><path d="M19 38H46V60H19" fill="#48a9d7" stroke="none"/><path fill="#fff" stroke="none" d="M32 40Q19 56 32 56Q45 56 32 40"/>',
+    '<path fill="#e79a34" d="M14 58V39C-8 9 50 1 68 19Q79 30 67 41V61L49 70Z"/><path fill="#ffda82" d="M14 58V39C-10 14 30 5 48 23Q62 35 49 44V70Z"/><path d="M22 51V36Q3 19 33 23" fill="none" stroke="#fff0b6" stroke-width="6"/>'
+  ]
+  const goods=['苹果','牛奶','面包']
+  const money=n=>String(n/10)
+  const coins=[100,50,10,5,1]
+  const cost=[20,30,50]
+  const price=[30,50,80]
+  const style=`<style>
+    .mk{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;color:#153e53;font-weight:700;text-align:center}
+    .mk *{box-sizing:border-box}
+    .mk .mk-shop{background:#ffefc8;align-self:center;border-radius:25px;overflow:hidden;box-shadow:0 5px #e0b379}
+    .mk .mk-awning{background:repeating-linear-gradient(90deg,#e5573d 0 32px,#fff5d7 32px 64px);height:25px;border-bottom:5px solid #aa432e66}
+    .mk .mk-sale{display:flex;align-items:center;justify-content:center;gap:9px;background:#99e1dc;padding:6px 10px 0}
+    .mk .mk-sign{text-align:left;line-height:1.55;font-size:15px;background:#fffdf0;border-radius:13px;padding:8px 12px;margin:5px 0 11px}
+    .mk .mk-sign b{color:#a23b20;font-size:18px}
+    .mk .mk-goods{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 4px;gap:4px;border-top:9px solid #b16735}
+    .mk .mk-goods svg{width:min(70%,100px);display:block;margin:auto;filter:drop-shadow(0 4px 0 #60351b26)}
+    .mk .mk-goods b{display:block;margin:6px 0;font-size:16px}
+    .mk .mk-prices{line-height:1.6;padding:4px 0;background:#fffaf1;border-radius:9px;font-size:15px}
+    .mk .mk-prices strong{font-size:20px;color:#a24127}
+    .mk .mk-controls{display:flex;align-items:center;justify-content:space-evenly;margin-top:8px;font-size:20px}
+    .mk button{min-height:44px;padding:5px 9px;font-size:15px}
+    .mk .mk-controls button{padding:0;font-size:21px;min-width:34px;flex:0 1 42px}
+    .mk .mk-register{display:grid;align-self:center;gap:12px;min-width:0}
+    .mk .mk-display{background:#174457;color:#fffef4;display:flex;justify-content:space-around;gap:4px;border-radius:19px;padding:12px 5px;box-shadow:inset 0 4px #102f40;font-size:14px}
+    .mk .mk-display b{display:block;color:#a1f7c8;font-size:22px}
+    .mk .mk-display .mk-bad{color:#ffb288}
+    .mk .mk-till{display:flex;gap:6px;justify-content:center}
+    .mk .mk-till button{min-width:0;flex:1;white-space:nowrap;padding:4px 1px}
+    .mk .mk-tray{border:2px dashed #bd8b53;border-radius:15px;min-height:63px;padding:8px;background:#fff1d4;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+    .mk .mk-tray button{box-shadow:none;background:transparent;border:none;padding:1px}
+    .mk .mk-token{border:3px double #25485c;display:inline-flex;justify-content:center;align-items:center;border-radius:50%;width:38px;height:38px;font-size:13px;background:#ffe091;box-shadow:0 2px #7c602f;line-height:1;color:#143951;white-space:nowrap}
+    .mk .mk-bill{border-radius:4px;width:46px;height:32px;background:#afe5cf;box-shadow:0 2px #1e655d}
+    .mk .mk-feedback{background:#e1f7f2;padding:11px;border-radius:15px;line-height:1.5;text-align:left}
+    .mk .mk-feedback.mk-bad{background:#ffe2ce;color:#912e15}
+    .mk .mk-ops{display:grid;gap:7px;grid-template-columns:1fr 1fr 1.5fr}
+    .mk .mk-shop svg .mk-eye{transform-origin:center;animation:mk-blink 5s infinite}
+    @keyframes mk-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+    @media(max-width:760px){.mk{grid-template-columns:1fr;gap:12px}.mk .mk-goods svg{width:56px}.mk .mk-goods{padding:5px 3px 8px}.mk .mk-awning{height:16px}.mk .mk-sign{font-size:14px;line-height:1.4}.mk .mk-sign b{font-size:16px}.mk .mk-prices{font-size:14px}.mk .mk-controls button{min-width:32px;flex:0 1 38px}.mk .mk-register{gap:9px}.mk .mk-display{padding:8px 4px}.mk .mk-feedback{font-size:14px}.mk .mk-goods b{margin:2px 0}.mk .mk-tray{padding:4px}.mk .mk-display b{font-size:19px}}
+  </style>`
+  function token(v) {
+    const label=v>=10?money(v)+' 元':v+' 角'
+    return `<span class="mk-token ${v>=50?'mk-bill':''}">${label}</span>`
+  }
+  Games.market={
+    count:stores.length,
+    mount(root,ctx){
+      const level=ctx.level, s=stores[level]
+      const prices=level===1?[35,58,86]:price
+      let basket=s.order||[0,0,0], till=[], selling=!!s.order, mistakes=0, won=false
+      const total=values=>basket.reduce((sum,n,i)=>sum+n*values[i],0)
+      const pieces=()=>basket.reduce((a,b)=>a+b,0)
+      const returned=()=>till.reduce((a,b)=>a+b,0)
+      const charge=()=>level===3?total(prices)*8/10:total(prices)-(level===4&&total(prices)>=450?60:0)
+      const deal=level===3?'全单八折，按原价的 80% 收款。':level===4?'原价满 45 元减 6 元。':''
+      const stat=(name,num,bad=false)=>`<div>${name}<b class="${bad?'mk-bad':''}">${num}</b></div>`
+      const btn=(a,label,cls='')=>`<button class="${cls}" data-mk="${a}">${label}</button>`
+      function render(message='',warning=false){
+        const profit=charge()-total(cost)
+        const order=selling?`${deal}我付了 ${money(s.paid)} 元，请找零。`:`买 ${s.size} 件，每种至少 1 件，最多 4 件。${deal}进货最多 ${money(s.budget)} 元，至少赚 ${money(s.goal)} 元。`
+        const count=v=>till.filter(t=>v===t).length
+        root.innerHTML=style+`<div class="mk">
+          <div class="mk-shop"><div class="mk-awning"></div><div class="mk-sale">
+          <svg width="106" viewBox="0 0 115 125" style="flex:0 0 26%;max-width:125px;align-self:end" stroke="#45302a" stroke-width="3" stroke-linejoin="round">
+            <path d="M22 125Q23 89 57 89Q94 89 95 125" fill="${['#e15b43','#248eab','#ef9d37','#8a75b2','#258766'][level]}"/>
+            <path fill="#ffa542" d="M10 62L16 10L42 28Q57 22 73 28L99 10L105 62Q109 101 58 102Q5 101 10 62Z"/>
+            <path fill="#ffeabd" stroke="none" d="M12 64Q50 65 58 85Q67 65 103 64Q102 101 58 100Q14 100 12 64Z"/>
+            <g class="mk-eye" fill="#45302a"><ellipse cx="37" cy="58" rx="3" ry="5"/><ellipse cx="78" cy="58" rx="3" ry="5"/></g>
+            <path d="M52 70H63Q58 80 52 70Z" fill="#45302a"/><path d="M47 81Q53 86 58 79Q63 86 69 81" fill="none"/>
+            <path d="M28 32Q32 2 58 3Q81 4 87 32Z" fill="#207885"/><path fill="#ffce60" d="M27 31H88L103 39H29Q19 39 27 31Z"/>
+            <path fill="#ffeabd" d="M12 125Q13 97 36 114L40 125M75 125L79 114Q102 97 103 125"/>
+          </svg><div class="mk-sign"><b>${s.name}</b><br>${order}</div></div>
+          <div class="mk-goods">${goods.map((name,i)=>`<div>
+            <svg viewBox="0 0 80 80" stroke="#603726" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art[i]}</svg>
+            <b>${name}</b><div class="mk-prices">${selling?`${money(prices[i])} 元 × <strong>${basket[i]}</strong>`:`进 ${money(cost[i])} 元<br>售 ${money(prices[i])} 元`}</div>
+            ${selling?'':`<div class="mk-controls"><button data-mk="sub${i}" aria-label="减少${name}" ${basket[i]?'':'disabled'}>−</button>${basket[i]}<button data-mk="add${i}" aria-label="增加${name}" ${basket[i]>=4?'disabled':''}>＋</button></div>`}</div>`).join('')}</div></div>
+          <div class="mk-register"><div class="mk-display">
+            ${selling?stat('商品原价',money(total(prices))+' 元')+stat('收到',money(s.paid)+' 元')+stat('找零盘',money(returned())+' 元'):stat('件数',pieces()+' / '+s.size,pieces()>s.size)+stat('成本',money(total(cost)),total(cost)>s.budget)+stat('实收',money(charge()))+stat('利润',money(profit),profit<s.goal)}
+          </div>
+          ${selling?`<div class="mk-tray">${till.length?coins.filter(count).map(v=>btn('take'+v,token(v)+' × '+count(v))).join(''):'找零盘 · 点下方纸币或硬币放入'}</div>
+            <div class="mk-till">${coins.map(v=>btn('give'+v,token(v))).join('')}</div>`:''}
+          <div role="status" class="mk-feedback ${warning?'mk-bad':''}">${message||(selling?'从付款里减掉实收。点钱放入找零盘，点盘里的钱取回。':'点加减号配货。实收是优惠后的货款，减去进货成本就是利润。金额单位为元。')}</div>
+          <div class="mk-ops">${btn('reset',selling?'清盘':'清空')}${btn('help','提示')}${btn('check',selling?'递给顾客':'打包收银','primary')}</div>
+          ${selling&&!s.order?btn('back','返回配货'):''}
+          </div></div>`
+      }
+      function error(message){
+        ctx.fail(message)
+        ctx.sound('bad')
+        mistakes++
+        render(message+(mistakes>=2?' 点提示试试。':''),true)
+      }
+      function click(e){
+        const key=e.target.closest('[data-mk]')?.dataset.mk
+        if(!key||won)return
+        const i=Number(key.slice(3))
+        const due=s.paid-charge()
+        ctx.sound('tap')
+        if(key==='help'){
+          ctx.hinted()
+          return render(selling?`实收 ${money(charge())} 元。用 ${money(s.paid)} 减 ${money(charge())}，找 ${money(due)} 元。优先放不超过差额的最大面值。`:s.tip)
+        }
+        if(key==='check'){
+          if(selling){
+            const diff=returned()-due
+            if(diff)return error(`找${diff>0?'多':'少'}了 ${money(Math.abs(diff))} 元，${diff>0?'从盘中取回':'再放一点'}吧。`)
+            won=true
+            ctx.win(Math.max(1,3-mistakes),`收款 ${money(s.paid)} 元，扣掉实收 ${money(charge())} 元，找回 ${money(due)} 元。${s.order?'':`本单赚了 ${money(charge()-total(cost))} 元！`}`)
+            return
+          }
+          if(pieces()!==s.size)return error(`订单要 ${s.size} 件，你装了 ${pieces()} 件。`)
+          if(basket.includes(0))return error('顾客要三种商品各至少 1 件。')
+          if(total(cost)>s.budget)return error(`超预算 ${money(total(cost)-s.budget)} 元，试着用苹果换掉面包。`)
+          if(charge()-total(cost)<s.goal)return error(`利润还差 ${money(s.goal-charge()+total(cost))} 元。换一种组合，注意优惠会减少收入。`)
+          selling=true
+          ctx.sound('good')
+        } else if(key==='back'){selling=false;till=[]}
+        else if(key==='reset'){if(selling)till=[];else basket=[0,0,0]}
+        else if(key.startsWith('add')&&basket[i]<4)basket[i]++
+        else if(key.startsWith('sub')&&basket[i]>0)basket[i]--
+        else if(key.startsWith('give')){
+          const v=Number(key.slice(4))
+          if(returned()+v>s.paid)return render('找零不能超过收到的金额，先取回一些钱。',true)
+          till.push(v)
+        }
+        else if(key.startsWith('take'))till.splice(till.indexOf(Number(key.slice(4))),1)
+        render()
+      }
+      render()
+      root.addEventListener('click',click)
+      return ()=>root.removeEventListener('click',click)
+    }
+  }
+})()
+
+</script>
+  <script>
+(() => {
+  // Orders describe portions of a whole pizza. A slice stores two independent topping flags.
+  const orders = [
+    ['码头早餐', '小水手', '1/2', '1/4', '0', '留点原味给我！', '先切 4 份。红肠占 2 块，蘑菇占 1 块，分开放。'],
+    ['对半分船', '双桅号', '2/3', '1/3', '0', '红肠要连成一片，方便整份带走。', '切成 6 份。连续 4 块红肠，另 2 块放蘑菇。', 'together'],
+    ['镜像晚餐', '双胞胎', '1/2', '1/4', '0', '圆心两边正对的两块，配料要完全一样。', '切 8 份。把第 1、2、5、6 块放上红肠，3、7 放蘑菇。', 'pairs'],
+    ['双拼派对', '冲浪队', '3/5', '1/2', '1/5', '有人爱双拼，同一块可以放两种料。', '切 10 份。红肠铺 1 至 6 块，蘑菇铺 5 至 9 块。第 5、6 块是双拼。'],
+    ['满月盛宴', '灯塔守夜人', '3/4', '2/3', '1/2', '要有原味、单料和双拼，双拼分给 6 人，每人一块。', '切 12 份。先铺 6 块双拼，再做 3 块纯红肠、2 块纯蘑菇和 1 块原味。']
+  ]
+  const value = f => f === '0' ? 0 : +f.split('/')[0] / +f.split('/')[1]
+  const meat = '<circle r="15" fill="#ce4b2f" stroke="#9e3727" stroke-width="2"/><circle cx="-4" cy="-5" r="4" fill="#ff9963"/><circle cx="6" cy="4" r="3" fill="#f38559"/><circle cx="-5" cy="7" r="2" fill="#f38559"/>'
+  const mushroom = '<g stroke="#794226" stroke-width="2.6"><path d="M-4 -3L-7 13Q0 18 7 13L4 -3Z" fill="#ffeed2"/><path d="M-16 0Q-13 -16 0 -15Q14 -15 16 0Q17 6 0 4Q-17 6 -16 0" fill="#ffe2ba"/></g><path d="M-9 -4Q-6 -10 -1 -10" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  const little = shape => '<svg width="27" height="27" viewBox="-19 -19 38 38" aria-hidden="true">' + shape + '</svg>'
+  const names = ['原味', '红肠', '蘑菇', '双拼']
+  const style = `<style>
+    .pz {color:#183e56;font-weight:700;display:grid;gap:14px;align-items:center;grid-template-columns:1.05fr 1fr;text-align:center}
+    .pz *{box-sizing:border-box}
+    .pz button{font-size:15px;min-height:44px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+    .pz .pz-board{background:repeating-linear-gradient(90deg,#bb6538 0 3px,#dd8952 3px 42px,#d27942 42px 46px,#e09358 46px 98px);border:4px solid #945536;border-radius:26px;box-shadow:inset 0 0 30px #86482488;padding:10px 4px}
+    .pz .pz-cuts{display:flex;justify-content:center;gap:5px;align-items:center;color:white;text-shadow:0 1px #742f1e}
+    .pz .pz-cuts button{padding:5px 8px;min-width:39px}
+    .pz .pz-pie{display:block;max-height:405px;width:100%;overflow:visible;touch-action:manipulation}
+    .pz .pz-piece{cursor:pointer;outline:none}
+    .pz .pz-piece:is(:hover,:focus-visible) path:first-child{fill:#ffefb1;stroke:#0c7165;stroke-width:4}
+    .pz .pz-pop{animation:pz-drop .18s ease-out}
+    @keyframes pz-drop{from{transform:translateY(-10px);opacity:.2}}
+    .pz .pz-recipe{background:#fffaf0;border:2px solid #e6ce98;box-shadow:0 4px #e5cf9c;border-radius:20px;padding:14px;display:grid;gap:12px}
+    .pz .pz-title{font-size:21px;color:#12696d}
+    .pz .pz-fractions{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+    .pz .pz-cell{padding:7px 3px;border-radius:12px;background:#ffebcf;font-size:14px}
+    .pz .pz-cell b{display:block;font-size:22px;color:#a03920}
+    .pz .pz-ok{background:#d5f3d9}.pz .pz-ok b{color:#166745}
+    .pz .pz-tools,.pz .pz-go{display:grid;grid-template-columns:1fr 1fr .83fr;gap:6px}
+    .pz .pz-go{grid-template-columns:1fr 1fr 1.45fr}
+    .pz button[aria-pressed=true]{background:#135e68;color:#fff;border-color:#123a51;box-shadow:inset 0 2px 0 #3c9192}
+    .pz .pz-note{background:#dff4f2;color:#12525a;font-size:15px;line-height:1.5;min-height:55px;padding:7px;border-radius:12px;display:grid;align-items:center}
+    .pz .pz-warn{background:#ffe7dc;color:#9e3519}
+    @media(max-width:730px){.pz{display:flex;flex-direction:column;gap:10px}.pz .pz-board,.pz .pz-recipe{width:100%;max-width:470px}.pz .pz-recipe{display:contents}.pz .pz-title{font-size:18px}.pz .pz-order{order:-3}.pz .pz-fractions{order:-2}.pz .pz-board{order:-1;padding:5px 3px}.pz .pz-pie{height:min(74vw,325px)}.pz .pz-note{min-height:0}.pz .pz-recipe>*{width:100%}.pz .pz-tools button{padding:5px}.pz .pz-cell{font-size:13px;padding:3px 1px}.pz .pz-cell b{font-size:18px}}
+    </style>`
+  Games.pizza = {
+    count: orders.length,
+    mount(root, ctx) {
+      const [title, guest, red, cap, both, request, hint, rule] = orders[ctx.level]
+      const targets = [red, cap, both]
+      let slices = Array(4).fill(0), tool = 1, misses = 0, won = false
+      const history = []
+      root.innerHTML = style + `<div class="pz"><div class="pz-board">
+        <div class="pz-cuts">等分${[4,6,8,10,12].map(n => `<button data-cut="${n}" aria-label="切成 ${n} 块">${n}</button>`).join('')}</div>
+        <svg class="pz-pie" viewBox="-200 -200 400 400" aria-label="点每块披萨放配料"></svg>
+        </div><div class="pz-recipe">
+        <div class="pz-order"><div class="pz-title">${title} · ${guest}</div>${request}</div>
+        <div class="pz-fractions"></div>
+        <div class="pz-tools"><button data-tool="1">${little(meat)}红肠</button><button data-tool="2">${little(mushroom)}蘑菇</button><button data-tool="0">擦除</button></div>
+        <div class="pz-note" role="status"></div>
+        <div class="pz-go"><button data-action="undo">撤销</button><button data-action="hint">提示</button><button class="primary" data-action="bake">烤好出餐</button></div>
+        </div></div>`
+      const el = s => root.querySelector('.pz-' + s)
+      const totals = () => [1,2,3].map(flag => slices.filter(m => (m & flag) === flag).length)
+      function note(text, warn = false) {
+        el('note').textContent = text
+        el('note').classList.toggle('pz-warn', warn)
+      }
+      function update(changed = -1) {
+        const n = slices.length, a = Math.PI / n, x = Math.sin(a) * 155, y = -Math.cos(a) * 155
+        el('pie').innerHTML = `<circle cy="4" r="188" fill="#69361966"/>
+          <circle r="187" fill="#fff7dc" stroke="#bbd5d8" stroke-width="6"/>
+          <circle r="171" fill="#dd7f22" stroke="#8f491e" stroke-width="4"/>
+          <circle r="164" fill="none" stroke="#fbb549" stroke-width="9" stroke-dasharray="17 4" stroke-linecap="round"/>
+          <circle r="156" fill="#d55621"/>` + slices.map((mask, i) => `
+          <g role="button" tabindex="0" data-piece="${i}" aria-label="第 ${i + 1} 块，${names[mask]}" class="pz-piece" transform="rotate(${(2*i+1)*180/n})">
+          <path d="M0 0 L${-x} ${y} A155 155 0 0 1 ${x} ${y} Z" fill="#ffdb73" stroke="#d87424" stroke-width="3"/>
+          <g pointer-events="none" class="${changed===i?'pz-pop':''}">
+          <ellipse cx="12" cy="-111" rx="5" ry="3" fill="#e99e3d"/><path d="M-16 -102q-11 -10 -2 -14q10 4 2 14" fill="#679842"/>
+          ${mask&1?`<g transform="translate(0 ${mask===3?-78:-92})">${meat}</g>`:''}
+          ${mask&2?`<g transform="translate(0 ${mask===3?-114:-94}) rotate(24)">${mushroom}</g>`:''}
+          <text transform="translate(0 -141) rotate(${-(2*i+1)*180/n})" fill="#703a11" font-size="17" text-anchor="middle" y="6">${i+1}</text></g></g>`).join('')
+        el('fractions').innerHTML = totals().map((v,i) => `<div class="pz-cell ${v/n===value(targets[i])?'pz-ok':''}">${names[i+1]}目标 <b>${targets[i]}</b>已铺 ${v}/${n}</div>`).join('')
+        root.querySelectorAll('[data-cut]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cut===n))
+        root.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tool===tool))
+        root.querySelector('[data-action=undo]').disabled = !history.length
+      }
+      function check() {
+        const n = slices.length
+        const fraction = targets.find(t => !Number.isInteger(value(t)*n))
+        if (fraction) return `${n} 块拼不出 ${fraction}。试试分母的公倍数，换刀会清空配料。`
+        const amounts = totals()
+        const mismatch = amounts.findIndex((v,i) => v/n !== value(targets[i]))
+        if (mismatch >= 0) {
+          const diff = amounts[mismatch] - value(targets[mismatch]) * n
+          return `${names[mismatch+1]}比订单${diff>0?'多':'少'}了 ${Math.abs(diff)} 块。${mismatch===2?'两种料放在同一块才算双拼。':'双拼也计入每种配料。'}`
+        }
+        if (rule==='pairs' && slices.some((m,i)=>m!==slices[(i+n/2)%n])) return '相对两块要相同。看看第 1 块和正对它的那一块，再依次检查。'
+        if (rule==='together' && slices.filter((m,i)=>m===1&&slices[(i+1)%n]!==1).length>1) return '红肠被蘑菇隔开了。把红肠块都挪到一起，首尾也算相邻。'
+      }
+      function action(e) {
+        const part = e.target.closest('[data-piece],[data-cut],[data-tool],[data-action]')
+        if (!part || won) return
+        const data = part.dataset
+        if (data.action==='bake') {
+          const issue = check()
+          if (issue) {
+            ctx.fail(issue)
+            ctx.sound('bad')
+            misses++
+            note(issue + (misses>=2?' 点提示看摆法。':''),true)
+          } else {
+            won=true
+            ctx.win(Math.max(1,3-misses),`${guest}收到了 ${slices.length} 块披萨！红肠 ${totals()[0]}/${slices.length} 就是 ${red}，蘑菇 ${totals()[1]}/${slices.length} 就是 ${cap}。`)
+          }
+          return
+        }
+        ctx.sound('tap')
+        if (data.action==='hint') {ctx.hinted(); note(hint); return}
+        if (data.action==='undo' && history.length) {
+          slices=history.pop()
+          note('回到上一步了。')
+        } else if (data.cut && +data.cut!==slices.length) {
+          history.push(slices)
+          slices=Array(+data.cut).fill(0)
+          note('新饼切好啦！想换回原来那张可以撤销。')
+        } else if (data.tool) {
+          tool=+data.tool
+          note(tool?`点一块放上${names[tool]}，再点取下。两种料叠放就是双拼。`:'点一块取下全部配料。')
+        } else if (data.piece !== undefined) {
+          history.push(slices.slice())
+          const i = +data.piece
+          slices[i]=tool?slices[i]^tool:0
+          note(`第 ${i+1} 块 · ${names[slices[i]]}。双拼同时算红肠和蘑菇，换切法会换新饼。`)
+          update(i)
+          if (e.type==='keydown') root.querySelector('[data-piece="'+i+'"]').focus()
+          return
+        }
+        update()
+      }
+      function key(e) {
+        if (e.target.hasAttribute('data-piece') && ['Enter',' '].includes(e.key)) {e.preventDefault(); action(e)}
+      }
+      root.addEventListener('click',action)
+      root.addEventListener('keydown',key)
+      update()
+      note('先选等分数，再选料点饼，重复点可取下。换切法会换新饼，可撤销。')
+      return () => {root.removeEventListener('click',action);root.removeEventListener('keydown',key)}
+    }
+  }
+})()
+
+
+</script>
+  <script>
+(() => {
+  const path=[[0,1],[1,1],[2,1],[2,2],[2,3],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[5,1],[6,1],[6,2],[6,3],[6,4],[7,4],[8,4]]
+  const sites=[[1,2],[3,2],[5,3],[7,2],[7,5],[5,0]]
+  const towers=[
+    {name:'弩箭',cost:4,damage:3,r:1.5,color:'#167481',desc:'每轮打 1 只'},
+    {name:'重炮',cost:6,damage:8,r:2.1,color:'#b44822',desc:'打一轮歇一轮'},
+    {name:'雷环',cost:6,damage:2,r:1.5,color:'#7250b5',desc:'每轮打圈内全部'}
+  ]
+  // Each wave specifies health, armor, number and spawn interval in turns.
+  const stages=[
+    ['潮滩侦察',4,[[12,0,2,7],[22,0,3,5]],'弩箭放在 B，能打到折返的两段路。第二波再在 C 加一座。'],
+    ['铁甲先锋',6,[[24,2,2,9],[30,2,2,9]],'护甲每次抵消 2 点。重炮在 B，第二波再加 C 弩箭。'],
+    ['雾群突袭',6,[[12,0,7,1],[16,0,8,2]],'挤在一起的雾团最怕雷环。在 B 建雷环，第二波再在 C 加弩箭。'],
+    ['转角伏击',10,[[24,1,4,5],[32,1,4,5]],'试试 B 放弩箭，C 放重炮。第二波再加 A 弩箭。'],
+    ['灯塔防线',12,[[20,0,9,1],[46,2,3,6]],'第一波在 B、C 各建雷环。第二波收回雷环换成两座重炮，再在 A 放弩箭。']
+  ]
+  const covers=(i,t,p)=>Math.hypot(sites[i][0]-p[0],sites[i][1]-p[1])<=t.r
+  function advance(state,layout,wave){
+    const [hp,armor,count,gap]=wave, hits=[]
+    state.turn++
+    for(const m of state.mobs)m.step++
+    if(state.sent<count&&(state.turn-1)%gap===0){
+      state.sent++
+      state.mobs.push({hp,step:0})
+    }
+    if(state.mobs.some(m=>m.step>=path.length))return {hits,result:'lost'}
+    layout.forEach((type,i)=>{
+      if(type<0)return
+      if(state.cool[i]){state.cool[i]--;return}
+      const t=towers[type],power=Math.max(0,t.damage-armor)
+      for(const m of state.mobs){
+        if(m.hp<=0||!covers(i,t,path[m.step]))continue
+        m.hp-=power
+        hits.push({i,step:m.step,power,dead:m.hp<=0})
+        if(type===1)state.cool[i]=1
+        if(type!==2)break
+      }
+    })
+    state.mobs=state.mobs.filter(m=>m.hp>0)
+    return {hits,result:state.sent===count&&!state.mobs.length?'won':''}
+  }
+
+
+  const style=`<style>
+    .df{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;align-items:center;color:#163c50;font-weight:bold;text-align:center}
+    .df *{box-sizing:border-box}
+    .df .df-map{border:3px solid #0b5968;border-radius:22px;background:#72d7d8;box-shadow:0 4px #0b5968;overflow:hidden}
+    .df .df-arena{width:100%;display:block;touch-action:manipulation}
+    .df .df-title{background:#19485a;color:white;display:flex;justify-content:space-evenly;gap:5px;font-size:16px;padding:10px 2px}
+    .df .df-round{background:#fff6de;padding:9px 2px}
+    .df .df-side{display:grid;gap:10px}
+    .df .df-go{display:flex;gap:6px}
+    .df button{font-size:15px;min-height:44px;padding:6px 8px;flex:1}
+    .df .df-side .df-start{flex:2}
+    .df .df-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+    .df .df-list button{min-width:0;padding:6px 1px;border:2px solid var(--tower);font-size:14px;line-height:1.6}
+    .df .df-list button[aria-pressed=true]{background:var(--tower);color:white;box-shadow:0 3px #143848}
+    .df .df-list b{font-size:16px;display:block}
+    .df .df-note,.df .df-intel{padding:10px;background:#e1f6ed;text-align:left;line-height:1.55;border-radius:14px;font-size:15px}
+    .df .df-intel{background:#fff1cf}
+    .df .df-warn{background:#ffe1d4;color:#88351f}
+    .df .df-pad{cursor:pointer;outline:none}
+    .df .df-pad:focus-visible circle,.df .df-pad:hover circle{stroke:#ffec63;stroke-width:6}
+    .df .df-bolt{animation:df-fire .32s forwards}
+    .df .df-hit{animation:df-float .45s forwards}
+    @keyframes df-fire{from{opacity:1}to{opacity:0}}
+    @keyframes df-float{to{transform:translateY(-19px);opacity:0}}
+    @media(max-width:820px){.df{grid-template-columns:1fr;gap:12px}.df .df-side{gap:8px}.df .df-title{font-size:14px;padding:7px 2px}.df .df-note,.df .df-intel,.df .df-round{font-size:14px;padding:6px}.df .df-list button{padding:3px 1px}}
+  </style>`
+  const X=x=>37+x*65,Y=y=>43+y*65
+  const letter=i=>'ABCDEF'[i]
+  const road=path.concat([[9,4]]).map(([x,y])=>X(x)+','+Y(y)).join(' ')
+  const terrain=`
+    <defs>
+      <pattern id="df-sea" width="85" height="42" patternUnits="userSpaceOnUse"><path d="M10 17q11 10 23 0q12 10 24 0" stroke="#d9fcf2" fill="none" stroke-width="4" stroke-linecap="round"/></pattern>
+      <pattern id="df-grass" width="73" height="67" patternUnits="userSpaceOnUse"><path d="M10 29l6 5l7 -9" stroke="#8ec85e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="56" cy="50" r="3" fill="#dcf19b"/></pattern>
+      <path id="df-land" d="M-10 55Q48 21 106 43Q212 -3 263 40Q333 -12 443 4Q502 8 526 66Q648 96 600 195Q685 250 654 341Q626 413 535 388Q453 431 355 366Q311 407 245 375Q114 426 80 311Q-14 320 21 216Q-42 166 -10 55Z"/>
+      <g id="df-tree" stroke="#216857" stroke-width="4"><path d="M0 8v18" stroke="#815637" stroke-width="9"/><path d="M-22 11L-10 -5H-17L0 -31L16 -5H10L22 11Z" fill="#298e59"/><path d="M-9 2L1 -12" stroke="#8ed965" stroke-linecap="round"/></g>
+    </defs>
+    <rect width="660" height="410" fill="url(#df-sea)"/>
+    <use href="#df-land" transform="translate(0 9)" fill="#448d7f" stroke="#caede1" stroke-width="30"/>
+    <use href="#df-land" fill="#b2d977" stroke="#fce09a" stroke-width="20"/>
+    <use href="#df-land" fill="url(#df-grass)"/>
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <polyline points="${road}" stroke="#cc934a" stroke-width="51"/>
+      <polyline points="${road}" stroke="#ffdc90" stroke-width="44"/>
+      <polyline points="${road}" stroke="#ffefbd" stroke-width="6" stroke-dasharray="8 16"/>
+      <path d="M50 96l14 12l-14 12M217 289l14 14l-14 14M352 96l14 12l-14 12M543 289l14 14l-14 14" stroke="#b37634" stroke-width="7"/>
+    </g>
+    ${[[63,270],[89,283],[220,363],[440,363],[310,37],[480,71],[565,131],[584,157],[130,45],[70,238]].map(([x,y])=>`<use href="#df-tree" x="${x}" y="${y}"/>`).join('')}
+    <g transform="translate(615 300)" stroke="#593a30" stroke-width="4" stroke-linejoin="round">
+      <path fill="#fffcdb" d="M-26 23L-14 -53H14L26 23Z"/><path fill="#dc5740" d="M-22 -3L-19 -25H19L22 -3Z"/>
+      <path fill="#ffd352" d="M-18 -53V-82H18V-53Z"/><path fill="#cf472a" d="M-24 -82L0 -102L24 -82Z"/>
+      <path d="M-25 -53H25M-32 23H32" stroke-width="8"/>
+    </g>`
+  Games.defense={
+    count:stages.length,
+    mount(root,ctx){
+      const [name,budget,waves,hint]=stages[ctx.level]
+      let layout=sites.map(()=>-1),selected=0,w=0,state,timer,mode='place',lost=0,focus=-1,fast=false
+      const energy=()=>budget+4*w-layout.reduce((s,id)=>s+(towers[id]?.cost||0),0)
+      const fresh=()=>({mobs:[],sent:0,turn:0,cool:[]})
+      state=fresh()
+      root.innerHTML=style+`<div class="df"><div class="df-map"><div class="df-title"></div>
+        <svg viewBox="0 0 660 410" class="df-arena" aria-label="雾团从左边进入，沿路向右下方灯塔前进">${terrain}<g class="df-units"></g></svg>
+        <div class="df-round"></div></div>
+        <div class="df-side"><div class="df-intel"></div><div class="df-list"></div>
+        <div class="df-note" role="status"></div><div class="df-go df-actions"></div><div class="df-go">
+        <button data-df="help">提示</button><button data-df="speed">速度 ×1</button><button data-df="retry">重新布阵</button>
+        </div></div></div>`
+      const el=k=>root.querySelector('.df-'+k)
+      function note(text,warning=false){
+        el('note').textContent=text
+        el('note').classList.toggle('df-warn',warning)
+      }
+      function draw(hits=[]){
+        const [hp,armor,count]=waves[w]
+        el('title').innerHTML=`<span>${name}</span><span>第 ${w+1} / 2 波</span><span>能量 ${energy()}</span>`
+        el('round').textContent=`第 ${state.turn} 轮 · 击退 ${state.sent-state.mobs.length} / ${count} 只 · ${mode==='place'?'守住右下灯塔':mode==='lost'?'防线失守':mode==='won'?'防守成功':mode==='pause'?'已暂停':'战斗中'}`
+        let html=''
+        if(focus>=0&&mode==='place'){
+          const [x,y]=sites[focus],t=towers[layout[focus]]
+          if(t)html+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${t.r*65}" stroke="${t.color}" stroke-width="3" stroke-dasharray="7 6" fill="${t.color}" fill-opacity=".18"/>`
+        }
+        html+=sites.map(([x,y],i)=>{
+          const tower=towers[layout[i]]
+          return `<g transform="translate(${X(x)} ${Y(y)})" ${mode==='place'?`class="df-pad" tabindex="0" role="button" data-site="${i}" aria-label="${letter(i)} 位，${tower?.name||'空地'}"`:''}>
+            <circle r="29" cy="4" fill="#625034" opacity=".37"/>
+            <circle r="27" fill="${tower?.color||'#fffbe6'}" stroke="#164357" stroke-width="4" stroke-dasharray="${tower?'none':'9 4'}"/>
+            ${tower?`<path d="M-16 -19V-34H-8V-27H-3V-34H4V-27H10V-34H17V-19Z" fill="${tower.color}" stroke="#164357" stroke-width="3"/>`:''}
+            <text text-anchor="middle" font-size="${tower?23:28}" fill="${tower?'white':'#174357'}" y="9">${tower?(state.cool[i]?'歇':tower.name[0]):letter(i)}</text>
+            ${tower?`<text text-anchor="middle" font-size="18" fill="#164357" stroke="white" stroke-width="5" paint-order="stroke" x="23" y="-17">${letter(i)}</text>`:''}</g>`
+        }).join('')
+        html+=state.mobs.map(m=>{
+          const [x,y]=path[m.step]||[9,4]
+          return `<g transform="translate(${X(x)} ${Y(y)})" pointer-events="none">
+            <path d="M-24 13Q-33 -9 -17 -12Q-7 -35 9 -19Q30 -21 26 4Q30 17 19 19L10 14L0 20L-12 14Z" fill="${armor?'#464e6b':'#8566a3'}" stroke="#342846" stroke-width="3"/>
+            <path d="M-14 -8l9 4M14 -8l-9 4" stroke="#ffe08e" stroke-width="4"/>
+            <text y="14" fill="white" font-size="20" text-anchor="middle">${m.hp}</text>
+            <path d="M-23 -28h46" stroke="#653456" stroke-width="6"/><path d="M-23 -28h${m.hp/hp*46}" stroke="#22ae81" stroke-width="6"/></g>`
+        }).join('')
+        html+=hits.map(({i,step,power,dead})=>{
+          const [x,y]=sites[i],[a,b]=path[step]
+          return `<g pointer-events="none"><path class="df-bolt" d="M${X(x)} ${Y(y)}L${X(a)} ${Y(b)}" stroke="${towers[layout[i]].color}" stroke-width="6" stroke-linecap="round"/>
+            <text class="df-hit" x="${X(a)}" y="${Y(b)-6}" font-size="27" stroke="#833320" stroke-width="6" fill="#fff39c" paint-order="stroke" text-anchor="middle">${dead?'✦':'−'+power}</text></g>`
+        }).join('')
+        el('units').innerHTML=html
+      }
+      function controls(){
+        const [hp,armor,count,gap]=waves[w]
+        el('intel').textContent=`${count} 只雾团，每隔 ${gap} 轮来 1 只。每只 ${hp} 血，护甲每次减伤 ${armor}。挡住全部才能过关！`
+        el('list').innerHTML=towers.map((t,i)=>`<button data-tower="${i}" style="--tower:${t.color}" aria-pressed="${selected===i}" ${mode==='place'?'':'disabled'}><b>${t.name} · ${t.cost} 能</b>伤害 ${t.damage}<br>${t.desc}</button>`).join('')
+        el('actions').innerHTML=mode==='lost'?'<button data-df="retry" class="primary">重试本波</button>':
+          `<button data-df="play" class="primary df-start">${mode==='auto'?'暂停':mode==='pause'?'继续迎战':'开始迎战'}</button><button data-df="step" ${mode==='auto'?'disabled':''}>走一轮</button>`
+        root.querySelector('.df-side > .df-go:last-child [data-df=retry]').disabled=mode==='place'&&layout.every(t=>t<0)
+      }
+      function stop(){clearTimeout(timer)}
+      function schedule(){stop();timer=setTimeout(tick,fast?130:520)}
+      function tick(){
+        const {hits,result}=advance(state,layout,waves[w])
+        if(hits.length)ctx.sound('tap')
+        if(result==='lost'){
+          mode='lost'
+          lost++
+          const msg=`有只雾团还剩 ${state.mobs[0].hp} 血就闯入灯塔。重试本波可保留布阵，换塔试试。`
+          note(msg,true)
+          ctx.fail(msg)
+          ctx.sound('bad')
+          draw()
+          controls()
+        }else if(result==='won'){
+          if(w===waves.length-1){
+            mode='won'
+            draw(hits)
+            ctx.win(Math.max(1,3-lost),`全歼 ${waves[0][2]+waves[1][2]} 只雾团，灯塔安然无恙！`)
+          }else{
+            w++
+            mode='place';state=fresh();focus=-1
+            ctx.sound('good')
+            note('守住了！能量增加 4 点，查看新敌情。点已建的塔可收回全部能量。')
+            controls()
+            draw()
+          }
+        }else{
+          draw(hits)
+          if(mode==='auto')schedule()
+        }
+      }
+      function action(e){
+        const b=e.target.closest('[data-site],[data-tower],[data-df]')
+        if(!b||mode==='won')return
+        const {site,tower,df}=b.dataset
+        ctx.sound('tap')
+        if(df==='help'){ctx.hinted();note(hint);return}
+        if(df==='speed'){
+          fast=!fast
+          b.textContent=fast?'速度 ×4':'速度 ×1'
+          if(mode==='auto')schedule()
+          return
+        }
+        if(df==='retry'){
+          stop()
+          if(mode==='place')layout=sites.map(()=>-1)
+          state=fresh();mode='place';focus=-1
+          note('已回到本波开头。点已建的塔可回收，重新布阵可清空。')
+        }
+        if(site!==undefined&&mode==='place'){
+          const t=towers[selected]
+          if(layout[site]>=0){
+            layout[site]=-1;focus=-1
+            note('已全额返还能量。选塔，再点空地建造。')
+          }else if(t.cost>energy())return note(`还差 ${t.cost-energy()} 点能量。点已建的塔全额回收，或换便宜的塔。`,true)
+          else{
+            layout[site]=selected;focus=+site
+            const reach=path.filter(p=>covers(+site,t,p)).length
+            note(`${letter(site)} 的${t.name}覆盖 ${reach} 格路，每次每只实际伤害 ${Math.max(0,t.damage-waves[w][1])}。再点它可全额回收。`)
+          }
+        }
+        if(tower!==undefined&&mode==='place'){
+          selected=+tower
+          note(`${towers[selected].desc}，每只实际伤害 ${Math.max(0,towers[selected].damage-waves[w][1])}。点字母空位建塔，点塔回收。`)
+        }
+        if(df==='play'||df==='step'){
+          if(layout.every(t=>t<0))return note('先选塔，再点地图的字母空位建塔。',true)
+          stop()
+          if(mode==='auto'){mode='pause';controls();draw();return}
+          mode=df==='play'?'auto':'pause'
+          note('每轮前进一格，优先攻击最前方的雾团。塔上出现“歇”时下一轮休息。')
+          controls();tick();return
+        }
+        controls()
+        draw()
+        if(e.type==='keydown')root.querySelector('[data-site="'+site+'"]')?.focus()
+      }
+      function key(e){
+        if(e.target.hasAttribute('data-site')&&['Enter',' '].includes(e.key)){e.preventDefault();action(e)}
+      }
+      root.addEventListener('click',action)
+      root.addEventListener('keydown',key)
+      note('选一种塔，再点地图上的字母建塔。点已建的塔能全额回收。每轮雾团前进一格。')
+      controls()
+      draw()
+      return ()=>{stop();root.removeEventListener('click',action);root.removeEventListener('keydown',key)}
+    }
+  }
+})()
+
+</script>
+  <script>
+(() => {
+  const dirs = { U: [0,-1], L: [-1,0], D: [0,1], R: [1,0] }
+  const arrow = { U:'↑', L:'←', D:'↓', R:'→', F:'F' }
+  const names = { U:'上', L:'左', D:'下', R:'右' }
+  // Each trail describes a safe route. A slash specifies the two branches
+  // of a sensor instruction. A colon separates a subroutine from its calls.
+  const trails = [
+    'RRD','UURR','LLULD','DRRDRR','UULLUU','RUURRD','DLDDLUL','LDDRDRU','RRUULLUR','UURRDDRRU',
+    'RRDDLLD','DLLLUULU','LUURRRUR','DRRDRDLLD','ULUURRUUL','LLDLLDDRR','RDDRRUURR','URRUULLLUU','DDLLDDRRRU','LLLUURRURRU',
+    'R4 D3','U3 L4 D2','L5 D3 R3','D4 R2 U2 R2','U2 R3 D4 L2','L2 D3 R5 U3','D5 R4 U4 L2','R3 U2 L2 U3 R4','L5 D5 R3 U3 L2','U5 R5 D5 L3 U3',
+    'RRRDDD/RD','UULLLU/UL','LLDLDLD/LD','DDRRDRDR/DR','UURUURRR/UR','LLLULUUU/LU','DDDLDLLL/DL','RRURRUUU/RU','LDDLLLDDLD/LD','URURRUURRU/UR',
+    'RD:F3','UUL:F2','LLD:F2 R3','DRRU:F2 D3','LUL:F2 U2 F','URRD:F2 R U3','DLD:F2 L2 U3','RRD:F2 D3 L3','ULLD:F2 L U4','RUR:F2 U3 L5 D2'
+  ]
+  const chapters = ['林间小径','省电赛道','循环栈桥','探路雷达','自制芯片']
+  function make(level) {
+    const stage = Math.floor(level / 10)
+    const [program,sensor] = trails[level].split('/')
+    const [fn,body] = program.includes(':') ? program.split(':') : ['',program]
+    const path = body.replace(/([ULDRF])(\d)?/g, (_,dir,count) => (dir === 'F' ? fn : dir).repeat(+count || 1)).replaceAll(' ','')
+    const route = [[0,0]]
+    for (const dir of path) route.push(dirs[dir].map((n,i) => n + route[route.length-1][i]))
+    const size = [0,1].map(i => {
+      const a = route.map(p => p[i])
+      const min = Math.min(...a), length = Math.max(...a)-min+1
+      const width = Math.max(i ? 4 : 5,length+1)
+      const offset = Math.floor((width-length+(level+i)%2)/2)-min
+      for (const p of route) p[i] += offset
+      return width
+    })
+    const [w,h] = size, cells = new Set()
+    const key = ([x,y]) => x+w*y
+    const points = route.map(key), blocks = new Set()
+    if (sensor) [...path].forEach((step,i) => {
+      if (step === sensor[0]) return
+      const [x,y] = route[i], [dx,dy] = dirs[sensor[0]]
+      if (x+dx>=0 && y+dy>=0 && x+dx<w && y+dy<h) blocks.add(key([x+dx,y+dy]))
+    })
+    for(let i=0;i<w*h;i++) {
+      if (points.includes(i) || (!blocks.has(i) && (i*13+level*7)%11 < (stage === 1 ? 6 : 3))) cells.add(i)
+    }
+    const gems = stage === 0 && level < 3 ? [] : [...new Set([points[Math.floor(path.length/2)], ...(stage ? [points[Math.floor(path.length/4)],points[Math.floor(path.length*3/4)]] : [])])]
+    const par = stage<2 ? path.length : sensor ? 1 : body.split(' ').length
+    const solution = sensor ? [sensor+'?'+path.length] : stage<2 ? [...path] : body.split(' ')
+    return { stage, path, w, h, cells, gems, fn, par, solution, start:points[0], goal:points.at(-1) }
+  }
+
+  const tree = `<path fill="#b48056" d="M25 38h10v13H25z"/><path fill="#238567" stroke="#19705f" stroke-width="2" d="M30 5L15 27H21L9 43Q30 49 51 43L39 27H45Z"/><path fill="#65c35b" d="M30 5L13 31Q28 36 47 31Z"/><path fill="#a1df59" d="M30 5L21 19L30 15L34 11Z"/>`
+  const gem = `<path d="M10 24L20 12H40L50 24L30 48Z" fill="#ed8133" stroke="#a24d18" stroke-width="2.3"/><path d="M10 24L20 12H40L50 24Z" fill="#ffdb54"/><path d="M19 24L30 12L41 24L30 48Z" fill="#fff090"/><path d="M19 24H41L30 48Z" fill="#ffb623"/>`
+  const flag = `<path d="M13 47H46M20 46V8" stroke="#25546a" stroke-width="5" stroke-linecap="round"/><path fill="#f3654a" stroke="#ae4932" stroke-linejoin="round" stroke-width="2" d="M21 10H48L40 20L48 30H21Z"/><circle cx="20" cy="8" r="4" fill="#ffce38"/>`
+  const bot = `<g stroke="#17455d" stroke-width="2.8"><rect x="12" y="38" width="36" height="14" fill="#228dbb" rx="7"/><path d="M30 18V8"/><circle cx="30" cy="7" r="4" fill="#ff9b3a"/><rect x="4" y="24" width="52" height="12" rx="4" fill="#ffae31"/><rect x="9" y="14" width="42" height="31" rx="11" fill="#f3fbff"/><rect x="14" y="19" width="32" height="20" rx="8" fill="#164056"/></g><path d="M23 26V31M37 26V31" stroke="#7fffee" stroke-width="4.5" stroke-linecap="round"/>`
+  const style = `<style>
+    .rbGame{display:grid;grid-template-columns:1fr minmax(330px,.93fr);gap:16px;align-items:center;color:#174961}
+    .rbGame>*{min-width:0}.rbLand{text-align:center}.rbLand svg{display:block;width:100%;max-height:460px;margin:auto}
+    .rbLand h3{font-size:18px;margin:4px auto}.rbLand p{margin:3px 0 5px;font-size:14px}
+    .rbPad{border-radius:24px;background:#fff9dd;border:2px solid #25637a;padding:14px;box-shadow:0 5px #2a718455;display:grid;gap:9px}
+    .rbGame .rbBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .rbGame button{min-width:0;min-height:40px;line-height:1.15;padding:7px 9px;font-size:15px;flex:auto;touch-action:manipulation}
+    .rbGame button[data-dir]{font-size:24px;min-height:46px;line-height:1;font-family:Arial,sans-serif}
+    .rbGame button.rbOn,.rbGame .rbSeq button.rbOn{background:#ffd359;color:#133f5a}
+    .rbGame button:disabled{opacity:.52}
+    .rbGame .rbSeq{background:#173f55;color:#fff;border-radius:13px;display:flex;flex-wrap:wrap;gap:5px;padding:7px;align-items:center;font-size:14px;min-height:50px;box-sizing:border-box}
+    .rbGame .rbSeq button{border:0;background:#caf1ff;color:#174961;min-width:34px;min-height:34px;box-shadow:none;padding:5px;font-size:17px;flex:none}
+    .rbMsg{font-size:14px;line-height:1.5;min-height:3em;color:#0b5a65;font-weight:700}.rbMsg.rbBad{color:#ac3921}
+    .rbGame small{font-size:13px}.rbBot{transition:transform .18s ease-in-out}.rbGame .rbTools button{font-size:14px}
+    @media(max-width:760px){.rbGame{grid-template-columns:1fr;gap:6px}.rbLand svg{max-height:32vh}.rbPad{padding:9px;gap:7px}.rbGame .rbBar{gap:4px}.rbGame button{padding:6px;font-size:14px}.rbLand h3{font-size:16px}.rbMsg{min-height:0}.rbGame .rbSeq{min-height:43px;padding:5px}}
+    @media(prefers-reduced-motion:reduce){.rbBot{transition:none}}
+  </style>`
+  function mount(root,ctx) {
+    const {stage,path,w,h,cells,gems,fn,par,solution,start,goal}=make(ctx.level)
+    const max = stage<2 ? par+4 : stage===2 ? par+1 : stage===3 ? 1 : par
+    let list=[],macro=[],editing=false,times=1,sense=false,first='',timer=null,finished=false,hints=0
+    let pos=start,taken=new Set(),todo=[],index=0,trail=[start],stopped=false
+    const xy = id => [id%w*60,Math.floor(id/w)*60]
+    const can = dir => {
+      const [dx,dy]=dirs[dir], x=pos%w+dx, id=pos+dy*w+dx
+      return x>=0 && x<w && cells.has(id)
+    }
+    function tile(_,id) {
+      const open=cells.has(id)
+      return `<g transform="translate(${xy(id)})">
+        <rect x="1" y="5" width="58" height="56" rx="12" fill="${open?'#c89358':'#397e66'}"/>
+        <rect x="1" y="1" width="58" height="55" rx="12" fill="${open?'#ffe3a1':'#82ce7d'}"/>
+        ${open ? '<path d="M9 16Q9 8 18 8" stroke="#fff1c4" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="47" cy="43" r="2.3" fill="#dbb16e"/>' : tree}
+        ${id===goal?flag:gems.includes(id)?`<g data-gem="${id}">${gem}</g>`:''}</g>`
+    }
+    root.innerHTML=style+`<section class="rbGame"><div class="rbLand">
+      <h3>${chapters[stage]} · ${gems.length?'收齐黄钻，':''}走到红旗</h3>
+      <p class="rbScore"></p>
+      <svg viewBox="-6 -6 ${w*60+12} ${h*60+15}" role="img" aria-label="机器人路线图，浅黄色是道路，绿树不能穿越">
+      <rect x="-5" y="-5" width="${w*60+10}" height="${h*60+13}" rx="19" fill="#19576a"/>
+      ${Array.from({length:w*h},tile).join('')}
+      <polyline class="rbTrace" fill="none" stroke="#208aa9" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/>
+      <g class="rbBot">${bot}</g></svg></div>
+      <div class="rbPad"><div class="rbBar"><strong class="rbTitle"></strong><small>点已排指令可删除</small></div>
+      <div class="rbSeq"></div><div class="rbExtra rbBar"></div>
+      <div class="rbBar">${Object.keys(dirs).map(d=>`<button data-dir="${d}" aria-label="向${names[d]}">${arrow[d]}</button>`).join('')}</div>
+      <div class="rbBar"><button data-c="run" class="primary">▶ 运行</button><button data-c="step">单步</button><button data-c="back">回起点</button></div>
+      <div class="rbBar rbTools"><button data-c="undo">撤销</button><button data-c="clear">清空</button><button data-c="help">提示</button></div>
+      <div role="status" class="rbMsg"></div></div></section>`
+    const $=q=>root.querySelector(q), app=$('.rbGame')
+    const tell=(text,bad=false)=>{ $('.rbMsg').textContent=text; $('.rbMsg').classList.toggle('rbBad',bad) }
+    const guide=[
+      '点方向键排好路线，再点运行。每个箭头走一格，树丛不能走。',
+      '先找黄钻，再想怎样少绕路。用单步检查每一条指令。',
+      '点“重复”选次数，再点方向。例：→×3 只占一格指令，连续向右走三步。',
+      '只能写一条指令！点“探路”，依次选首选、备用方向，再运行。每步都先试首选，走不通才走备用。',
+      '点“录制 F”编一组动作，再保存。选好重复次数，点“调用 F”就能重复整组动作。'
+    ][stage]
+    const label = c => (c.b ? arrow[c.a]+'?'+arrow[c.b] : arrow[c.a]) + (c.n>1?'×'+c.n:'')
+    function draw() {
+      $('.rbBot').style.transform=`translate(${xy(pos).join('px,')}px)`
+      $('.rbTrace').setAttribute('points',trail.map(id=>xy(id).map(n=>n+30).join(',')).join(' '))
+      for(const g of gems) $(`[data-gem="${g}"]`).style.visibility=taken.has(g)?'hidden':'visible'
+      $('.rbScore').textContent=`${gems.length ? taken.size+'/'+gems.length+' 黄钻 · ' : ''}已走 ${index} 步 · 挑战 ${path.length} 步`
+      const seq=editing?macro:list
+      $('.rbTitle').textContent=`${editing?'录制 F':'主程序'} ${seq.length}/${editing?4:max}`
+      $('.rbSeq').innerHTML=seq.map((c,i)=>`<button data-remove="${i}" class="${index && todo[index-1].i===i?'rbOn':''}">${label(c)}</button>`).join('') || (editing?'点箭头编一组动作':'点下方箭头添加指令')
+      const extra=$('.rbExtra')
+      extra.hidden=stage<2
+      extra.style.display=stage<2?'none':'flex'
+      extra.innerHTML=
+        (stage>=2 && stage!==3 && !editing ? `<button data-c="repeat" class="${times>1?'rbOn':''}">重复 ×${times}</button>` : '')+
+        (stage===3 ? `<button data-c="sensor" class="${sense?'rbOn':''}">${sense ? (first ? arrow[first]+' 受阻，改走？':'选择首选方向'):'探路 · 如果受阻'}</button>` : '')+
+        (stage===4 ? `<button data-c="edit" class="${editing?'rbOn':''}">${editing?'保存 F':'录制 F'}</button>${editing?'':`<button data-c="call">调用 F ${macro.map(label).join('')}</button>`}` : '')
+      $('[data-c=run]').textContent=timer?'Ⅱ 暂停':index&&!stopped?'▶ 继续':'▶ 运行'
+      for(const b of app.querySelectorAll('button')) {
+        const cmd=b.dataset.c
+        b.disabled=finished||!!(timer&&!['run','back','help'].includes(cmd))||!!(editing&&['run','step'].includes(cmd))
+      }
+    }
+    function pause(){ clearInterval(timer);timer=null }
+    function reset(){ pause();pos=start;taken.clear();index=0;todo=[];trail=[start];stopped=false }
+    function fail(text){pause();stopped=true;ctx.fail(text);ctx.sound('bad');tell(text,true);draw()}
+    function step(){
+      const c=todo[index]
+      let d=c.a
+      if(!can(d) && c.b) d=c.b
+      if(!can(d)) return fail(`第 ${index+1} 步向${names[d]}被挡住了。改改第 ${c.i+1} 条指令，再运行。`)
+      pos+=dirs[d][0]+dirs[d][1]*w
+      trail.push(pos); index++
+      const pick=gems.includes(pos)&&!taken.has(pos)
+      if(pick) taken.add(pos)
+      ctx.sound(pick?'good':'tap')
+      tell(`第 ${index} 步 · ${c.b&&d!==c.a?'首选方向受阻，改走':''}${arrow[d]}${pick?' 拾起了黄钻！':''}`)
+      if(pos===goal && taken.size===gems.length){
+        finished=true; pause();draw()
+        ctx.win(Math.max(1,3-Number(index>path.length||list.length>par)-Number(hints>1)),`机器人走了 ${index} 步，用了 ${list.length} 条主指令${gems.length ? '，带回 '+taken.size+' 颗黄钻' : ''}。`)
+      } else if(index===todo.length) fail(taken.size<gems.length?`还缺 ${gems.length-taken.size} 颗黄钻，绕过去取齐再到红旗。`:'指令用完啦，看看离红旗还差几步。可以继续补充箭头。')
+      else draw()
+    }
+    function play(single) {
+      if(timer){pause();draw();tell('已暂停，可单步检查或继续。');return}
+      if(!list.length || sense) return tell(sense?'请先选完两个方向。':'先添加指令。'+guide,true)
+      if(list.some(c=>c.a==='F')&&!macro.length) return tell('F 还是空的，请先录制动作。',true)
+      if(stopped) reset()
+      if(!index) todo=list.flatMap((c,i)=>Array.from({length:c.n},()=>c.a==='F'?macro.map(m=>({...m,i})):[{...c,i}]).flat())
+      if(!single) timer=setInterval(step,320)
+      step()
+    }
+    function add(a) {
+      const seq=editing?macro:list
+      if(seq.length>=(editing?4:max)) return tell('指令格用完了。点已排指令可以删除，试一试更短的写法。',true)
+      if(sense&&!first){first=a;draw();tell('如果这个方向走不通，就走哪个方向？');return}
+      if(sense&&a===first)return tell('备用方向要和首选不同。',true)
+      if(a==='F'&&!macro.length)return tell('先点“录制 F”编一组动作。',true)
+      reset()
+      seq.push(sense?{a:first,b:a,n:path.length}:{a,n:times})
+      first='';sense=false;times=1
+      ctx.sound('tap');draw();tell(editing?'编好后点“保存 F”，回到主程序。':guide)
+    }
+    function click(e){
+      const b=e.target.closest('button')
+      if(!b||b.disabled||finished)return
+      const {dir,c,remove}=b.dataset
+      if(dir)return add(dir)
+      if(c==='run'||c==='step')return play(c==='step')
+      if(c==='help'){
+        hints++;ctx.hinted()
+        if(timer)pause()
+        draw()
+        const decode=s=>s.replace(/[ULRD]/g,d=>arrow[d]).replace(/(\d+)/g,'×$1')
+        tell(hints===1?`${guide} 第一步向${names[path[0]]}。再点提示看一条路线。`:`${fn?'先录制 F 为 '+decode(fn)+'。':''}${stage===3?'探路时先选左边的方向，受阻再走右边的方向。':''}参考程序 ${solution.map(decode).join('  ')}`)
+        return
+      }
+      if(c==='call')return add('F')
+      reset()
+      if(c==='repeat'){times=times%6+1;tell(`下一条指令连续执行 ${times} 次，添加后次数恢复为 1。`)}
+      else if(c==='sensor'){sense=!sense;first='';tell(sense?'先选一个优先走的方向。':guide)}
+      else {
+        sense=false;first='';times=1
+        const seq=editing?macro:list
+        if(c==='edit')editing=!editing
+        else if(remove!==undefined)seq.splice(Number(remove),1)
+        else if(c==='undo')seq.pop()
+        else if(c==='clear')seq.length=0
+        tell(editing?'最多录制四步。录完点“保存 F”。':guide)
+      }
+      draw()
+    }
+    app.addEventListener('click',click)
+    draw();tell(guide)
+    return ()=>{ pause();app.removeEventListener('click',click) }
+  }
+  window.Games.robot={count:trails.length,mount}
+})()
+
+</script>
+  <script>
+(() => {
+  // @ forklift, $ battery, . charger. Outer walls keep all moves on the board.
+  const levels = [
+    ['######','#    #','#@$ .#','#    #','######'],
+    ['######','#  . #','# $  #','# @  #','######'],
+    ['#######','# . . #','# $   #','#   $ #','#  @  #','#######'],
+    ['#######','#  # .#','#  $  #','#   # #','#. $@ #','#  #  #','#######'],
+    ['########','#   #  #','#   $ .#','#  $   #','# .# $ #','# @  . #','########'],
+    ['#######','#  .  #','#  $  #','#.$#  #','#  $  #','# @.  #','#######']
+  ]
+  const titles=['码头初运','换个角度','双路供电','绕过礁石','三角电网','全岛来电']
+  const arrows={U:'↑',L:'←',D:'↓',R:'→'}
+  const names={U:'上',L:'左',D:'下',R:'右'}
+  function puzzle(n) {
+    const rows=levels[n],map=rows.join(''),w=rows[0].length,h=rows.length
+    const find=mark=>Array.from(map, (c,i)=>c===mark?i:-1).filter(i=>i>=0)
+    const initial={p:map.indexOf('@'),boxes:find('$')}
+    const delta={U:-w,D:w,L:-1,R:1}
+    const wall=id=>map[id]==='#'
+    const filled=s=>s.boxes.filter(i=>map[i]==='.').length
+    function advance(s,dir) {
+      const v=delta[dir],p=s.p+v
+      if(wall(p))return null
+      if(!s.boxes.includes(p))return {p,boxes:s.boxes}
+      if(wall(p+v)||s.boxes.includes(p+v))return null
+      return {p,boxes:s.boxes.map(i=>i===p?p+v:i).sort((a,b)=>a-b)}
+    }
+    const corner=i=>map[i]!=='.'&&(wall(i-1)||wall(i+1))&&(wall(i-w)||wall(i+w))
+    function route(start) {
+      const seen=new Set(),queue=[{s:start,path:''}]
+      for(let i=0;i<queue.length;i++) {
+        const {s,path}=queue[i]
+        if(filled(s)===s.boxes.length)return path
+        for(const d of Object.keys(delta)) {
+          const next=advance(s,d)
+          if(!next||next.boxes.some(corner))continue
+          const k=next.p+':'+next.boxes.join(',')
+          if(seen.has(k))continue
+          seen.add(k);queue.push({s:next,path:path+d})
+        }
+      }
+      return null
+    }
+    return {w,h,map,initial,filled,advance,route,delta}
+  }
+  const wall=`<rect width="58" height="58" rx="10" fill="#235c74"/><rect width="58" height="47" rx="9" fill="#498ba3"/><path fill="#76b4bf" d="M7 4H51L42 9H13L6 15Z"/><path fill="#3a778c" d="M22 0H26V12L15 20L22 10Z"/><circle cx="44" cy="32" r="5" fill="#38798e"/>`
+  const pad=`<circle cx="29" cy="29" r="22" fill="#e1fffe" stroke="#069899" stroke-width="4" stroke-dasharray="8 4"/><path d="M28 15V43M14 29H42" stroke="#058588" stroke-width="7" stroke-linecap="round"/>`
+  const forklift=`<path d="M5 9V53H18V9ZM40 9V53H53V9Z" stroke="#193d52" stroke-width="3" fill="#436479"/><rect width="38" height="47" x="10" y="6" fill="#ffad24" stroke="#9e571d" stroke-width="2.5" rx="9"/><path d="M16 14H42V35H16Z" fill="#23536a"/><path fill="#f7fbef" d="M18 23L16 9L25 14Q29 12 33 14L42 9L40 23Q42 32 29 32Q16 32 18 23"/><path d="M24 21V23M34 21V23" stroke="#153c52" stroke-width="3.5" stroke-linecap="round"/><path d="M27 25H31L29 28Z" fill="#ec6358"/><path d="M17 43H21M37 43H41" stroke="#fff9b3" stroke-width="6" stroke-linecap="round"/>`
+  function battery(ok) {
+    return `<rect x="4" y="5" width="50" height="50" rx="9" fill="${ok?'#00675c':'#994826'}"/><rect x="6" y="5" width="46" height="42" rx="7" fill="${ok?'#21bf94':'#f37843'}"/><path d="M13 11H45M12 20V34M46 20V34" stroke="${ok?'#abffcb':'#ffc05b'}" stroke-linecap="round" stroke-width="4"/>${ok?'<path stroke="#fff" d="M17 26L26 34L41 18" fill="none" stroke-width="6"/>':'<path fill="#fff6ac" d="M33 11L17 30H26L23 43L41 22H31Z"/>'}`
+  }
+  const css=`<style>
+    .bxGame{color:#163f56;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(270px,1fr);align-items:center;gap:18px}
+    .bxGame svg{width:100%;display:block;max-height:490px;margin:auto;touch-action:manipulation}
+    .bxGame [data-cell]{cursor:pointer}.bxGame [data-cell]:hover{opacity:.85}
+    .bxStage{text-align:center}.bxStage h3{margin:3px auto 7px;font-size:18px}
+    .bxConsole{background:#fffae3;box-shadow:0 5px #367a8f55;border:2px solid #205d75;border-radius:23px;text-align:center;padding:16px}
+    .bxConsole p{margin:0 0 10px;font-size:15px;line-height:1.4}
+    .bxKeys{margin:12px auto;display:grid;grid-template-columns:repeat(3,65px);gap:7px;justify-content:center}
+    .bxGame .bxKeys button{font:900 28px/1 Arial,sans-serif;min-height:51px;touch-action:manipulation;padding:5px}
+    .bxKeys button:first-child{grid-column:2}.bxKeys button:nth-child(2){grid-column:1}
+    .bxGame .bxTools{display:flex;gap:6px}.bxTools button{min-width:0;flex:auto;font-size:15px;padding:7px 8px;min-height:42px}
+    .bxMsg{font-weight:700;font-size:15px;line-height:1.5;min-height:3em;margin-top:13px;color:#095d63}
+    .bxMeter{font-weight:bold;background:#cdeee7;padding:8px;border-radius:12px}
+    .bxCar{transition:transform .1s ease-out}
+    @media(max-width:700px){.bxGame{grid-template-columns:1fr;gap:8px}.bxGame svg{max-height:40vh}.bxConsole{padding:10px}.bxKeys{margin:8px auto}.bxConsole p,.bxMeter{font-size:14px}.bxMsg{min-height:0}.bxGame .bxKeys button{min-height:44px}}
+    @media(prefers-reduced-motion:reduce){.bxCar{transition:none}}
+  </style>`
+  function mount(root,ctx) {
+    const {w,h,map,initial,filled,advance,route,delta}=puzzle(ctx.level)
+    const best=route(initial).length,stack=[]
+    let state=initial,hints=0,finished=false
+    const xy=i=>[i%w*60,Math.floor(i/w)*60]
+    root.innerHTML=css+`<section class="bxGame"><div class="bxStage"><h3>${titles[ctx.level]} · 把电池推到蓝色加号上</h3>
+      <svg viewBox="-3 -3 ${w*60+4} ${h*60+4}" aria-label="电池仓库，白猫开着黄色小车">
+      <rect x="-3" y="-3" width="${w*60+4}" height="${h*60+4}" rx="15" fill="#174961"/>
+      ${Array.from(map,(ch,i)=>`<g transform="translate(${xy(i)})" data-cell="${i}">${ch==='#'?wall:`<rect width="58" height="58" rx="7" fill="#f9d894"/><path d="M3 18H55M3 38H55" stroke="#eabf73" stroke-width="2"/>${ch==='.'?pad:''}`}</g>`).join('')}
+      <g class="bxBoxes" pointer-events="none"></g><g class="bxCar" pointer-events="none">${forklift}</g></svg></div>
+      <div class="bxConsole"><p>用方向键或点小车旁边的格子移动。<br>一次只能推一箱，不能拉回来。</p>
+      <div class="bxMeter"></div><div class="bxKeys">${Object.keys(arrows).map(d=>`<button data-move="${d}" aria-label="向${names[d]}" class="primary">${arrows[d]}</button>`).join('')}</div>
+      <div class="bxTools"><button data-a="undo">撤销</button><button data-a="reset">重置</button><button data-a="hint">提示</button></div>
+      <div class="bxMsg" role="status"></div></div></section>`
+    const $=s=>root.querySelector(s),app=$('.bxGame')
+    const tell=(msg,bad=false)=>{ $('.bxMsg').textContent=msg;$('.bxMsg').style.color=bad?'#ab391d':'' }
+    function render() {
+      $('.bxBoxes').innerHTML=state.boxes.map(i=>`<g transform="translate(${xy(i)})">${battery(map[i]==='.')}</g>`).join('')
+      $('.bxCar').style.transform=`translate(${xy(state.p).join('px,')}px)`
+      $('.bxMeter').textContent=`通电 ${filled(state)}/${state.boxes.length} · ${stack.length} 步 · 挑战 ${best} 步`
+      $('[data-a=undo]').disabled=!stack.length
+    }
+    function move(d) {
+      const next=advance(state,d)
+      if(!next){
+        ctx.sound('bad')
+        const msg=map[state.p+delta[d]]==='#'?'这边是石墙，换条路吧。':'电池后面有障碍，绕到另一侧再推。'
+        tell(msg,true);return
+      }
+      const push=state.boxes!==next.boxes
+      stack.push(state);state=next;render()
+      if(filled(state)===state.boxes.length) {
+        finished=true
+        ctx.win(Math.max(1,3-Number(stack.length>best)-Number(hints>1)),`点亮 ${state.boxes.length} 个充电座。用了 ${stack.length} 步，最短路线是 ${best} 步。`)
+      } else if(push && !route(state)){
+        const msg='电池卡住啦，这个位置已经无法全部通电。点撤销回到上一步。'
+        ctx.fail(msg);ctx.sound('bad');tell(msg,true)
+      } else {
+        ctx.sound(push?'good':'tap')
+        tell(filled(state)>filled(stack.at(-1))?'绿灯亮了！再给其他充电座送电吧。':'先看电池要往哪走，再找小车该站的地方。')
+      }
+    }
+    function click(e){
+      if(finished)return
+      const el=e.target.closest('[data-cell],button')
+      if(!el)return
+      const {a,move:d,cell}=el.dataset
+      if(d)return move(d)
+      if(cell!==undefined) {
+        const direct=Object.keys(delta).find(k=>state.p+delta[k]===+cell)
+        if(direct)move(direct)
+        else tell('请点小车上、下、左、右紧邻的一格。')
+        return
+      }
+      if(a==='hint'){
+        const path=route(state)
+        ctx.hinted();hints++
+        tell(path?`从这里先走 ${[...path.slice(0,4)].map(k=>arrows[k]).join(' ')}。最少还需 ${path.length} 步。`:'电池被困住了，撤销到推错之前再试试。')
+        return
+      }
+      if(a==='reset'){state=initial;stack.length=0}
+      if(a==='undo'&&stack.length)state=stack.pop()
+      render();tell('看看能不能绕到电池背后。')
+    }
+    function keyboard(e){
+      const d={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key]
+      if(!d||finished||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open],[aria-modal=true]:not([hidden])')||e.target.closest('select,input,textarea'))return
+      e.preventDefault();move(d)
+    }
+    app.addEventListener('click',click);document.addEventListener('keydown',keyboard)
+    render();tell('开动白猫的小车！推到蓝色加号上，电池会变绿。')
+    return ()=>{app.removeEventListener('click',click);document.removeEventListener('keydown',keyboard)}
+  }
+  window.Games.box={count:levels.length,mount}
+})()
+
+</script>
+  <script>
+(() => {
+  const names=['米米','阿橙','小白','阿青']
+  const at=(order,person)=>order.indexOf(person)
+  const cases=[
+    {
+      title:'雾中脚印',story:'三位伙伴轮流登岛。谁最先发现了旧航图？还原登岛顺序。',
+      slots:['第一个','第二个','第三个'],
+      clues:[
+        ['船票盖章时间显示，阿橙比米米早到。',o=>at(o,1)<at(o,0)],
+        ['木屋的第一张登记卡上，名字里没有“橙”字。',o=>o[0]!==1],
+        ['塔楼照片里，小白到达时，米米的船还在海上。',o=>at(o,2)<at(o,0)]
+      ],
+      tip:'阿橙后面还有米米，又不能排第一。阿橙能排在哪儿？',
+      ending:'小白最先登岛，在沙滩上发现了航图。'
+    },
+    {
+      title:'沉重的背包',story:'船要出发了。根据称重记录，把三位背包主人和重量配对。',
+      slots:['2 千克','4 千克','6 千克'],
+      clues:[
+        ['小白的背包比米米的轻。',o=>at(o,2)<at(o,0)],
+        ['行李架上的标签写着，阿橙的背包比米米的轻。',o=>at(o,1)<at(o,0)],
+        ['塔楼天平记录：阿橙的背包重量是小白的两倍。',o=>at(o,1)+1===2*(at(o,2)+1)]
+      ],
+      tip:'把三种重量分别乘 2，哪些结果也在行李架上？',
+      ending:'米米背着最重的包，里面装着灯塔的备用透镜。'
+    },
+    {
+      title:'错位的船牌',story:'风吹散了四块船牌。码头从左向右编号，找回每条船的主人。',
+      slots:['1 号码头','2 号码头','3 号码头','4 号码头'],
+      clues:[
+        ['米米的船紧挨着阿橙的船，停在阿橙右边。',o=>at(o,0)===at(o,1)+1],
+        ['阿青的船没停在最右边。',o=>o[3]!==3],
+        ['小白的船在阿青左边，两船不一定挨着。',o=>at(o,2)<at(o,3)]
+      ],
+      tip:'把阿橙、米米看成一个整体。试把它放在左边或中间，看看阿青还有位置吗？',
+      ending:'船牌归位！阿青在 2 号码头找到了漂来的水密箱。'
+    },
+    {
+      title:'消失的半小时',story:'四次闪光各来自一位伙伴。按时间还原发信号的人。',
+      slots:['18:05','18:15','18:35','18:50'],
+      clues:[
+        ['阿橙的信号早于小白。',o=>at(o,1)<at(o,2)],
+        ['米米发信号时，距离阿青发信号刚好过去 30 分钟。',o=>[5,15,35,50][at(o,0)]-[5,15,35,50][at(o,3)]===30],
+        ['小白发信号时，至少两位伙伴已经发过信号。',o=>at(o,2)>=2]
+      ],
+      tip:'从四个时刻中找出正好相差 30 分钟的一对，注意谁先谁后。',
+      ending:'小白最后发来信号，水密箱的密码藏在灯塔顶层。'
+    },
+    {
+      title:'最后的密码',story:'四位伙伴各有一枚不同的数字徽章。把人和数字配对，打开水密箱。',
+      slots:['数字 1','数字 2','数字 3','数字 4'],
+      clues:[
+        ['米米和小白的数字相加等于 5。',o=>at(o,0)+at(o,2)+2===5],
+        ['阿橙的数字比阿青大 1。',o=>at(o,1)===at(o,3)+1],
+        ['米米的数字比小白大。',o=>at(o,0)>at(o,2)]
+      ],
+      tip:'和为 5 的不同数字有两对。留哪一对给阿橙和阿青，差才会是 1？',
+      ending:'按米米、阿橙、小白、阿青的顺序输入 4312。咔哒！箱子里是守塔人的航海日志。'
+    }
+  ]
+  const heads=[
+    '<path d="M9 27L7 7L22 15Q30 12 38 15L53 7L51 27Q58 52 30 52Q2 52 9 27" fill="#e5bb98"/><path d="M12 14L19 18L12 22M48 14L41 18L48 22" fill="#ef8e81" stroke="none"/><ellipse cx="30" cy="40" rx="14" ry="9" fill="#fff3dd" stroke="none"/>',
+    '<path d="M9 28L6 7L23 15H37L54 7L51 28L56 34L30 54L4 34Z" fill="#fb893b"/><path d="M6 34Q23 28 30 43Q37 28 54 34L30 52Z" fill="#fffbe3" stroke="none"/>',
+    '<path d="M8 36Q7 9 29 13L24 6Q35 5 38 14Q51 17 52 36Q49 50 30 52Q11 50 8 36" fill="#fffdf4"/><path d="M19 38L30 34L41 38L30 46Z" fill="#ffc842"/>',
+    '<path d="M6 32Q3 6 23 17H37Q57 6 54 32Q58 52 30 52Q2 52 6 32" fill="#8cda64"/><circle cx="19" cy="28" r="7" fill="white" stroke="none"/><circle cx="41" cy="28" r="7" fill="white" stroke="none"/><path d="M19 40Q30 48 41 40" fill="none"/>'
+  ]
+  const portrait=i=>`<svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#25455d" stroke-width="2.6" stroke-linejoin="round">${heads[i]}</g>
+    <path stroke="#173852" stroke-width="5" stroke-linecap="round" d="M19 28V31M41 28V31"/>${i<2?'<path fill="#173852" d="M25 37Q30 35 35 37L30 42Z"/>':''}</svg>`
+  function scene(n) {
+    const sky=['#90ddfa','#ffe596','#91dbf0','#e58d8c','#525a94'][n]
+    return `<svg class="dtScene" viewBox="0 0 450 218" aria-label="快艇、木屋和塔楼">
+      <rect width="450" height="218" fill="${sky}"/><circle cx="118" cy="57" r="28" fill="#fff5ad"/>
+      <path d="M0 124Q60 51 108 96Q171 20 252 110Q356 42 450 119V180H0Z" fill="#64b3a3"/>
+      <path d="M0 140Q122 129 230 140T450 136V218H0" fill="#2599c1"/>
+      <path d="M0 192Q23 180 57 192T118 192T175 192M26 205H63M357 211H406" stroke="#b6edf7" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M142 178Q155 125 267 137Q357 112 432 159L450 191Q418 205 322 194Q171 210 142 178Z" fill="#fbd381"/>
+      <path d="M157 169Q170 131 263 127Q393 114 435 164Q339 182 157 169" fill="#82c75f"/>
+      <g stroke-linejoin="round" stroke="#184869" stroke-width="4">
+        <path fill="#fff6d8" d="M25 144H128L109 172H49Z"/><path fill="#ed8350" d="M39 159H118L109 172H49Z"/>
+        <path fill="#d4f9fa" d="M48 144L56 117H91L104 144Z"/><path d="M70 117V144M46 117H100M73 116V94"/>
+        <path fill="#fb8358" d="M73 94L100 101L73 108Z"/>
+        <path fill="#d59752" d="M184 162V114L223 83L265 114V162Z"/>
+        <path fill="#dc6847" d="M169 113L224 70L280 113L265 119L224 87L182 120Z"/>
+        <path d="M195 162V128H216V162M230 129H252V148H230Z" fill="#96e4ec"/>
+        <path d="M339 161L350 84H385L398 161Z" fill="#fff2ce"/><path d="M345 122L348 102H388L391 122Z" fill="#ec7153"/>
+        <path fill="#ffdf54" d="M347 85V55H389V85Z"/><path d="M340 86H396M368 55V85"/>
+        <path fill="#eb7155" d="M337 56L368 33L399 56Z"/>
+      </g><path d="M0 172Q21 165 39 176T76 176T114 176T143 176" fill="none" stroke="#e4fffc" stroke-width="4"/></svg>`
+  }
+  const css=`<style>
+    .dtGame{display:grid;grid-template-columns:1fr 1fr;gap:16px;color:#193f58;align-items:start}
+    .dtGame>*{min-width:0}.dtGame h3{margin:2px 0 5px;font-size:20px}.dtGame p{font-size:15px;line-height:1.5;margin:5px 0 9px}
+    .dtSpot{position:relative;overflow:hidden;border:2px solid #1b5771;border-radius:20px}
+    .dtScene{display:block;width:100%}
+    .dtGame .dtSpot button{position:absolute;transform:translateX(-50%);font-size:14px;line-height:1;min-height:38px;padding:5px 9px;white-space:nowrap;background:#ffdc62;color:#194965}
+    .dtSpot button[data-clue="0"]{top:15%;left:17%}.dtSpot button[data-clue="1"]{top:7%;left:50%}.dtSpot button[data-clue="2"]{top:64%;left:82%}
+    .dtGame .dtSpot button.dtDone{background:#f0fff5}
+    .dtGame .dtEvidence{background:#fffbeb;border:1px solid #a3b3a1;border-radius:11px;text-align:left;margin:6px 0;padding:7px 10px;font-size:14px;line-height:1.5}
+    .dtGame .dtEvidence.dtAlert{border-color:#cb613e;background:#ffddc0}
+    .dtBoard{border:2px solid #205875;background:#fff7da;border-radius:20px;padding:15px;box-shadow:0 5px #37718d33}
+    .dtRow{display:flex;gap:6px;margin:10px 0}
+    .dtGame button{min-width:0;flex:1;touch-action:manipulation;font-size:15px;line-height:1.4;min-height:41px;padding:7px 3px}
+    .dtGame button svg{display:block;width:100%;max-width:54px;margin:auto}
+    .dtGame .dtRow button{background:#fffdf6;display:flex;align-items:center;justify-content:space-between;flex-direction:column;color:#1c4a64}
+    .dtGame button.dtSelected{background:#ffe179;border-color:#ae6626}.dtGame button.dtPlaced{background:#cef3e8}
+    .dtGame button[data-slot]{font-size:14px;gap:4px}.dtGame .dtBlank{color:#287e8e;font-size:33px;line-height:1.8}
+    .dtGame .dtActions{display:flex;gap:7px}.dtGame .dtActions .primary{flex:1.7}
+    .dtMsg{font-weight:bold;color:#0c6665;font-size:15px;min-height:3em;line-height:1.5;margin:8px 0}
+    @media(max-width:760px){.dtGame{grid-template-columns:1fr;gap:7px}.dtSpot{max-width:370px;margin:auto}.dtGame h3{font-size:17px}.dtGame p,.dtGame .dtEvidence{font-size:14px;margin:4px 0}.dtGame .dtEvidence{padding:4px 7px}.dtBoard{padding:9px}.dtGame button svg{max-width:35px}.dtGame button[data-slot]{font-size:13px}.dtGame .dtBlank{line-height:1.4}.dtMsg{min-height:0;font-size:14px}.dtRow{margin:6px 0}}
+  </style>`
+  function mount(root,ctx){
+    const c=cases[ctx.level],spots=['快艇','木屋','塔楼'],found=new Set()
+    const order=c.slots.map(()=>null)
+    let selected=null,hinted=false,errors=0,won=false
+    root.innerHTML=css+`<section class="dtGame"><div><h3>${c.title}</h3><p>${c.story}</p>
+      <div class="dtSpot">${scene(ctx.level)}${spots.map((s,i)=>`<button data-clue="${i}">查${s}</button>`).join('')}</div>
+      <div class="dtNotes"></div></div>
+      <div class="dtBoard"><strong>推理板 · 证据 <span class="dtCount"></span>/3</strong>
+      <p>先点图中三处收集线索。点头像，再点下面的格子安排位置。放错可以互换。</p>
+      <div class="dtRow dtActors"></div><div class="dtRow dtSlots"></div>
+      <div class="dtMsg" role="status"></div>
+      <div class="dtActions"><button data-case="reset">重排</button><button data-case="hint">提示</button><button data-case="solve" class="primary">核对推理</button></div>
+      </div></section>`
+    const $=q=>root.querySelector(q),game=$('.dtGame')
+    function tell(text,bad=false){$('.dtMsg').textContent=text;$('.dtMsg').style.color=bad?'#a23822':''}
+    function render(){
+      $('.dtCount').textContent=found.size
+      $('.dtNotes').innerHTML=[...found].map(i=>`<div class="dtEvidence" data-note="${i}"><b>${spots[i]} · </b>${c.clues[i][0]}</div>`).join('')
+      $('.dtActors').innerHTML=c.slots.map((_,i)=>`<button data-actor="${i}" class="${selected===i?'dtSelected':order.includes(i)?'dtPlaced':''}">${portrait(i)}${names[i]}${order.includes(i)?'✓':''}</button>`).join('')
+      $('.dtSlots').innerHTML=c.slots.map((label,i)=>`<button data-slot="${i}">${label}${order[i]===null?'<span class="dtBlank">＋</span>':portrait(order[i])+names[order[i]]}</button>`).join('')
+    }
+    function click(e){
+      const el=e.target.closest('button')
+      if(!el||won)return
+      const {clue,actor,slot,case:action}=el.dataset
+      if(clue!==undefined){
+        const i=Number(clue)
+        found.add(i);el.classList.add('dtDone');el.textContent='✓ '+spots[i];ctx.sound('good')
+        render()
+        $(`[data-note="${i}"]`).classList.add('dtAlert')
+        tell(found.size===3?'证据齐了。试着把伙伴放到对应位置。':`已找到 ${found.size} 条证据，继续调查黄色标记。`)
+        return
+      }
+      if(action==='reset'){order.fill(null);selected=null;render();tell('证据保留，换个角度试试。');return}
+      if(found.size<3)return tell('先点上方图里的黄色标记，集齐三条证据。')
+      if(action==='hint'){hinted=true;ctx.hinted();tell(c.tip);return}
+      if(actor!==undefined)selected=Number(actor)
+      if(slot!==undefined){
+        const i=Number(slot)
+        if(selected===null){
+          if(order[i]===null)return tell('先选一位伙伴，再点这里。')
+          selected=order[i]
+        }else{
+          const previous=order.indexOf(selected)
+          if(previous!==-1)order[previous]=order[i]
+          order[i]=selected;selected=null
+        }
+      }
+      if(action==='solve'){
+        if(order.includes(null))return tell('还有空格，把每位伙伴都安排好再核对。')
+        const index=c.clues.findIndex(([,test])=>!test(order))
+        render()
+        if(index!==-1){
+          errors++
+          const msg=`和${spots[index]}的证据有矛盾。再读一次标出的线索，试试交换位置。`
+          $(`[data-note="${index}"]`).classList.add('dtAlert')
+          tell(msg,true);ctx.fail(msg);ctx.sound('bad');return
+        }
+        won=true;ctx.win(3-Number(errors>0)-Number(hinted),c.ending);return
+      }
+      ctx.sound('tap');render()
+      tell(selected!==null?`选好了${names[selected]}，请点下方要放的位置。`:order.includes(null)?'继续安排下一位伙伴。':'排好啦！点核对推理检查线索。')
+    }
+    game.addEventListener('click',click);render();tell('点快艇、木屋、塔楼查找证据。')
+    return ()=>game.removeEventListener('click',click)
+  }
+  window.Games.detective={count:cases.length,mount}
+})()
+
+</script>
+  <script>
+;(() => {
+  const levels = [
+    ['唤醒太阳石', ['R','G'], [5,5,0], '把红光和绿光开到最亮，猜猜会看到什么颜色？'],
+    ['极光信号', ['R','G','B'], [2,4,5], '每条白线是目标刻度。先点亮蓝光，再慢慢加绿光和红光。'],
+    ['海底星云', ['RG','B','R'], [5,2,4], '只有黄灯能提供绿光。先让绿光达标，再补足红光。'],
+    ['珊瑚之心', ['RB','RG','G'], [5,4,3], '只有品红灯能提供蓝光。看好蓝光，再调红光，最后补绿光。'],
+    ['北极星', ['GB','RB','RG'], [4,5,3], '每格都会点亮两色，总共要亮 12 格，所以三盏灯合计开 6 格。红光 4 格，说明不带红光的青灯开 2 格。']
+  ]
+  const names = {R:'红',G:'绿',B:'蓝',RG:'黄',GB:'青',RB:'品红'}
+  const channels = ['R','G','B']
+  const colors = ['#ff6267','#4ff09b','#6eabff']
+  const rgb = v => 'rgb(' + v.map(n=>Math.min(n,5)*51).join(',') + ')'
+  Games.lab = {count:levels.length,mount(root,ctx){
+    const [title,lamps,target,hint] = levels[ctx.level]
+    const values = lamps.map(()=>0)
+    let mistakes=0
+    root.innerHTML = `<style>
+      .dl{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center;max-width:930px;margin:auto}
+      .dl h2{margin:0 0 9px;font-size:clamp(17px,2vw,23px)}
+      .dl svg{display:block;width:100%;border:3px solid #16405c;border-radius:22px;background:#10213d}
+      .dl-panel{background:#fffae5;border:2px solid #1c5066;border-radius:20px;padding:14px;box-shadow:0 5px #388b974d}
+      .dl-line{display:grid;grid-template-columns:1fr 45px 32px 45px;gap:6px;align-items:center;margin:0 0 12px}
+      .dl-line b small{display:block;color:#426079;font-weight:normal}
+      .dl button{min-height:43px;padding:6px}
+      .dl output{text-align:center;font-size:22px;font-weight:bold}
+      .dl-foot{display:flex;gap:9px}
+      .dl-foot button{flex:1}
+      .dl-foot button.primary{flex:2}
+      .dl-msg{line-height:1.5;background:#d7f4e9;border-radius:12px;padding:8px;margin:0 0 10px;min-height:65px}
+      .dl-lens{transition:fill .25s}
+      @media(max-width:740px){.dl{grid-template-columns:1fr;max-width:440px;gap:8px}.dl-panel{padding:10px}.dl-line{margin-bottom:9px}.dl-msg{min-height:auto;font-size:15px}}
+    </style><section class="dl"><div><h2>${title} · 调灯，让左边和右边同色</h2>
+    <svg viewBox="0 0 360 245" role="img" aria-label="混光实验台，白线标记三色光的目标">
+      <defs><pattern id="dl-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" stroke="#244568" fill="none"/></pattern>
+      <filter id="dl-bloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+      <rect width="360" height="245" fill="url(#dl-grid)"/>
+      <path d="M158 78H202M158 91H202" stroke="#476d92" stroke-width="6"/>
+      <g fill="white" font-weight="bold" text-anchor="middle" font-size="15">${['你的光','目标光'].map((s,i)=>`
+        <g transform="translate(${100+i*160} 86)"><text y="-62">${s}</text>
+        <circle r="54" fill="#11253c" stroke="#6488a3" stroke-width="5"/><circle r="54" fill="none" stroke="#dbfbff" stroke-dasharray="3 14" stroke-width="5"/>
+        <circle class="dl-lens" r="49" filter="url(#dl-bloom)" fill="${i?rgb(target):'black'}"/><circle class="dl-lens" r="44" fill="${i?rgb(target):'black'}"/></g>`).join('')}</g>
+      <g class="dl-readout"></g>
+    </svg></div><div class="dl-panel">
+      ${lamps.map((l,i)=>`<div class="dl-line"><b>${names[l]}灯<small>每格增加${[...l].map(x=>names[x]+'光').join('、')}</small></b>
+      <button data-lamp="${i}" aria-label="${names[l]}灯减一格">−</button><output>0</output><button data-lamp="${i}" data-plus aria-label="${names[l]}灯加一格">＋</button></div>`).join('')}
+      <div class="dl-msg" role="status"></div><div class="dl-foot"><button data-dl="hint">提示</button><button data-dl="reset">归零</button><button data-dl="send" class="primary">发射信号</button></div>
+    </div></section>`
+    const msg=root.querySelector('.dl-msg')
+    function draw(){
+      const light=channels.map(c=>values.reduce((a,v,i)=>a+(lamps[i].includes(c)?v:0),0))
+      root.querySelectorAll('.dl-line').forEach((line,i)=>{
+        line.querySelector('output').textContent=values[i]
+        line.querySelector('button').disabled=!values[i]
+        line.querySelector('[data-plus]').disabled=values[i]===5
+      })
+      const lenses=root.querySelectorAll('.dl-lens')
+      for (let i=0;i<2;i++) lenses[i].setAttribute('fill',rgb(light))
+      root.querySelector('.dl-readout').innerHTML=light.map((v,i)=>`
+        <g transform="translate(0 ${156+i*28})">
+          <rect x="84" width="170" height="16" rx="6" fill="#35516c"/>
+          <rect x="84" width="${Math.min(v,5)*34}" height="16" rx="5" fill="${colors[i]}"/>
+          <path d="M${84+target[i]*34} -3v22" stroke="white" stroke-width="3"/>
+          <text x="16" y="14" fill="#efffff" font-size="15">${names[channels[i]]}光 ${v}</text>
+          <text x="282" y="14" fill="${v===target[i]?'#76fcd9':'white'}" font-size="15">目标 ${target[i]}${v===target[i]?' ✓':''}</text>
+        </g>`).join('')
+      const diff=light.findIndex((n,i)=>n!==target[i])
+      msg.textContent = light.some(v=>v>5)?'光太强，超过 5 格就看不出明暗差别了！降低超出的光。':
+        diff<0?'三色都匹配！发射信号吧。':'点加减来混合光线，让三色都达到白线刻度。灯光叠加会变亮。'
+      return diff<0?'':names[channels[diff]]+'光'+(light[diff]>target[diff]?'多了 ':'还差 ')+Math.abs(target[diff]-light[diff])+' 格，看看哪盏灯能改变它。'
+    }
+    root.onclick=e=>{
+      const b=e.target.closest('button')
+      if(!b)return
+      if(b.hasAttribute('data-lamp')){
+        values[+b.dataset.lamp]+=b.hasAttribute('data-plus')?1:-1
+        ctx.sound(draw()?'tap':'good')
+      }else if(b.dataset.dl==='hint'){
+        ctx.hinted(); msg.textContent=hint
+      }else if(b.dataset.dl==='reset'){
+        values.fill(0); draw()
+      }else{
+        const error=draw()
+        if(error){
+          mistakes++; ctx.fail(error); ctx.sound('bad')
+          msg.textContent=error+(mistakes>1?' '+hint:'')
+        }else ctx.win(Math.max(1,3-mistakes),'红、绿、蓝三色光按不同亮度叠加，就能配出不同的光色。')
+      }
+    }
+    draw()
+    return ()=>{root.onclick=null}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  const levels=[
+    ['木桥起步',[2,2,2],3,'三段路，每段放一根木梁就够啦。'],
+    ['吊运大钟',[2,4,2],5,'中段最吃力，给它一根钢梁，左右铺木梁。'],
+    ['浪花峡谷',[4,5,3],7,'前两段都用木梁加三角架，它们会互相帮助。'],
+    ['穿越河口',[3,6,4,3],10,'试试在第 1、3 段都装木梁加架，让第 2 段的钢梁多承重 2 点。'],
+    ['灯塔重载',[5,7,5,5],14,'给第 2 段钢梁加架，第 3 段木梁加架。两端用钢梁试试。']
+  ]
+  const names=['空','木梁','钢梁','木梁加架','钢梁加架'],cost=[0,1,3,3,5],power=[0,2,4,4,6]
+  Games.bridge={count:levels.length,mount(root,ctx){
+    const [title,needs,budget,hint]=levels[ctx.level],n=needs.length,bays=Array(n).fill(0),width=448/n
+    let tool=1,failed=0,frame=0,busy=false
+    const paid=()=>bays.reduce((s,t)=>s+cost[t],0)
+    const support=i=>power[bays[i]]+(bays[i-1]>2)+(bays[i+1]>2)
+    root.innerHTML=`<style>
+      .db{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:center}
+      .db h2{margin:0 0 8px;display:flex;justify-content:space-between;font-size:clamp(18px,2vw,23px)}
+      .db svg{width:100%;display:block;background:#90e5fb;border:3px solid #184864;border-radius:20px}
+      .db-tools{border:2px solid #194960;background:#fffbe6;border-radius:20px;box-shadow:0 5px #388b974d;padding:12px}
+      .db-row{display:flex;gap:6px;margin-top:9px}
+      .db-choose{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+      .db button{flex:1;min-width:0;font-size:16px;padding:7px 2px;min-height:43px}
+      .db button span{display:block;font-size:14px;font-weight:normal}
+      .db button[aria-pressed=true]{background:#134d6d;color:white}
+      .db button[data-ready=true]{background:#a8efc7}
+      .db p{margin:9px 0;font-size:15px;line-height:1.5}
+      .db-msg{padding:8px;border-radius:12px;background:#d6f3eb;line-height:1.5}
+      .db svg [data-bay]{cursor:pointer}
+      @media(max-width:810px){.db{grid-template-columns:1fr;gap:10px;max-width:560px;margin:auto}.db-tools{padding:9px}.db p{margin:6px 0;font-size:14px}.db-msg{font-size:15px}.db button{padding:4px 1px}}
+    </style><section class="db"><div><h2>${title}<span></span></h2>
+      <svg viewBox="0 0 620 265" aria-label="峡谷和试车桥面">
+        <defs><linearGradient id="db-sky" x2="0" y2="100%"><stop stop-color="#8ae3fe"/><stop offset="1" stop-color="#ffeba6"/></linearGradient></defs>
+        <rect width="620" height="265" fill="url(#db-sky)"/><circle cx="492" cy="52" r="35" fill="#ffffc1"/>
+        <path d="M0 85L109 22L220 154L346 39L400 76L491 104L620 21V211H0" fill="#6ab9ae"/>
+        <path d="M0 107Q100 61 200 154T419 125T620 83V226H0" fill="#399fa2"/>
+        <path d="M0 205Q65 183 153 207T327 206T494 205L620 200V265H0Z" fill="#39c3d9"/>
+        <path d="M117 233h51m29-14h42m71 26h72m50-17h63" stroke="white" opacity=".76" stroke-linecap="round" stroke-width="5"/>
+        <path d="M0 113H86L72 158L84 208L38 265H0M620 113H534L550 180L526 227L568 265H620" fill="#b97448" stroke="#723e29" stroke-width="4"/>
+        <path d="M0 115H84M536 115H620" stroke-width="12" stroke="#73bb51"/>
+        <g class="db-spans"></g>
+        <g class="db-truck" transform="translate(40 109)" stroke="#173955" stroke-width="4" stroke-linejoin="round">
+          <rect x="-34" y="-43" width="44" height="34" fill="#ffd044" rx="5"/>
+          <path d="M10-10v-25h15l11 13v12Z" fill="#f87944"/>
+          <path d="M15-31h8l6 8H15Z" fill="#ccffff" stroke-width="1"/>
+          <path d="M-22-25h19m-10-10v20" stroke="#fb8338" stroke-width="7"/>
+          <circle cx="-22" cy="-7" r="8" fill="#eef3eb"/><circle cx="22" cy="-7" r="8" fill="#eef3eb"/>
+        </g>
+      </svg>
+      <div class="db-row db-targets"></div>
+      <p>每段的承重都要达到需求。再点同种材料可拆除，换料自动退钱。</p>
+      </div><div class="db-tools">
+        <div class="db-choose">${names.slice(1).map((m,i)=>`<button data-tool="${i+1}">${m}<span>花 ${cost[i+1]} 币 · 承重 ${power[i+1]}</span></button>`).join('')}</div>
+        <p>游戏模型中，三角架能分摊压力，让相邻的每段再多承重 1 点。</p>
+        <div class="db-msg" role="status"></div>
+        <div class="db-row"><button data-db="hint">提示</button><button data-db="clear">拆除全部</button><button class="primary" data-db="go">试车</button></div>
+      </div></section>`
+    const $=s=>root.querySelector(s),msg=$('.db-msg'),truck=$('.db-truck')
+    function draw(){
+      $('h2 span').textContent=`剩 ${budget-paid()}／${budget} 币`
+      root.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tool===tool))
+      $('.db-targets').innerHTML=bays.map((t,i)=>`<button data-bay="${i}" data-ready="${!!t&&support(i)>=needs[i]}">${names[t]}<span>${t?support(i):0}／${needs[i]} 点</span></button>`).join('')
+      $('.db-spans').innerHTML=bays.map((t,i)=>{
+        const col=t%2?'#f6af5d':'#d3e0ee'
+        return `<g transform="translate(${86+i*width} 0)" data-bay="${i}">
+          <rect width="${width}" height="202" fill="transparent"/>
+          ${i>0?'<path d="M-7 120h14l5 92h-24Z" fill="#42718a" stroke="#144667" stroke-width="4"/>':''}
+          ${t>2?`<path d="M4 118L${width/2} 181L${width-4} 118" fill="none" stroke="#164663" stroke-width="16" stroke-linejoin="round"/><path d="M4 118L${width/2} 181L${width-4} 118" fill="none" stroke="${col}" stroke-width="8" stroke-linejoin="round"/>`:''}
+          <rect x="2" y="109" width="${width-4}" height="18" fill="${t?col:'#ffffff66'}" stroke="#173f59" stroke-dasharray="${t?'none':'6 5'}" stroke-width="4" rx="4"/>
+          <rect x="10" y="19" width="${width-20}" height="36" rx="17" fill="${t&&support(i)>=needs[i]?'#98edb9':'#fff7d4'}"/>
+          <text x="${width/2}" y="45" font-size="23" font-weight="bold" text-anchor="middle" fill="#143c54">需 ${needs[i]} 点</text></g>`
+      }).join('')
+      msg.textContent=bays.every((t,i)=>t&&support(i)>=needs[i])?'全线变绿！可以试车啦。':'先选材料，再点桥段铺设。让下方每段都变绿，送车过桥！'
+    }
+    function drive(){
+      const index=bays.findIndex((t,i)=>!t||support(i)<needs[i])
+      const end=index<0?580:70+index*width,start=performance.now()
+      busy=true;ctx.sound('tap')
+      root.querySelectorAll('button').forEach(b=>b.disabled=true)
+      msg.textContent='车辆出发，正在检查承重……'
+      function move(now){
+        const pos=Math.min(end,40+Math.max(0,now-start)*.34)
+        truck.setAttribute('transform',`translate(${pos} ${108+Math.sin(pos/7)*1.5})`)
+        if(pos<end){frame=requestAnimationFrame(move);return}
+        frame=0
+        if(index<0){ctx.win(Math.max(1,3-failed),`运输车安全到达！全桥花了 ${paid()} 币，三角架能帮助相邻的桥段。`);return}
+        busy=false;failed++
+        const err=`第 ${index+1} 段`+(bays[index]?`还差 ${needs[index]-support(index)} 点承重，可以换梁或给邻段加架。`:'缺少桥面，先给这里铺梁。')
+        ctx.fail(err);ctx.sound('bad');msg.textContent=err+(failed>1?' '+hint:'')
+        root.querySelectorAll('button').forEach(b=>b.disabled=false)
+      }
+      frame=requestAnimationFrame(move)
+    }
+    root.onclick=e=>{
+      const b=e.target.closest('[data-bay],button')
+      if(!b||busy)return
+      if(b.hasAttribute('data-tool'))tool=+b.dataset.tool
+      else if(b.hasAttribute('data-bay')){
+        const i=+b.dataset.bay,t=bays[i]===tool?0:tool
+        if(paid()-cost[bays[i]]+cost[t]>budget){
+          msg.textContent='钱不够啦！先换掉别处的贵材料，或点同一段拆除退款。';ctx.sound('bad');return
+        }
+        bays[i]=t
+      }else if(b.dataset.db==='clear')bays.fill(0)
+      else if(b.dataset.db==='hint'){ctx.hinted();msg.textContent=hint;return}
+      else{drive();return}
+      truck.setAttribute('transform','translate(40 109)')
+      draw();ctx.sound('tap')
+    }
+    draw()
+    return ()=>{cancelAnimationFrame(frame);root.onclick=null}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  // 地面等高，重力加速度取 10 米每二次方秒，忽略空气阻力。
+  const levels=[
+    ['第一投',14,2,[], '保持 45°，试试速度 12 米／秒。'],
+    ['钻过云门',22,2,[[10,0,5]], '降低角度，增加速度。试试 30° 和 16 米／秒。'],
+    ['越过礁石',22,2,[[10,7,20]], '同一速度下，30° 和 60° 落点一样，但 60° 飞得高。试试速度 16 米／秒。'],
+    ['飞鱼穿环',30,1.5,[[14,4,7]], '用 35° 低抛，试试速度 18 米／秒。'],
+    ['双重风门',38,1.5,[[10,9,12],[24,11,15]], '需要很大的速度才能飞到 38 米。试试 20 米／秒，角度比 45° 再高 10°。']
+  ]
+  const x=d=>27+14*d, y=h=>293-14*h
+  // 缺口和目标区均包含边界，只抵消三角函数计算的浮点误差。
+  const inside=(value,lo,hi)=>value>=lo-1e-9 && value<=hi+1e-9
+  Games.physics={count:levels.length,mount(root,ctx){
+    const [title,goal,radius,gates,hint]=levels[ctx.level]
+    let angle=45,speed=10,free=false,frame=0,miss=0
+    root.innerHTML=`<style>
+      .dp{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.65fr 1fr;gap:12px;align-items:center}
+      .dp svg{display:block;width:100%;background:#afeffa;border:3px solid #184966;border-radius:20px}
+      .dp h2{font-size:clamp(17px,2vw,22px);margin:0 0 8px}
+      .dp-panel{background:#fffae9;border:2px solid #184966;border-radius:18px;box-shadow:0 5px #388b974d;padding:12px}
+      .dp-line,.dp-actions{display:flex;align-items:center;gap:8px}
+      .dp-line{font-weight:bold;margin-bottom:8px;flex-wrap:wrap}
+      .dp input{width:100%;margin:0;height:36px;accent-color:#097c86;flex:1;min-width:70px}
+      .dp button{min-height:44px;min-width:44px;padding:6px 9px}
+      .dp output{margin-left:auto}
+      .dp-actions button{flex:1 0 auto}
+      .dp-msg{line-height:1.5;min-height:68px;border-radius:10px;background:#cef1ea;padding:9px;margin:0 0 10px}
+      .dp p{font-size:14px;line-height:1.6;margin:5px 0 0}
+      @media(max-width:800px){.dp{grid-template-columns:1fr;max-width:560px;gap:8px}.dp-msg{min-height:auto;font-size:15px}.dp-panel{padding:10px}.dp-line{margin-bottom:6px}.dp button{padding:6px}}
+    </style><section class="dp"><div><h2></h2>
+      <svg viewBox="0 0 620 344" aria-label="小球投递场，横轴表示距离，橙色是目标区">
+        <defs>
+          <linearGradient id="dp-sky" x2="0" y2="100%"><stop stop-color="#55cae5"/><stop offset="1" stop-color="#fff3cb"/></linearGradient>
+          <pattern id="dp-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><rect width="12" height="12" fill="#395a7e"/><rect width="6" height="12" fill="#607c9f"/></pattern>
+        </defs>
+        <rect width="620" height="310" fill="url(#dp-sky)"/>
+        <circle cx="523" cy="65" r="42" fill="#fff991"/>
+        <path d="M20 70q-10-28 35-23q18-39 57-4q48-1 40 27ZM320 128q-6-17 20-19q22-40 49 0q35-3 36 19Z" fill="#fff" opacity=".78"/>
+        <path d="M0 255Q80 161 165 240T345 250T518 204L620 256V304H0" fill="#61b7ad"/>
+        <path d="M0 261L121 275L183 233L255 254L331 214L383 263L544 229L620 240V302H0" fill="#6ec784"/>
+        <path d="M0 294H620V345H0" fill="#136d88"/><path d="M0 293H620" stroke="#c5ffff" stroke-width="5"/>
+        ${Array.from({length:9},(_,i)=>`<path d="M${x(i*5)} 13V300" stroke="white" stroke-width="2" stroke-dasharray="5 9" opacity=".55"/><text x="${x(i*5)}" y="327" font-weight="bold" font-size="23" text-anchor="middle" fill="white">${i*5}</text>`).join('')}
+        <g class="dp-gates"></g><g fill="none" stroke-linecap="round"><path class="dp-last" stroke="#fff" stroke-dasharray="3 10" stroke-width="5"/><path class="dp-preview" stroke="#1a5e7c" stroke-dasharray="1 9" stroke-width="5"/></g>
+        <g transform="translate(27 293)">
+          <path class="dp-tube" d="M0 0H40V-12H0Z" fill="#5795b5" stroke="#143d55" stroke-width="4"/>
+          <circle r="14" fill="#ffc638" stroke="#183b54" stroke-width="5"/>
+        </g>
+        <g class="dp-ball"><circle r="10" fill="#fc6f27" stroke="#773514" stroke-width="4"/><circle cx="-3" cy="-3" r="3" fill="#fff"/></g>
+      </svg><p class="dp-note"></p></div>
+      <div class="dp-panel">${[['角度',20,70,5],['速度',8,20,1]].map(([n,min,max,step],i)=>`
+        <div class="dp-line">${n}<output></output></div><div class="dp-line">
+        <button data-adj="${i}" aria-label="${n}减">−</button><input type="range" min="${min}" max="${max}" step="${step}" aria-label="${n}">
+        <button data-adj="${i}" data-add aria-label="${n}加">＋</button></div>`).join('')}
+        <div class="dp-msg" role="status"></div>
+        <div class="dp-actions"><button data-dp="hint">提示</button><button data-dp="mode">自由玩</button><button data-dp="launch" class="primary">发射</button></div>
+      </div></section>`
+    const $=s=>root.querySelector(s),msg=$('.dp-msg'),sliders=[...root.querySelectorAll('input')],outputs=root.querySelectorAll('output')
+    function flight(){
+      const a=angle*Math.PI/180,vx=speed*Math.cos(a),vy=speed*Math.sin(a)
+      const height=d=>Math.max(0,vy*d/vx-5*(d/vx)**2)
+      let distance=vx*vy/5,collision=''
+      if(!free) for(const [d,lo,hi] of gates){
+        if(distance<=d)break
+        const h=height(d)
+        if(!inside(h,lo,hi)){
+          distance=d
+          collision=`飞到 ${d} 米处时高 ${h.toFixed(2)} 米，${h<lo?'撞到下挡板，试着抬高':'撞到上挡板，试着降低'}角度。`
+          break
+        }
+      }
+      const path=d=>`M27 293Q${x(d/2)} ${y(vy*d/(2*vx))} ${x(d)} ${y(height(d))}`
+      return {height,distance,collision,path}
+    }
+    function preview(){
+      angle=+sliders[0].value; speed=+sliders[1].value
+      outputs[0].value=angle+'°'; outputs[1].value=speed+' 米／秒'
+      const f=flight()
+      $('.dp-preview').setAttribute('d',f.path(f.distance*(free?1:.38)))
+      $('.dp-tube').setAttribute('transform','rotate('+(-angle)+')')
+      $('.dp-ball').setAttribute('transform','translate(27 293)')
+      root.querySelectorAll('[data-adj]').forEach(b=>{
+        const s=sliders[b.dataset.adj]
+        b.disabled=s.value===(b.hasAttribute('data-add')?s.max:s.min)
+      })
+    }
+    function scene(){
+      $('h2').textContent=free?'自由试投 · 看完整轨迹':title+' · 落在 '+(goal-radius)+'～'+(goal+radius)+' 米'
+      $('.dp-note').textContent=(free?'自由模式不计成绩。':gates.map(([d,lo,hi])=>`在 ${d} 米处穿过 ${lo}～${hi} 米高的缺口。`).join(''))+'刻度单位为米。按球心判断，忽略空气阻力。'
+      $('.dp-gates').innerHTML=free?'':`<rect x="${x(goal-radius)}" y="285" width="${28*radius}" height="16" fill="#ffb321" stroke="#913f13" stroke-width="3" rx="8"/>
+        <path d="M${x(goal)} 284v-44h27l-8 11 8 11h-27" fill="#ff6544" stroke="#773514" stroke-width="3"/>`+gates.map(([d,lo,hi])=>`
+        <g transform="translate(${x(d)-8} 0)" fill="url(#dp-hatch)" stroke="#203955" stroke-width="3">
+          ${lo?`<rect y="${y(lo)}" width="16" height="${lo*14}" rx="5"/>`:''}
+          ${hi<20?`<rect width="16" height="${y(hi)}" rx="5"/>`:''}
+        </g>`).join('')
+      $('.dp-last').setAttribute('d','')
+      $('[data-dp=mode]').textContent=free?'回挑战':'自由玩'
+      msg.textContent=free?'试试不同角度，哪次飞得最远？':'调角度和速度，把球投进橙色区。白色虚线会留下上次的路线。'
+      preview()
+    }
+    function launch(){
+      const f=flight(),start=performance.now()
+      root.querySelectorAll('button,input').forEach(b=>b.disabled=true)
+      $('.dp-preview').setAttribute('d','')
+      ctx.sound('tap')
+      function step(now){
+        const u=Math.max(0,Math.min(1,(now-start)/920)),d=f.distance*u
+        $('.dp-ball').setAttribute('transform',`translate(${x(d)} ${y(f.height(d))})`)
+        $('.dp-last').setAttribute('d',f.path(d))
+        if(u<1){frame=requestAnimationFrame(step);return}
+        frame=0
+        root.querySelectorAll('button,input').forEach(b=>b.disabled=false)
+        preview()
+        $('.dp-ball').setAttribute('transform',`translate(${x(d)} ${y(f.height(d))})`)
+        const reading=`本次 ${angle}°，速度 ${speed} 米／秒，落点 ${d.toFixed(2)} 米。`
+        if(free){msg.textContent=reading;ctx.sound('good')}
+        else if(!f.collision && inside(d,goal-radius,goal+radius)){
+          ctx.win(Math.max(1,3-Math.floor(miss/3)),reading+'球已送达！')
+        }else{
+          miss++
+          const adjust=angle===45?'加快速度':speed===20?'让角度靠近 45°':'加速或让角度靠近 45°'
+          const note=f.collision||reading+(d<goal?`还没到目标，试着${adjust}。`:'飞过头了，试着减速。')
+          msg.textContent=note+(miss>=2?' '+hint:'')
+          ctx.sound('bad'); ctx.fail(note)
+        }
+      }
+      frame=requestAnimationFrame(step)
+    }
+    sliders[0].value=angle;sliders[1].value=speed
+    root.oninput=preview
+    root.onclick=e=>{
+      const b=e.target.closest('button')
+      if(!b||frame)return
+      if(b.hasAttribute('data-adj')){
+        const s=sliders[b.dataset.adj]
+        b.hasAttribute('data-add')?s.stepUp():s.stepDown()
+        preview()
+      }else if(b.dataset.dp==='hint'){
+        if(!free)ctx.hinted()
+        msg.textContent=free?'保持速度不变，试试两个加起来等于 90° 的角度。它们会落在同一个地方。':hint
+      }else if(b.dataset.dp==='mode'){free=!free;scene()}
+      else launch()
+    }
+    scene()
+    return ()=>{cancelAnimationFrame(frame);root.onclick=root.oninput=null}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  const stages=['空地','帐篷','木屋','信号塔']
+  const levels=[
+    ['初到沙滩','晴雨',1,1,1,0,0,'今天先取水和采木，明天捕鱼搭帐篷。'],
+    ['漫长夏日','雨晴晴',1,1,1,1,1,'利用雨天多取水，晴天捕鱼更划算。'],
+    ['森林营地','阴晴雨晴',2,1,2,1,1,'阴天一次采 3 根木头，晴天再采 2 根就够建木屋。雨天记得取水。'],
+    ['船队补给','雨雨晴阴晴',1,1,2,3,2,'前两天用三次行动取水，再捕一次鱼。晴天专心捕鱼，阴天多采木。'],
+    ['点亮信号','晴雨阴阴雨晴',1,1,3,2,2,'先捕鱼取水，雨天再取两次水。两个阴天共采 3 次木、捕 1 次鱼，剩下 4 步用来建造和补鱼。']
+  ]
+  // 每种天气的取水、捕鱼、采木产量与夜间耗水。
+  const yields={晴:[2,3,2,2],阴:[3,2,3,1],雨:[4,1,1,1]}
+  Games.survival={count:levels.length,mount(root,ctx){
+    const [title,weather,water,fish,goal,resW,resF,hint]=levels[ctx.level]
+    const history=[]
+    let state={day:0,ap:2,w:water,f:fish,m:0,c:0},errors=0,finished=false
+    root.innerHTML=`<style>
+      .ds{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:14px}
+      .ds h2{font-size:clamp(18px,2vw,23px);margin:0 0 6px}
+      .ds p{margin:4px 0 8px;font-size:15px;line-height:1.5}
+      .ds svg{display:block;border:3px solid #14415c;border-radius:18px;width:100%}
+      .ds-days,.ds-stock,.ds-actions{display:flex;gap:6px;margin-top:8px;text-align:center}
+      .ds-days span,.ds-stock b{background:#fffcdf;padding:6px 0;border-radius:12px;flex:1}
+      .ds-days span{font-size:14px;white-space:nowrap;border:2px solid #2e7b8d}
+      .ds-days .ds-active{background:#ffcf56;font-weight:bold;border-color:#71440c}
+      .ds-days .ds-past{opacity:.65}
+      .ds-panel{background:#fffbeb;padding:13px;border:2px solid #154960;border-radius:18px;box-shadow:0 4px #388b974d}
+      .ds h3{margin:0;font-size:17px}
+      .ds-stock{margin:7px 0}
+      .ds-stock b{background:#d0efff;font-size:18px}
+      .ds-stock b:nth-child(2){background:#dbf5cd}.ds-stock b:last-child{background:#ffe4bb}
+      .ds-act{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:7px 0 11px}
+      .ds button{flex:1;min-height:42px;padding:7px 2px}
+      .ds button small{display:block;font-weight:normal;font-size:14px}
+      .ds-msg{background:#d5f3eb;border-radius:12px;padding:9px;line-height:1.5;min-height:65px}
+      @media(max-width:810px){.ds{grid-template-columns:1fr;max-width:520px;margin:auto;gap:8px}.ds-days{gap:4px}.ds-days span{font-size:13px;padding:4px 0}.ds-panel{padding:9px}.ds-msg{min-height:auto;font-size:15px}.ds p{margin:3px 0 6px}.ds button{padding:4px 0}}
+    </style><section class="ds">
+      <div><h2>${title} · 坚持 ${weather.length} 天</h2>
+        <p>每天行动 2 次，建好${stages[goal]}并撑过最后一晚。${resW?'过夜后至少还要留 '+resW+' 份水和 '+resF+' 条鱼。':''}</p>
+        <div class="ds-view"></div><div class="ds-days"></div>
+      </div>
+      <div class="ds-panel"><h3></h3><div class="ds-stock"></div>
+        <div class="ds-act"></div>
+        <div class="ds-msg" role="status"></div>
+        <div class="ds-actions"><button data-ds="hint">提示</button><button data-ds="undo">撤销</button><button data-ds="night" class="primary">过夜</button></div>
+      </div></section>`
+    const $=s=>root.querySelector(s),msg=$('.ds-msg')
+    const forecast=()=>yields[weather[state.day]]
+    function draw(note){
+      const {day,ap,w,f,m,c}=state,t=weather[day],[water,fish,wood,use]=forecast()
+      $('.ds-view').innerHTML=`<svg viewBox="0 0 520 246" role="img" aria-label="第 ${day+1} 天，${t}，营地有${stages[c]}">
+        <defs>
+          <g id="ds-tree" stroke="#19574e" stroke-width="4" stroke-linejoin="round">
+            <path d="M0 0Q15-46 5-100L18-99Q29-58 20 0Z" fill="#c88047"/>
+            <path d="M11-95Q-36-137-61-85Q-27-97-3-88Q-42-89-40-49Q-25-73 9-82Q54-39 57-47Q51-83 27-88Q56-99 81-79Q79-113 29-104Q13-142-14-127Z" fill="#5fc956"/>
+            <circle cx="9" cy="-88" r="10" fill="#93542b"/><circle cx="24" cy="-84" r="9" fill="#b16f35"/>
+          </g>
+        </defs>
+        <rect width="520" height="246" fill="${t==='晴'?'#9feafe':t==='雨'?'#75a5c1':'#b8d5df'}"/>
+        ${t==='晴'?'<circle cx="410" cy="49" r="32" fill="#fff79b"/>':''}
+        <path d="M66 53Q56 31 89 29Q109 0 133 33Q172 28 165 53ZM290 74q-8-26 24-22q10-31 44-8q36-1 34 30Z" fill="white" opacity=".82"/>
+        <path d="M0 121L70 83L110 102L150 89L225 130L368 98L461 110L520 69V199H0" fill="#5bb6a2"/>
+        <rect y="125" width="520" height="121" fill="#25b8d0"/>
+        <path d="M5 142h35m434 6h40M6 213h58m350 12h58M122 232h42m79-2h47" stroke="#ccffff" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="262" cy="181" rx="231" ry="45" fill="#99edee"/><ellipse cx="262" cy="172" rx="222" ry="45" fill="#f7cf86" stroke="#b8874e" stroke-width="4"/>
+        <ellipse cx="257" cy="160" rx="192" ry="34" fill="#91cd5d"/>
+        <use href="#ds-tree" transform="translate(105 168)"/><use href="#ds-tree" transform="translate(402 173) scale(.78)"/>
+        <ellipse cx="255" cy="175" rx="90" ry="12" fill="#6a7e3c" opacity=".6"/>
+        <g stroke="#724629" stroke-width="4" stroke-linejoin="round">
+          ${c===0?'<path d="M201 166L228 138H299L333 166Z" fill="#fff5cf" stroke-dasharray="7 5"/>':
+            c===1?'<path d="M185 173L241 90H296L346 173Z" fill="#ffac3d"/><path d="M185 173L241 90L292 173Z" fill="#ffdd7c"/><path d="M211 173L239 119L267 173Z" fill="#563732"/>':
+            `<rect x="194" y="113" width="133" height="62" fill="#e9a65f"/><path d="M194 135H327M194 156H327"/><rect x="214" y="130" width="28" height="45" fill="#814424"/><rect x="268" y="130" width="39" height="28" fill="#8be6ee"/><path d="M178 117L211 74H312L344 117Z" fill="#ed6547"/>${c===3?'<path d="M254 74V17H303L289 34L303 49H254" fill="#ffda47"/><path d="M235 73L253 20L273 73Z" fill="#fff2c8"/>':''}`}
+        </g>
+        ${t==='雨'?Array.from({length:40},(_,i)=>`<path d="M${i*67%520} ${i*41%215}l-6 15" stroke="#e0f7ff" stroke-width="3"/>`).join(''):''}
+        <rect x="9" y="9" width="105" height="34" rx="14" fill="#124661"/><text x="62" y="33" font-size="21" fill="white" text-anchor="middle">${stages[c]}</text>
+      </svg>`
+      $('.ds-days').innerHTML=[...weather].map((t,i)=>`<span class="${i<day?'ds-past':i===day?'ds-active':''}">${i+1} 日${t}</span>`).join('')
+      $('h3').textContent=`余 ${ap} 步 · 今晚用 ${use} 份水、1 条鱼`
+      $('.ds-stock').innerHTML=`<b>水 ${w}</b><b>鱼 ${f}</b><b>木 ${m}</b>`
+      $('.ds-act').innerHTML=[['取水','水 ＋'+water],['捕鱼','鱼 ＋'+fish],['采木','木 ＋'+wood],
+        c===goal?['建设完成','已达目标']:['建'+stages[c+1],'用 '+(c+2)+' 根木头']].map(([s,d],i)=>`
+          <button data-do="${i}" ${!ap||(i===3&&c===goal)?'disabled':''}>${s}<small>${d}</small></button>`).join('')
+      $('[data-ds=undo]').disabled=!history.length
+      $('[data-ds=night]').disabled=!!ap
+      msg.textContent=note||(!ap?'点过夜扣除补给，或撤销一步重新安排。':'雨天取水多，晴天鱼多，阴天木多。搭帐篷用 2 根木头，建木屋再用 3 根，加信号塔再用 4 根。')
+    }
+    function night(){
+      const {day,w,f,c}=state,last=day===weather.length-1,W=w-forecast()[3],F=f-1
+      let err=''
+      if(W<0||F<0)err='今晚还缺 '+[W<0&&-W+' 份水',F<0&&-F+' 条鱼'].filter(Boolean).join('、')+'。'
+      else if(last){
+        if(c<goal)err='营地还缺'+stages[goal]+'。'
+        else if(W<resW||F<resF)err=`过夜后只剩 ${W} 份水、${F} 条鱼，补给还不够。`
+        else{
+          finished=true
+          ctx.win(Math.max(1,3-errors),`${stages[c]}${c===3?'发出了信号':'建好了'}！营地坚持了 ${weather.length} 天，还剩 ${W} 份水、${F} 条鱼。`)
+          return
+        }
+      }
+      if(err){
+        errors++;ctx.fail(err);ctx.sound('bad')
+        msg.textContent=err+'撤销能回到前几天。'+(errors>=2?hint:'')
+        $('[data-ds=night]').disabled=true
+      }else{
+        history.push(state);state={...state,w:W,f:F,day:day+1,ap:2}
+        draw('天亮了！昨天消耗了 '+(w-W)+' 份水、1 条鱼。看看天气，安排今天的行动。');ctx.sound('good')
+      }
+    }
+    root.onclick=e=>{
+      const b=e.target.closest('button')
+      if(!b||finished||b.disabled)return
+      if(b.dataset.ds==='hint'){ctx.hinted();msg.textContent=hint;return}
+      if(b.dataset.ds==='undo'){state=history.pop();draw();ctx.sound('tap');return}
+      if(b.dataset.ds==='night'){night();return}
+      const i=+b.dataset.do
+      if(i===3&&state.m<state.c+2){msg.textContent='还差 '+(state.c+2-state.m)+' 根木头。先去采木吧。';ctx.sound('bad');return}
+      history.push(state);state={...state,ap:state.ap-1}
+      if(i<3)state[['w','f','m'][i]]+=forecast()[i]
+      else{state.m-=state.c+2;state.c++}
+      draw(i===3?'建成了'+stages[state.c]+'！'+(!state.ap?'现在可以过夜了。':''):null)
+      ctx.sound(i===3?'good':'tap')
+    }
+    draw()
+    return ()=>{root.onclick=null}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  const ports = [
+    ['纽约','美国','自由女神像','北美洲',52,149,'<path fill="#4baf93" d="M-15 13L-6-9l-10-12 6-6 8 11 10 2 6 29Z"/><circle cy="-16" r="7" fill="#94dfac"/><path fill="#ffc134" d="M-17-22q-6-8 1-13l4 11Z"/>'],
+    ['伦敦','英国','伦敦塔桥','欧洲',164,53,'<path fill="#ffcb83" d="M-21 12v-29l5-9 6 9v29ZM10 12v-29l6-9 5 9v29Z"/><path fill="#5ecae4" d="M-10-14H10v6H-10ZM-30 10h60V4h-60Z"/>'],
+    ['巴黎','法国','埃菲尔铁塔','欧洲',185,199,'<path fill="#e39860" d="M-24 13Q-5-3-3-29H3Q5-3 24 13H10Q0-2-10 13Z"/><path d="M-13-6H13M-7-18H7M0-34v5"/>'],
+    ['吉萨','埃及','吉萨金字塔','非洲',256,319,'<path fill="#ffd055" d="M-31 12L-4-25 25 12Z"/><path fill="#dc8238" d="M-4-25L25 12H3Z"/><path fill="#ffe288" d="M9 12L23-7 33 12Z"/>'],
+    ['阿格拉','印度','泰姬陵','亚洲',345,177,'<path fill="white" d="M-25 12v-28h5V6h6v-14Q-20-18 0-30 20-18 14-8V6h6v-22h5v28Z"/><path fill="#db8362" d="M-5 12V2Q0-7 5 2V12Z"/>'],
+    ['北京','中国','故宫','亚洲',463,62,'<path fill="#e7673b" d="M-19-9h38v21h-38Z"/><path fill="#ffbe35" d="M-30-6L-12-20H12L30-6ZM-22-21L-9-30H9L22-21Z"/><path d="M-11 0V9M0 0V9M11 0V9"/>'],
+    ['悉尼','澳大利亚','悉尼歌剧院','大洋洲',485,317,'<path fill="white" d="M-21 7L-31-18Q-7-16-4 7L-13-28Q13-25 13 7Q15-14 30-13L24 7Z"/><path fill="#fa965e" d="M-29 7h59v6h-59Z"/>']
+  ]
+  const legs = [[0,1,4],[0,2,5],[1,2,2],[1,5,7],[2,4,4],[2,3,3],[3,4,3],[4,5,3],[4,6,4],[5,6,6],[3,6,8]]
+  const routes = ports.map((_,i)=>legs.filter(([a,b])=>i===a||i===b).map(([a,b,n])=>[a===i?b:a,n]))
+  // 出发地、目的地、途中要收集的地标、额外燃料。
+  const levels = [[0,2,[1],3],[1,4,[3],3],[5,0,[4,2],2],[3,6,[1,5,4],2],[0,0,[3,5,6,1],1]]
+  function plan(start,end,targets) {
+    const queue = [[start,0,0,[]]], seen = new Set()
+    while (queue.length) {
+      queue.sort((a,b)=>b[2]-a[2])
+      const [pos,bits,n,path] = queue.pop(), key = pos+'-'+bits
+      if (seen.has(key)) continue
+      seen.add(key)
+      if (pos===end && bits===(1<<targets.length)-1) return {n,path}
+      for (const [to,c] of routes[pos]) {
+        const i = targets.indexOf(to)
+        queue.push([to,i<0?bits:bits|(1<<i),n+c,[...path,to]])
+      }
+    }
+  }
+  Games.travel = {count:levels.length,mount(root,ctx) {
+    const [start,end,targets,extra] = levels[ctx.level]
+    const best = plan(start,end,targets).n, budget = best+extra
+    const log = [[start,0]], name = i=>ports[i][0]
+    let inspect = start, message = '', won = false
+    root.innerHTML = `<style>
+      .tr-stage{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:center}
+      .tr-map,.tr-book{border:3px solid #184760;border-radius:22px;box-shadow:0 5px #347c8a55;overflow:hidden}
+      .tr-map{background:#83e1ed;text-align:center;line-height:1.6}
+      .tr-map svg{width:100%;display:block}
+      .tr-map [data-port]{cursor:pointer;touch-action:manipulation}
+      .tr-map [data-port]:hover circle,.tr-map [data-port]:focus circle{stroke:#fa6233;stroke-width:6}
+      .tr-book{padding:15px;background:#fffbee;display:grid;gap:10px}
+      .tr-chips,.tr-keys{display:flex;gap:6px;flex-wrap:wrap}
+      .tr-keys button{flex:auto;padding:8px 5px;min-height:42px}
+      .tr-chips span{padding:4px 7px;background:#ffe5ae;border-radius:8px;font-size:14px;font-weight:bold}
+      .tr-chips span.tr-yes{background:#a2e7c5}
+      .tr-card{background:white;border:2px dashed #7fbbbf;padding:9px;border-radius:10px;line-height:1.6;font-size:15px}
+      .tr-tip{line-height:1.55;font-size:14px;min-height:3.1em;color:#6b3812}
+      .tr-tags{display:flex;justify-content:space-between;gap:6px;align-items:center}
+      .tr-tags b{background:#123f55;color:#fff;white-space:nowrap;padding:6px 9px;border-radius:20px}
+      @media(max-width:790px){.tr-stage{grid-template-columns:1fr;gap:10px}.tr-map{max-width:490px;width:100%;margin:auto}.tr-book{gap:8px;padding:10px}.tr-map small{font-size:12px}.tr-card{padding:5px}}
+      </style><div class="tr-stage"><div class="tr-map"></div><div class="tr-book"></div></div>`
+    function render() {
+      const [here,spent] = log.at(-1), fuel = budget-spent
+      const visited = id=>log.some(([i])=>i===id), missing = targets.filter(i=>!visited(i))
+      const cost = routes[here].find(([i])=>i===inspect)?.[1]
+      const [city,country,landmark,continent] = ports[inspect]
+      const [x,y] = ports[here].slice(4)
+      const stranded = plan(here,end,missing).n>fuel
+      root.querySelector('.tr-map').innerHTML = `<svg viewBox="0 0 540 380" stroke="#164960" stroke-width="3" stroke-linejoin="round">
+        <defs><pattern id="tr-waves" width="65" height="45" patternUnits="userSpaceOnUse"><path d="M10 15q8 6 16 0t16 0" fill="none" stroke="#d0f6ff"/></pattern></defs>
+        <rect width="540" height="380" fill="url(#tr-waves)" stroke="none"/>
+        <g fill="#a3e49f" stroke="#52b7a4" stroke-width="6"><path d="M-8 46Q90 21 93 96T77 205L34 230-8 185Z"/><path d="M114 93Q82 29 166 11L397-6Q548 6 515 99L405 127Q385 227 342 221L300 166Q139 276 146 179Z"/><path d="M182 299Q191 240 277 278L306 327L221 410Z"/><path d="M407 353Q435 258 512 281L560 330L502 363Z"/></g>
+        ${legs.map(([a,b,n])=>{
+          const [ax,ay]=ports[a].slice(4), [bx,by]=ports[b].slice(4), active = a===here||b===here
+          return `<path d="M${ax} ${ay}L${bx} ${by}" stroke="${active?'#125f86':'#538d92'}" stroke-dasharray="9 5" stroke-width="${active?6:4}"/>
+          <g transform="translate(${(ax+bx)/2} ${(ay+by)/2})"><circle r="15" fill="${active?'#ffcd5f':'#fffde9'}"/><text text-anchor="middle" y="8" font-size="23" font-weight="bold" fill="#173e58" stroke="none">${n}</text></g>`
+        }).join('')}
+        ${ports.map(([title,,,,px,py,art],i)=>`<g data-port="${i}" role="button" tabindex="0" aria-label="查看${title}" transform="translate(${px} ${py})">
+          <circle r="38" fill="${here===i?'#ffca51':visited(i)?'#98ffd5':'#fff9de'}" stroke="${inspect===i?'#ed5521':'#164960'}" stroke-width="${inspect===i?6:3}"/>${art}
+          <rect x="-38" y="13" width="76" height="29" rx="9" fill="${i===end?'#a23e23':'#14445c'}"/>
+          <text y="35" text-anchor="middle" fill="#fff" stroke="none" font-weight="bold" font-size="22">${title}</text></g>`).join('')}
+        <g transform="translate(${x-26} ${y-24})" pointer-events="none"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2s" repeatCount="indefinite"/><path fill="#fff" d="M-18-2L21-11 4 11-1 4-8 12-7 2Z"/><path fill="#f8864d" d="M-7 2L21-11-1 4Z"/></g></g>
+        </svg><small>航线示意图 · 数字是游戏油耗，纸飞机是你</small>`
+      root.querySelector('.tr-book').innerHTML = `<div class="tr-tags"><strong>收齐地标，再到${name(end)}</strong><b>燃料 ${fuel} / ${budget}</b></div>
+        <div class="tr-chips">${targets.map(i=>`<span class="${visited(i)?'tr-yes':''}">${visited(i)?'✓ ':''}${ports[i][2]}</span>`).join('')}</div>
+        <div class="tr-card"><strong>${continent} · ${country} · ${city}</strong>　${landmark}<br>航迹　${log.map(([i])=>name(i)).join(' → ')}</div>
+        <div class="tr-keys">${routes[here].map(([i,c])=>`<button data-port="${i}" style="background:${i===inspect?'#a2e7dd':'white'}">${name(i)} · ${c}</button>`).join('')}</div>
+        <div class="tr-keys"><button data-tr="undo" ${log.length===1?'disabled':''}>撤回</button><button data-tr="hint">提示</button><button class="primary" data-tr="go" ${cost?'':'disabled'}>${cost?'飞往'+city:'先选邻站'}</button></div>
+        <div class="tr-tip" role="status">${message || (stranded?'剩余燃料不够跑完航线了。撤回一步重选。':inspect===here?'点地图看地标。选相连的城市再起飞，地标先后不限。最省油得三星。':cost?'飞往'+city+' 要用 '+cost+' 格燃料。':'从'+name(here)+'不能直飞这里，找一座中转城市。')}</div>`
+    }
+    root.onclick = e=>{
+      const port = e.target.closest('[data-port]'), action=e.target.closest('[data-tr]')?.dataset.tr
+      if (won || (!port&&!action)) return
+      const [here,spent] = log.at(-1)
+      message=''
+      if (port) inspect=Number(port.dataset.port)
+      if (action==='hint') {
+        ctx.hinted()
+        const missing = targets.filter(i=>!log.some(([p])=>i===p)), route=plan(here,end,missing)
+        message = route.n>budget-spent?'至少还需 '+route.n+' 格，撤回绕路的航段。':'下一站试试'+name(route.path[0])+'。'+(missing.length?name(missing[0])+'有'+ports[missing[0]][2]+'。':'地标已齐，飞到终点。')
+      }
+      if (action==='undo' && log.length>1) {
+        log.pop()
+        inspect=log.at(-1)[0]
+      }
+      if (action==='go') {
+        const cost=routes[here].find(([i])=>i===inspect)?.[1]
+        if (!cost) return
+        if (spent+cost>budget) {
+          message='这段还缺 '+(spent+cost-budget)+' 格燃料，撤回重选。'
+        } else {
+          log.push([inspect,spent+cost])
+          const missing=targets.filter(i=>!log.some(([p])=>i===p))
+          if (inspect===end&&!missing.length) {
+            won=true
+            render()
+            ctx.win(Math.max(1,3-(spent+cost-best)),'飞行用掉 '+(spent+cost)+' 格，最省油的路线只要 '+best+' 格。')
+            return
+          }
+          if (plan(inspect,end,missing).n>budget-spent-cost) message='这条路会耗尽燃料。点撤回，试试别的走法。'
+        }
+        if (message) ctx.fail(message)
+      }
+      ctx.sound(action==='go'?message?'bad':'good':'tap')
+      render()
+    }
+    root.onkeydown=e=>{
+      if (e.target.matches('g[data-port]')&&['Enter',' '].includes(e.key)) {
+        e.preventDefault()
+        e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+      }
+    }
+    render()
+    return ()=>{root.onclick=root.onkeydown=null}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  const kit = [
+    ['water','喝水','<path d="M9 7h30l-4 35H13Z" fill="white"/><path d="M11 19q6 4 12 0t14 0l-3 22H14Z" fill="#6dd9ff"/>'],
+    ['apple','吃苹果','<path d="M24 16C-4 2 4 47 21 42Q24 40 27 42C44 47 52 2 24 16Z" fill="#fd654e"/><path d="M24 16L22 6M24 12Q23 1 37 4Q34 13 24 12" fill="#84d86b"/><path d="M13 22l2-3" stroke="white"/>'],
+    ['ball','玩球','<circle cx="24" cy="24" r="20" fill="#ffbc32"/><path d="M13 8Q14 33 40 36M5 29Q18 13 34 7M20 43Q15 20 44 21" fill="none"/>'],
+    ['nap','睡一觉','<path d="M33 6A20 20 0 1 0 43 32Q19 32 33 6Z" fill="#ffd652"/><path d="M28 12h13L30 24h12" fill="none"/>'],
+    ['fish','吃鱼','<path d="M5 24Q18 4 35 20L44 13V35L35 28Q18 44 5 24Z" fill="#62c9ff"/><path fill="none" d="M21 15q5 9 0 18"/><circle cx="14" cy="22" r="1"/>'],
+    ['bath','洗澡','<path fill="#8ea9ff" d="M3 22h42l-6 16H9ZM13 38l-2 5m24-5 2 5"/><g fill="#d5f8ff"><circle cx="14" cy="16" r="7"/><circle cx="26" cy="11" r="6"/><circle cx="34" cy="18" r="5"/></g>'],
+    ['scarf','戴围巾','<path fill="#fe6844" d="M12 8Q2 15 8 26L5 41l10 2 7-14 13 11 7-9-10-8Q53 6 32 5Z"/><path fill="none" d="M10 25Q24 25 34 17M14 15l17-3M16 29l-4 8"/>'],
+    ['flight','飞一圈','<path fill="#72e1c9" d="M4 35Q1 15 44 4Q43 14 31 19L40 18Q37 27 25 29H33Q27 39 9 37Z"/><path d="M3 42L24 22"/>']
+  ]
+  const levels = [
+    ['早餐来了','I want an apple. Then give me water.',[1,0],'Then 表示接下来。'],
+    ['午后玩伴','Let’s play with the ball. After that, I need a bath and then a nap.',[2,5,3],'After that 表示在那之后。'],
+    ['第一次试飞','Put on my scarf before my flight. After I fly, I need water, then a fish.',[6,7,0,4],'before 表示在……之前。先为飞行做准备。'],
+    ['海边训练','Give me a fish after my bath. Play ball with me twice. Finally, let me take a nap.',[5,4,2,2,3],'after 后面的动作先做，twice 表示两次。'],
+    ['救援队出发','I need water before I eat my apple. Then put on my scarf. Between my two flights, give me a fish. End with a bath.',[0,1,6,7,4,7,5],'between 指两次飞行之间。最后还有一个动作。']
+  ]
+  const icon = i=>`<svg viewBox="0 0 48 48" stroke="#163d57" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true">${kit[i][2]}</svg>`
+  Games.pet = {count:levels.length,mount(root,ctx) {
+    const [title,ask,steps,tip]=levels[ctx.level]
+    const inventory = [0,1,2,3,4,5,6,7].slice(0,[4,6,8,8,8][ctx.level])
+    let count=0,errors=0,timer,reading=false,closed=false
+    const speech=window.speechSynthesis
+    const muted=()=>document.querySelector('[data-si=sound]')?.title==='开启音效'
+    function stopVoice() {
+      if (reading) speech?.cancel()
+      reading=false
+    }
+    function read() {
+      stopVoice()
+      if (muted()) return say('已静音。点右上角打开声音，再听英语。')
+      const voice = speech?.getVoices().find(v=>v.localService&&/^en(-|_|$)/i.test(v.lang))
+      if (!voice || !window.SpeechSynthesisUtterance) return say('设备没有可用的本地英语语音，可以读上面的英文，点提示看词义。')
+      const utterance=new SpeechSynthesisUtterance(ask)
+      utterance.voice=voice
+      utterance.lang=voice.lang
+      utterance.rate=.83
+      reading=true
+      utterance.onerror=e=>{
+        if (!closed && reading && !['interrupted','canceled'].includes(e.error)) say('朗读暂时不可用。可以看英文和提示继续。')
+      }
+      speech.speak(utterance)
+    }
+    const stopIfMuted=e=>{if (e.target.closest('[data-si=sound]')) stopVoice()}
+    document.addEventListener('click',stopIfMuted,true)
+    root.innerHTML=`<style>
+      .pt-game{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:16px}
+      .pt-board,.pt-panel{background:#fffbed;border:3px solid #17435b;border-radius:24px;overflow:hidden;box-shadow:0 5px #27768c44}
+      .pt-panel{display:grid;gap:10px;padding:16px}
+      .pt-board>svg{display:block;width:100%}
+      .pt-row{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+      .pt-row button{padding:7px 9px;min-height:42px;font-size:15px}
+      .pt-text{padding:10px 13px;border-radius:17px;font:700 19px/1.4 system-ui,sans-serif;background:#ccf3ea}
+      .pt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+      .pt-grid button{padding:6px 1px;font-size:16px;line-height:1.4}
+      .pt-grid svg{display:block;width:42px;margin:auto}
+      .pt-grid button:active{background:#ffe587;transform:translateY(3px)}
+      .pt-grid button.pt-wrong{background:#ffd5c8}
+      .pt-grid button.pt-right{background:#b3f3ce}
+      .pt-slots{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px}
+      .pt-slots span{width:min(12%,48px);aspect-ratio:1;border:2px dashed #86a7b2;border-radius:11px;display:grid;place-items:center}
+      .pt-slots .pt-done{border:2px solid #1d7763;background:#c3f5de}
+      .pt-slots .pt-next{border:2px solid #bc5c19;background:#ffdb74}
+      .pt-slots svg{width:94%}
+      .pt-note{font-size:15px;line-height:1.55;min-height:3.1em;color:#64350d}
+      .pt-dragon{transform-origin:200px 144px;animation:pt-float 1.6s ease-in-out alternate infinite}
+      .pt-bounce{animation:pt-bounce .5s ease-out}
+      @keyframes pt-float{to{transform:translateY(-6px) rotate(3deg)}}
+      @keyframes pt-bounce{from{transform:translateY(70px)}65%{transform:translateY(-8px)}}
+      @media(max-width:760px){.pt-game{grid-template-columns:1fr;gap:10px}.pt-board{width:min(100%,400px);margin:auto}.pt-panel{padding:11px;gap:8px}.pt-text{font-size:17px}.pt-grid svg{width:35px}.pt-grid{gap:7px}.pt-grid button{font-size:14px}.pt-slots{padding:6px}}
+      @media(prefers-reduced-motion:reduce){.pt-dragon,.pt-bounce{animation:none}}
+      </style><div class="pt-game"><div class="pt-board"></div>
+      <div class="pt-panel"><div class="pt-row"><b>${title}</b><button data-pt="voice">听英语</button><button data-pt="tip">提示</button></div>
+      <div class="pt-text" lang="en">${ask}</div>
+      <div class="pt-grid">${inventory.map(i=>`<button data-pt="${i}">${icon(i)}${kit[i][0]}</button>`).join('')}</div>
+      <div class="pt-note" role="status">读懂豆豆的愿望，按顺序点图。点对就能看到豆豆的新动作！</div></div></div>`
+    const say=text=>root.querySelector('.pt-note').textContent=text
+    function render(){
+      const last=steps[count-1], sleeping=last===3, flying=last===7, scarf=steps.slice(0,count).includes(6) && last!==5
+      root.querySelector('.pt-board').innerHTML=`<svg viewBox="0 0 400 214">
+        <rect width="400" height="214" fill="${sleeping?'#495f8d':'#92e7f9'}"/>
+        <circle cx="329" cy="48" r="30" fill="#ffe474"/>
+        ${sleeping?'<circle cx="341" cy="40" r="26" fill="#495f8d"/>':''}
+        <path fill="#ffffffba" d="M-5 73Q0 43 22 48Q30 13 65 36Q93 19 104 51Q129 49 140 73ZM252 110Q265 76 293 94Q310 64 337 82Q362 64 374 95L411 95V110Z"/>
+        <path fill="#3fc3d3" d="M0 133H400V214H0Z"/><path d="M20 151h55m240-8h40m-8 30h73M0 177h29" stroke="#ebffff" stroke-width="4"/>
+        <ellipse cx="200" cy="223" rx="178" ry="58" fill="#ffda84"/><ellipse cx="199" cy="182" rx="70" ry="10" fill="#db914a"/>
+        <g transform="translate(200 ${flying?84:116}) scale(${.76+.24*count/steps.length}) translate(-200 -116)">
+        <g class="pt-dragon" stroke="#153d55" stroke-width="4" stroke-linejoin="round">
+          <path fill="#5aaff1" d="M185 150Q${flying?'70 137 61 59Q140 50':'119 120 120 78Q165 83'} 205 117M218 148Q${flying?'318 134 327 52Q258 61':'278 130 276 90Q241 96'} 211 113"/>
+          <path fill="#58e0c5" d="M223 173Q174 194 160 153L134 159 148 128 131 90 161 98Q195 54 231 80Q251 90 247 122Q265 164 223 173Z"/>
+          <path fill="#fff6d5" stroke="none" d="M185 165Q187 111 235 124Q259 171 206 174Z"/>
+          ${sleeping?'<path d="M199 106q12 18 23 0" fill="none"/><text x="264" y="60" fill="#fff" stroke="none" font-size="25">Z z z</text>':'<ellipse cx="211" cy="104" rx="16" ry="21" fill="white"/><ellipse cx="216" cy="105" rx="9" ry="14" fill="#163957"/><circle cx="217" cy="99" r="4" fill="white" stroke="none"/>'}
+          <path fill="#ffad35" d="M233 120q15-22 42 8l-43 5Z"/>
+          <path fill="#ffcc74" d="M232 133l32-4q-16 19-32 4Z"/><ellipse cx="190" cy="127" rx="9" ry="5" fill="#fa9383" stroke="none"/>
+          ${scarf?'<path fill="#fe6844" d="M169 142q36 15 78-4v14q-43 18-75 4l-19 21-16-13Z"/>':''}
+          ${last===5?'<path fill="#8ea9ff" d="M122 146h160l-21 39H143Z"/><g fill="#f2ffff"><circle cx="145" cy="139" r="12"/><circle cx="165" cy="147" r="9"/><circle cx="235" cy="152" r="9"/></g>':''}
+        </g></g>
+        <rect x="12" y="11" width="119" height="34" rx="17" fill="#16435c"/><text x="71" y="34" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">默契 ${count} / ${steps.length}</text>
+        ${count?`<g class="pt-bounce"><g transform="translate(286 101) scale(1.3)">${icon(last).replace('<svg ','<svg width="48" height="48" ')}</g></g>`:''}
+      </svg><div class="pt-slots">${steps.map((s,i)=>`<span class="${i<count?'pt-done':i===count?'pt-next':''}">${i<count?icon(s):i+1}</span>`).join('')}</div>`
+    }
+    root.onclick=e=>{
+      const el=e.target.closest('[data-pt]')
+      if (!el||count===steps.length) return
+      const action=el.dataset.pt
+      if (action==='voice') return read()
+      if (action==='tip') {
+        ctx.hinted()
+        say(tip+' 第 '+(count+1)+' 步，'+kit[steps[count]][1]+'。')
+        return
+      }
+      const i=Number(action)
+      root.querySelectorAll('.pt-grid button').forEach(b=>b.className='')
+      if (steps[count]!==i) {
+        errors++
+        ctx.sound('bad')
+        el.className='pt-wrong'
+        const msg='第 '+(count+1)+' 步暂时不用'+kit[i][1]+'。'+tip
+        ctx.fail(msg)
+        say(msg+(errors>1?' 可以点提示看下一步。':''))
+        return
+      }
+      el.className='pt-right'
+      ctx.sound('good')
+      count++
+      render()
+      say('豆豆'+['喝了一大口水','吃了苹果','接住了球','打起了小呼噜','吃了鱼','泡进了浴缸','系好了围巾','飞上了天'][i]+'！'+(count===steps.length?'Thank you!':' 接下来呢？'))
+      if(count===steps.length) {
+        stopVoice()
+        timer=setTimeout(()=>ctx.win(Math.max(1,3-errors),'豆豆完成了 '+count+' 个动作。'+tip),650)
+      }
+    }
+    render()
+    return ()=>{closed=true;clearTimeout(timer);stopVoice();root.onclick=null;document.removeEventListener('click',stopIfMuted,true)}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  const levels=[
+    ['风暴前夜',[
+      ['未雨绸缪','天还晴着，船长就加固船帆，提前防备风暴。','雨还没下，先把门窗修好。'],
+      ['亡羊补牢','羊已经跑丢一只，赶紧修好围栏以免再丢。','丢羊后修补羊圈。']
+    ]],
+    ['幽灵礁',[
+      ['杯弓蛇影','水杯里映着墙上的弓，船员却以为有蛇，疑神疑鬼。','杯里的蛇只是弓的影子。'],
+      ['掩耳盗铃','海盗捂住自己的耳朵偷铃铛，还以为这样谁也听不见。','捂住耳朵欺骗自己。'],
+      ['刻舟求剑','剑掉进海中，水手竟在移动的船上做记号找剑。','在船身刻记号，不能应对位置变化。']
+    ]],
+    ['逆风赛艇',[
+      ['齐心协力','全船人喊着一个号子，一起用力划桨。','大家心往一处想，劲往一处使。'],
+      ['乘风破浪','船首迎着劲风劈开巨浪，勇敢冲向终点。','驾着风，冲开巨浪。'],
+      ['半途而废','另一队划到一半就放弃了，没能完成赛程。','路才走到一半，事情就停了。']
+    ]],
+    ['壁画工坊',[
+      ['胸有成竹','画师还没落笔，心里就有了整幅竹林的样子。','竹子还没画，就已经在心里。'],
+      ['画龙点睛','最后补上眼睛，墙上的龙一下子活了！','最关键的一笔落在龙眼上。'],
+      ['锦上添花','精美的织锦绣上了花朵，变得更加漂亮。','美好的事物变得更好。'],
+      ['多此一举','画框已经钉好，再挂一层空框毫无必要。','额外的行动是多余的。']
+    ]],
+    ['归港之光',[
+      ['千钧一发','缆绳只剩一根细丝，眼看就要断了，形势危急！','极重的东西只靠一根头发吊着。'],
+      ['雪中送炭','最缺燃料时，救援队冒着大雪送来了木炭。','在别人最需要时伸手相助。'],
+      ['水滴石穿','小小的水滴长年落下，终于把石头打穿。','一点点坚持也能突破坚石。'],
+      ['柳暗花明','浓密的柳荫尽头繁花盛开，绝境里又有了新出路。','柳荫深暗处，忽然见到明亮的花。']
+    ]]
+  ]
+  Games.idiom={count:levels.length,mount(root,ctx){
+    const [title,rows]=levels[ctx.level], target=rows.map(r=>r[0]).join('')
+    const tiles=[...target], moves=[]
+    // 按关卡固定洗牌，保证开局相同，且不依赖任何系统随机源。
+    let seed=47+ctx.level
+    for(let i=tiles.length-1;i>0;i--){
+      seed=seed*16807%2147483647
+      const j=seed%i
+      ;[tiles[i],tiles[j]]=[tiles[j],tiles[i]]
+    }
+    let pick=-1,misses=0,finished=false,timer
+    const solved=i=>tiles.slice(i*4,i*4+4).join('')===rows[i][0]
+    root.innerHTML=`<style>
+      .id-vault{display:grid;grid-template-columns:.9fr 1.1fr;gap:15px;align-items:center}
+      .id-room,.id-slabs{border:3px solid #184760;box-shadow:0 5px #347c8a55;border-radius:22px;background:#fffbee;overflow:hidden}
+      .id-scene svg{display:block;width:100%}
+      .id-info{padding:14px;line-height:1.55}
+      .id-tips{min-height:3.1em;color:#703b08;font-size:15px}
+      .id-slabs{display:grid;gap:10px;padding:14px}
+      .id-row{display:grid;gap:5px}
+      .id-row b{font-size:15px;line-height:1.5}
+      .id-row.id-lit b{color:#167659}
+      .id-tiles,.id-nav{display:flex;gap:8px}
+      .id-tiles button{flex:1;min-width:0;min-height:44px;font-size:26px;background:linear-gradient(#fff7d1,#efd297);border-color:#805720;box-shadow:0 3px #805720;padding:5px;line-height:1.25;transition:background .2s,transform .2s}
+      .id-tiles .id-pick{background:#ffba33;transform:translateY(-4px);outline:3px solid #ffad27}
+      .id-tiles button:disabled{background:#c0f1dd;border-color:#268574;box-shadow:0 3px #268574;color:#0b6054;opacity:1}
+      .id-nav button{flex:auto;min-height:43px;padding:7px}
+      .id-nav{margin-top:7px}
+      .id-open{animation:id-open .65s ease-out forwards}
+      @keyframes id-open{to{transform:translateY(-105px)}}
+      @media(max-width:710px){.id-vault{grid-template-columns:1fr;gap:10px}.id-room{display:grid;grid-template-columns:32% 68%;align-items:center}.id-scene{height:100%}.id-scene svg{height:100%;min-height:92px}.id-info{padding:8px 7px}.id-slabs{padding:10px;gap:8px}.id-tiles button{font-size:23px}.id-row b,.id-tips{font-size:14px}.id-nav button{font-size:15px}.id-info strong{font-size:15px}}
+      </style><div class="id-vault"><div class="id-room"><div class="id-scene"></div><div class="id-info"><strong></strong><div class="id-tips" role="status"></div>
+      </div></div><div class="id-slabs"></div></div>`
+    function render(msg) {
+      const n=rows.filter((_,i)=>solved(i)).length
+      const rays=rows.map((_,i)=>`<g transform="translate(${140+(i-(rows.length-1)/2)*25} 39)"><path d="M0-12L10 0 0 12-10 0Z" fill="${solved(i)?'#ffe16b':'#32677b'}" stroke="${solved(i)?'#fffcda':'#14394c'}"/></g>`).join('')
+      root.querySelector('.id-scene').innerHTML=`<svg viewBox="0 0 280 183" preserveAspectRatio="xMidYMid slice" stroke="#193b50" stroke-width="3" stroke-linejoin="round">
+        <rect width="280" height="183" fill="#2e7382"/>
+        <path fill="#205365" d="M0 20h280v38H0ZM0 96h280v38H0Z"/>
+        <path fill="#339280" d="M0 0H280V74L252 35 234 76 222 0 208 37 165 0 105 16 84 0 42 51 26 25 0 70Z"/>
+        <path fill="#75b8ad" d="M59 169V17H221V169ZM41 11H239V61H41Z"/>
+        <path fill="#214d5e" d="M81 166V61H199V166Z"/>
+        <path fill="#ffdb69" d="M140 80L163 108 140 145 117 108Z"/><path d="M117 108H163L140 88Z" fill="#fffedf"/>
+        <g class="${finished?'id-open':''}"><path fill="#427e91" d="M84 63H196V164H84Z"/><path d="M140 64V164M84 104H196M84 140H196"/>
+        <circle cx="140" cy="112" r="28" fill="#fcbb4f"/><path fill="#83552c" d="M140 90L154 112 140 134 126 112Z"/></g>
+        <rect x="41" y="16" width="198" height="45" fill="#479792" rx="8"/>${rays}
+        <path fill="#b5c7a1" d="M18 181L38 163H242L262 181Z"/><path d="M29 172H251"/>
+        <path fill="#66c389" d="M0 181V101L34 144 43 122 64 181ZM280 181V105L249 157 241 132 226 181Z"/>
+      </svg>`
+      root.querySelector('.id-info strong').textContent=title+' · '+n+' / '+rows.length
+      root.querySelector('.id-tips').textContent=msg||'连点两块字石互换，可跨行。按故事拼出成语，正确的一行会点亮。'
+      root.querySelector('.id-slabs').innerHTML=rows.map(([,clue],r)=>`<div class="id-row ${solved(r)?'id-lit':''}"><b>${solved(r)?'✓':r+1+'．'}${clue}</b><div class="id-tiles">${tiles.slice(r*4,r*4+4).map((ch,c)=>{
+        const i=r*4+c
+        return `<button data-id="${i}" class="${i===pick?'id-pick':''}" aria-pressed="${i===pick}" ${solved(r)?'disabled':''}>${ch}</button>`
+      }).join('')}</div></div>`).join('')+`<div class="id-nav"><button data-id="undo" ${!moves.length?'disabled':''}>撤销</button><button data-id="hint">提示</button><button class="primary" data-id="try">试开石门</button></div>`
+    }
+    function swap(a,b){[tiles[a],tiles[b]]=[tiles[b],tiles[a]]}
+    root.onclick=e=>{
+      const action=e.target.closest('[data-id]')?.dataset.id
+      if (finished||!action) return
+      const first=tiles.findIndex((v,i)=>v!==target[i]), r=Math.floor(first/4)
+      if(action==='hint'){
+        ctx.hinted()
+        pick=tiles.findIndex((v,i)=>v===target[first]&&v!==target[i])
+        render(rows[r][2]+' 点第 '+(r+1)+' 行第 '+(first%4+1)+' 格，换入“'+tiles[pick]+'”。')
+        return
+      }
+      if(action==='undo'){
+        if(moves.length)swap(...moves.pop())
+        pick=-1
+        render('撤销了一次交换。重新读故事，找出最贴切的成语。')
+        return
+      }
+      if(action==='try'){
+        misses++
+        const msg='第 '+(r+1)+' 行还没亮。'+rows[r][2]
+        ctx.fail(msg)
+        ctx.sound('bad')
+        pick=-1
+        render(msg)
+        return
+      }
+      const i=Number(action)
+      if(pick<0||pick===i){
+        pick=pick===i?-1:i
+        ctx.sound('tap')
+        render(pick<0?'':'选中了“'+tiles[i]+'”。再点另一块交换，点原处取消。')
+        return
+      }
+      moves.push([pick,i])
+      swap(pick,i)
+      const lit=solved(Math.floor(i/4))||solved(Math.floor(pick/4))
+      pick=-1
+      finished=tiles.join('')===target
+      ctx.sound(lit?'good':'tap')
+      render(finished?'光晶亮了！石门正在打开。':lit?'点亮成功！继续修复其他字石。':'交换了 '+moves.length+' 次。再换一对，拼出发光的成语。')
+      if(finished)timer=setTimeout(()=>ctx.win(Math.max(1,3-misses),'石门开启，共交换 '+moves.length+' 次。'+rows.map(r=>r[0]).join('、')+'。'),790)
+    }
+    render()
+    return ()=>{clearTimeout(timer);root.onclick=null}
+  }}
+})()
+
+</script>
+  <script>
+;(() => {
+  'use strict'
+
+  // Landmarks use the same 100 × 90 drawing space. Each one and its sign are a single button.
+  const art = {
+    market: `<path fill="#ffe5a6" d="M14 38h72v44H14z"/><path fill="#91e7ef" d="M20 48h32v24H20z"/><path fill="#318eae" d="M59 49h20v33H59z"/>
+      <path stroke="white" d="M25 60l8-8m-3 14 14-14"/><path d="M36 49v23m-23 2h42" />
+      <path fill="#eb6641" d="M18 14h64l12 20q0 16-18 8-9 9-17 0-9 9-18 0-9 9-17 0-18 8-18-8Z"/>
+      <path fill="#fffde8" stroke="none" d="M31 16h12l-2 24q-9 8-16 1v-6zm27 0h11l6 19v5q-8 8-16 0z"/>
+      <path d="M7 34h86"/><circle fill="#fc3" cx="65" cy="66" r="2"/>
+      <path fill="#ffdd87" d="M7 69h29l-3 14H10z"/><circle fill="#fb5d41" cx="15" cy="66" r="6"/><circle fill="#8cd941" cx="27" cy="66" r="6"/>`,
+    pizza: `<path fill="#ce6833" d="M11 81Q3 32 37 26V9h23v17q36 5 29 55Z"/>
+      <path fill="#ed9252" d="M32 6h33v9H32zM5 76h90v8H5z"/><path d="M17 40h16m39 5h13M16 58h10m48 5h14M48 16v10"/>
+      <path fill="#662f29" d="M25 75V60a25 25 0 0 1 50 0v15z"/><path fill="#ffb532" d="M37 72q-9-7 1-17 3 0 5 7l8-18 7 17 5-7q11 12 2 18Z"/>
+      <g transform="rotate(11 75 59)"><circle cx="74" cy="58" r="22" fill="#ef9142"/><circle cx="74" cy="58" r="17" fill="#ffe164" stroke="#bf571e" stroke-width="2"/>
+      <path d="M74 41v34M59 50l30 16M59 66l30-16" stroke="#db9131" stroke-width="1.5"/><g fill="#e34b38" stroke="none"><circle cx="68" cy="50" r="4"/><circle cx="85" cy="57" r="4"/><circle cx="62" cy="58" r="4"/><circle cx="78" cy="67" r="4"/></g></g>`,
+    defense: `<path fill="#acc9da" d="M19 83l6-39h50l6 39z"/><path fill="#eff4fa" d="M23 53h42l-6 28H19z" stroke="none"/>
+      <path fill="#bdceda" d="M14 18h14v11h13V18h18v11h13V18h14v24l-9 8H23l-9-8Z"/>
+      <path fill="#32709e" d="M39 83V69a11 11 0 0 1 22 0v14Z"/><path d="M26 58h8m34 11h9M15 40h70M19 82h63"/>
+      <g transform="rotate(-24 47 27)"><path fill="#3e6384" d="M47 17h36v18H47z"/><rect x="81" y="14" width="9" height="24" rx="3" fill="#74aabb"/><circle fill="#ed8835" cx="44" cy="26" r="14"/><circle fill="#ffdf73" cx="44" cy="26" r="6"/></g>`,
+    robot: `<path fill="#fee086" d="M31 49h38v29H31z"/><path fill="#66bddd" d="M21 82q0-14 23-12v12zm35 0V70q23-2 23 12Z"/>
+      <path stroke-width="8" d="M33 54Q15 53 14 65m51-10q22 5 24-17"/><path fill="#ffab37" d="M4 71l2-12h16v12l-6-3v-3h-6v4zm76-36 4 2v4h7v-6l5-2v14H80Z"/>
+      <path d="M50 19V8"/><circle fill="#fb5953" cx="50" cy="8" r="5"/><rect fill="#fff" x="18" y="16" width="64" height="39" rx="13"/><rect fill="#19506c" x="25" y="23" width="50" height="25" rx="11"/>
+      <path stroke="#95fff2" stroke-width="6" d="M39 32v6m22-6v6"/><path d="M44 62h12"/>`,
+    box: `<path fill="#7b4f33" d="M8 73h84v9H8z"/>
+      ${[[11,38],[49,38],[30,4]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><rect width="38" height="38" rx="3" fill="${i===2?'#ffe386':'#e59b4c'}"/><path fill="#b36835" d="M6 6h26v26H6Z"/><path stroke="#ffda80" stroke-width="5" d="M6 6l26 26M6 32 32 6"/></g>`).join('')}
+      <circle cx="49" cy="24" r="14" fill="#147392"/><path stroke="none" fill="#ffea46" d="M50 11 39 25h8l-1 12 12-16h-8Z"/>`,
+    detective: `<path fill="#ffda74" d="M12 38h64v42H12z"/><path fill="#7e5471" d="M36 5h15v14H36zm-32 35L26 13h33l20 27Z"/>
+      <path fill="#fff3c7" d="M19 49h18v18H19z"/><path d="M28 49v18m-9-9h18"/>
+      <path stroke-width="13" d="M69 59l19 19"/><path stroke="#ea7541" stroke-width="7" d="M69 59l19 19"/>
+      <circle cx="57" cy="47" r="23" fill="#ffcb3e"/><circle cx="57" cy="47" r="17" fill="#b6fafa"/><path stroke="#fff" d="M45 44q2-7 9-8"/><path d="M55 43q8-6 8 0 1 3-5 6v1m0 5v.2"/>`,
+    lab: `<path fill="#effffb" d="M24 10h27v8h-4v20l20 33q5 10-7 10H14Q4 81 9 71l19-33V18h-4Z"/>
+      <path fill="#35daba" stroke="none" d="M23 51q8-6 17 0t15 3l10 19q3 6-8 6H15q-9 0-4-7Z"/><path stroke="white" d="M29 49 18 70"/><circle cx="39" cy="61" r="4" stroke="#fff"/>
+      <g transform="rotate(15 76 55)"><path fill="#effffb" d="M62 29h27v7h-4v38a10 10 0 0 1-20 0V36h-3Z"/><path fill="#e67aef" d="M67 47h16v26a8 8 0 0 1-16 0Z" stroke="none"/><path stroke="white" d="M71 50v18"/></g>
+      <circle cx="65" cy="10" r="5" fill="#f7886c"/><circle cx="61" cy="26" r="7" fill="#9eeb5b"/>`,
+    bridge: `<path stroke-width="5" stroke="#b8fff7" d="M11 78h27m13 0h33M24 86h45"/>
+      <path fill="#db5738" d="M18 74V17h9v57zm55 0V17h9v57Z"/>
+      <path d="M5 56Q16 47 22 20Q50 68 78 20L96 56M36 39v17m14-12v12m14-17v17" fill="none"/>
+      <path fill="#ffb439" d="M3 55h94v9H3Z"/><path fill="#ffd994" d="M14 72h17v7H14zm55 0h17v7H69z"/>
+      <path d="M23 16V4l14 4-14 6m55 2V4l14 4-14 6" fill="#ff773f"/>`,
+    physics: `<path d="M37 38Q61-2 87 21" stroke-dasharray="4 7" stroke-width="3" fill="none"/>
+      <circle cx="85" cy="20" r="10" fill="#ff7044"/><path d="M80 18q1-5 5-4" stroke="white" fill="none"/>
+      <path fill="#dd903a" d="M9 68h77v8H9zM32 71l12-29h9l12 29Z"/>
+      <g transform="rotate(-27 45 50)"><path d="M7 45h75v9H7Z" fill="#ffda6a"/><rect x="8" y="25" width="20" height="20" rx="5" fill="#4b95ef"/><path fill="#de7835" d="M67 36h25l-6 9H73Z"/></g>
+      <circle cx="47" cy="50" r="6" fill="#cbdde4"/><g fill="#865137"><circle cx="23" cy="75" r="9"/><circle cx="73" cy="75" r="9"/></g>`,
+    survival: `<path d="M28 25V4l22 7-22 7" fill="#ffcb32"/>
+      <path fill="#ee7346" d="M3 73l25-48h39l29 48Z"/><path fill="#ffdb70" d="M3 73l25-48 30 48Z"/><path fill="#6f4938" d="M15 73 29 46l14 27Z"/><path stroke="#ffc452" d="M75 70 56 36"/>
+      <path d="M60 81l30-9m-30 0 31 10" stroke-width="7" stroke="#723d30"/><path fill="#ff6536" d="M65 72Q53 61 68 46l2 10 9-21q20 36 3 38Z"/><path fill="#ffe156" stroke="none" d="M68 72q0-11 10-18l5 17Z"/>`,
+    travel: `<path fill="#f6fff6" d="M48 9v51H9Q36 43 48 9Zm7 13v37h34Q76 37 55 22Z"/>
+      <path fill="#e9573f" stroke="none" d="M19 56q13-7 26-31v10Q35 52 29 56Z"/><path fill="#ef4938" d="M48 64V5l25 6-25 8"/>
+      <path fill="#feab35" d="M5 62h90L78 81H20z"/><path d="M11 70h76"/><path stroke="#fff" d="M4 83h41m6 0h38"/>`,
+    pet: `<path fill="#52b3e6" d="M34 53Q10 39 6 11q24 1 44 24m14 8 27-15-4 26-25 5"/>
+      <path fill="#55ded0" d="M55 81Q28 82 25 60L13 66l8-20L10 29l23 4Q65 7 74 42l1 10Q85 79 55 81Z"/>
+      <path fill="#fff7df" stroke="none" d="M40 61q12-16 30-5l4 14q-16 18-34 2Z"/>
+      <ellipse cx="55" cy="43" rx="10" ry="13" fill="white"/><ellipse cx="58" cy="45" rx="5" ry="8" fill="#123c59"/>
+      <circle cx="58" cy="42" r="2.6" fill="#fff" stroke="none"/><path fill="#ffbd48" d="M58 53q15-13 32 1L69 64z"/><path d="M61 53l26 1"/>
+      <ellipse cx="39" cy="56" rx="7" ry="4" fill="#ff9474" stroke="none"/><path d="M75 11Q86-2 90 10q3 9-15 15-19-11-13-19 5-6 13 5Z" fill="#ff7373"/>`,
+    idiom: `<path fill="#fa6b3b" d="M22 31h56v49H22z"/><path fill="#ffe184" d="M36 45h28v35H36z"/><path fill="#28496e" d="M43 80V67a7 7 0 0 1 14 0v13Z"/>
+      <path d="M50 5v12"/><circle cx="50" cy="8" r="5" fill="#ffdd5d"/>
+      <path fill="#3c9c9c" d="M10 28q19 6 35-14h10q18 20 35 14l-9 10H19zm-6 15q16 6 26-5h40q12 10 26 5L84 55H16Z"/>
+      <path stroke="#ffe659" d="M23 34h54M19 50h63"/><path d="M15 81h70" stroke-width="6"/><path d="M13 55v13m74-13v13"/><g fill="#f43"><circle cx="13" cy="64" r="6"/><circle cx="87" cy="64" r="6"/></g>`
+  }
+
+  const districts = [
+    {
+      name:'数学港', colors:['#c7ef66','#83ce55','#a74933'],
+      stops:[['market',104,114],['pizza',263,181],['defense',441,119]],
+      coast:'M52 70Q74 43 142 54Q203 17 274 44Q311 61 371 46Q419 26 484 73Q561 104 505 163Q509 209 440 206Q392 257 321 236Q230 266 177 225Q124 233 100 198Q6 191 35 145Q4 99 52 70Z',
+      trail:'M104 125C189 99 179 204 259 190S372 90 445 130',
+      grove:[['palm',53,104],['palm',159,101,.9],['plum',350,182,1.4],['palm',402,205],['rock',490,112],['palm',189,220,.75],['rock',41,161],['hill',355,104,.85],['plum',191,85]],
+    },
+    {
+      name:'逻辑林', colors:['#9ae677','#51bc87','#155d53'],
+      stops:[['robot',102,122],['box',270,173],['detective',440,111]],
+      coast:'M48 88Q66 51 128 64Q166 24 236 60Q300 64 343 42Q439 18 462 66Q543 83 509 136Q551 192 470 197Q444 242 365 219Q292 260 220 233Q144 258 116 215Q17 199 48 158Q0 124 48 88Z',
+      trail:'M96 141Q138 95 182 156T271 188Q348 198 370 135T450 122',
+      grove:[['pine',55,131],['pine',148,98,1.1],['pine',188,107,1.4],['hill',345,109],['pine',386,89],['pine',490,117,1.3],['pine',396,205,1.2],['pine',429,209,.7],['pine',164,212],['plum',119,204],['rock',339,214]],
+    },
+    {
+      name:'科学湾', colors:['#efef79','#98d770','#4b4c9a'],
+      stops:[['lab',106,89],['bridge',142,228],['physics',427,89],['survival',378,228]],
+      coast:'M46 163Q14 144 54 105Q42 52 94 47Q149 13 211 56Q247 79 326 43Q385 12 444 49Q528 68 490 125Q551 166 498 203Q488 244 404 242Q332 271 264 221Q185 256 149 241Q68 256 64 224Q11 204 46 163Z',
+      trail:'M87 215Q56 146 148 99C244 59 234 183 370 105S477 200 388 207Q250 238 231 183T87 215',
+      grove:[['hill',263,127,1.3],['plum',219,137,1.2],['pine',281,156,1.3],['plum',304,142],['pine',65,174],['rock',205,194],['pine',457,193,1.3],['rock',492,172],['pine',261,216,.8]],
+    },
+    {
+      name:'远航岛', colors:['#ffdf89','#ffa95c','#834049'],
+      stops:[['travel',102,116],['pet',268,178],['idiom',436,119]],
+      coast:'M111 197Q34 194 39 150Q5 123 49 87Q81 48 158 69Q220 26 272 48Q350 24 387 57Q450 20 481 75Q543 99 502 155Q523 200 436 205Q376 251 316 230Q248 255 208 231Q135 243 111 197Z',
+      trail:'M107 122Q154 77 187 152T266 198Q310 197 339 148T439 137',
+      grove:[['palm',66,117],['palm',186,128,1.25],['rock',136,211],['plum',171,206,1.1],['palm',357,190,.85],['palm',396,218],['palm',490,122],['hill',343,97,.9],['plum',311,102]],
+    }
+  ]
+  const scenery = {
+    pine:'<path stroke="#7f4936" stroke-width="5" d="M0 0v-26"/><path fill="#208673" d="M0-49l16 28h-6l9 14h-38l9-14h-6Z"/><path fill="#4cbd69" d="M0-49v42h-19l9-14h-6Z"/><path fill="#b8ed67" d="M-15-22 0-49l2 16Z"/>',
+    palm:'<path fill="#b06437" d="M-6 0Q0-19-8-45h6Q8-22 2 0Z"/><path fill="#168660" d="M-4-43Q-33-67-38-34q22-15 27-6-23 2-13 27Q-18-32-4-38 8-23 24-22 13-39 3-40q12-7 26 1-12-25-30-7 3-21-18-21Z"/><path fill="#6dbf39" d="M-5-43Q-30-64-37-35q19-15 32-8Q10-57 29-39q-10-25-34-4"/><circle cx="-7" cy="-37" r="5" fill="#994929"/><circle cx="0" cy="-36" r="4" fill="#e49332"/>',
+    plum:'<path fill="#388c56" d="M-16-3q-12-10 0-19 5-19 24-10Q30-28 16-6Z"/><circle cx="0" cy="-26" r="12" fill="#9fda33"/><circle cx="-12" cy="-18" r="8" fill="#78ca35"/><circle cx="7" cy="-15" r="5" fill="#ff9a39"/>',
+    hill:'<path fill="#698e99" d="M-52 0-21-55-13-42 3-71 41-9Z"/><path fill="#8db6b0" d="M3-71 14-10-52 0-21-55-13-42Z"/><path fill="#e6f9ef" d="M3-71-13-42-2-46 4-39 9-47 19-42Z"/><path fill="#4f9f69" d="M-54 0Q-50-19-32-14Q-15-24 0-11Q31-32 43-3L0 3Z"/>',
+    rock:'<path fill="#7198a1" d="M-17-4-11-19 3-22 19-7 12 1h-22Z"/><path fill="#b2cbbb" d="M-17-4-11-19 3-22 8-11-5-5Z"/>',
+    ship:'<g class="im-ship"><path stroke="white" stroke-width="3" d="M-35 7h65m-62 6h46"/><path fill="#9d4532" d="M-27-5h54L14 6h-29Z"/><path d="M0-5v-43" stroke="#9b492d" stroke-width="3"/><path fill="#fff" d="M-3-41Q-13-19-26-9h23ZM4-34-0-9h24Z"/><path fill="#fe6940" d="M0-40v-11l20 6Z"/></g>',
+  }
+  const place = ([id,x,y,scale=1])=>`<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="-1" rx="20" ry="5" fill="#145c6e" opacity=".2"/>${scenery[id]}</g>`
+  function island({coast,trail,grove,colors},i) {
+    return `<svg class="im-land" viewBox="0 0 550 275" aria-hidden="true">
+      <linearGradient id="im-turf${i}" x1="0" y1="0" x2=".24" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient>
+      <g stroke-linejoin="round" fill="none">
+        <path d="${coast}" stroke="#54ead6" stroke-width="46" opacity=".7" transform="translate(0 5)"/>
+        <path d="${coast}" stroke="#e5ffff" stroke-width="3" stroke-dasharray="51 18 8 15" transform="translate(275 143) scale(1.08 1.15) translate(-275 -136)"/>
+        <path d="${coast}" stroke="#fff7c3" fill="#e1944b" stroke-width="25" transform="translate(0 9)"/>
+        <path d="${coast}" stroke="#ffd473" stroke-width="23" transform="translate(0 7)"/>
+        <path d="${coast}" stroke="#be773a" stroke-width="10" transform="translate(0 8)"/>
+        <path d="${coast}" stroke="#e5a250" stroke-width="10" transform="translate(0 4)"/>
+        <path d="${coast}" stroke="#ffef96" stroke-width="6" fill="url(#im-turf${i})"/>
+        <path d="${trail}" stroke="#b88448" stroke-width="23" opacity=".35"/>
+        <path d="${trail}" stroke="#ffeb9e" stroke-width="18"/>
+        <path d="${trail}" stroke="#cb8d44" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 10"/>
+      </g>
+      ${Array.from({length:30},(_,k)=>{
+        const x=71+(k*137+i*67)%409, y=80+(k*59+i*71)%115
+        return k%4===1?`<g fill="#fffadd" transform="translate(${x} ${y})"><circle r="3"/><circle cx="7" cy="3" r="2"/><circle cx="-3" cy="6" r="1.8"/></g>`:`<path fill="#478832" opacity=".35" d="M${x} ${y}l-4-6 6 4 4-7-1 9Z"/>`
+      }).join('')}
+      ${grove.map(place).join('')}
+    </svg>`
+  }
+
+  function beacon(n) {
+    const lit=n===13
+    return `<svg class="im-beacon" viewBox="0 0 200 214" aria-hidden="true">
+      <g class="im-flotilla">${place(['ship',-98,159,1.65])}${place(['ship',297,108,1.9])}
+        <path d="M-88 49q10-7 17 4 7-11 18-6m9-13q6-4 12 4 7-9 14-6M205 155q10-5 14 4 9-11 20-6" stroke="#fff" stroke-linecap="round" stroke-width="5" fill="none"/>
+      </g>
+      <ellipse cx="100" cy="162" rx="92" ry="37" fill="#62ead6" stroke="#d6ffea" stroke-width="4"/>
+      <ellipse cx="100" cy="158" rx="78" ry="32" fill="#f5bc65" stroke="#ffecab" stroke-width="7"/>
+      <ellipse cx="100" cy="151" rx="70" ry="30" fill="#a2d552"/>
+      ${place(['palm',49,156,.92])}${place(['rock',54,168,.72])}${place(['plum',146,160,1.2])}
+      <g stroke="#203d60" stroke-width="3" stroke-linejoin="round">
+        <path fill="#fff9de" d="M69 160 81 65h38l12 95Q101 171 69 160Z"/>
+        <path fill="#ee593f" d="M72 143q28 6 56 0l-2-19q-26 5-52 0ZM77 101q23 5 46 0l-2-18q-21 4-42 0Z" stroke="none"/>
+        <path fill="#485d8d" d="M105 68h14l12 92-21 4Z" opacity=".23" stroke="none"/>
+        <path fill="#2c5474" d="M91 164v-18a9 9 0 0 1 18 0v18Z"/><circle cx="100" cy="114" r="5" fill="#88dde6"/><circle cx="100" cy="93" r="5" fill="#88dde6"/>
+        <rect x="80" y="39" width="40" height="27" fill="${lit?'#ffe037':'#446887'}"/><path stroke="#acdae4" d="M86 42v20m28-20v20"/>
+        <path d="M100 20V6l25 4-25 7" fill="#ea5732"/>
+        <path d="M70 40q5-3 16-13l14-7 14 7 16 13z" fill="#f5533b"/>
+        <rect x="70" y="63" width="60" height="9" rx="4" fill="#f7f4e4"/>
+        <path stroke-width="2" d="M71 63V54h58v9M86 54v9m28-9v9" fill="none"/>
+      </g>
+      ${lit?'<path class="im-light" fill="#fffacc" d="M96 51-102 9v84Zm8 0L302 9v84Z"/><circle cx="100" cy="51" fill="#fffdb5" r="10"/>':''}
+      ${Array.from({length:13},(_,k)=>`<path transform="translate(${28+12*k} ${192-0.58*(k-6)**2})" d="M0-6 5 0 0 6-5 0Z" fill="${k<n?'#76fffb':'#587487'}" stroke="${k<n?'#fffbe9':'#d4eff0'}" stroke-width="1.5"/>`).join('')}
+    </svg>`
+  }
+
+  const styles = `
+    .im-chart{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1200/570;border:3px solid #136585;border-radius:26px;background:linear-gradient(154deg,#40d6e2,#179fd7 42%,#167bc8 72%,#18bfcc);box-shadow:0 5px #14537b,0 11px 24px #05477533}
+    .im-ocean,.im-land,.im-zone,.im-ribbon,.im-beacon,.im-stop,.im-pattern{position:absolute}
+    .im-ocean,.im-land,.im-pattern{display:block;inset:0;width:100%;height:100%}
+    .im-flotilla{display:none}
+    .im-zone{width:46%;aspect-ratio:2;top:1%;left:2%;container-type:inline-size;z-index:1}
+    .im-b,.im-d{left:52%}
+    .im-c,.im-d{top:auto;bottom:1%}
+    .im-ribbon{top:3%;left:50%;transform:translateX(-50%);padding:3px 19px 4px;color:#fff9d8;font-size:clamp(13px,3.35cqw,20px);line-height:1.3;letter-spacing:.12em;font-weight:900;text-shadow:0 1px 2px #17365d;border-radius:7px;border:2px solid #fff5cc;box-shadow:0 3px #2f4d5899;white-space:nowrap}
+    .im-ribbon:after,.im-ribbon:before{content:"";position:absolute;top:calc(50% - 2px);width:5px;height:5px;transform:rotate(45deg);background:#ffe189}
+    .im-ribbon:after{right:7px}.im-ribbon:before{left:7px}
+    .im-beacon{width:15.7%;left:50%;top:43%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+    .im-chart .im-stop{display:flex;align-items:center;flex-direction:column;transform:translate(-50%,-75%);background:none;border:0;box-shadow:none;white-space:nowrap;padding:0;line-height:1.2;font-weight:900;font-size:clamp(12px,3cqw,17px);transition:filter .18s}
+    .im-stop svg{width:18cqw;display:block;filter:drop-shadow(0 3px 0 #9f642680);transition:transform .16s}
+    .im-stop span{display:flex;align-items:center;gap:4px;background:#fffde9;color:#123d53;padding:4px 6px 4px 9px;border:2px solid #184761;border-radius:12px;box-shadow:0 3px #194c61}
+    .im-stop small{font:800 max(11px,.77em)/1.25 system-ui,sans-serif;border-radius:7px;padding:2px 5px;color:#fff;background:#236586}
+    .im-stop.im-won span{background:#ffeb91;border-color:#954f17;box-shadow:0 3px #954f17}
+    .im-stop.im-won small{background:#9e4c19}
+    .im-won:after{content:"";position:absolute;left:8%;top:8%;width:12px;height:12px;transform:rotate(45deg);background:linear-gradient(135deg,white,#46eacc 40%,#0dc4d2 41%,#45fae9);border:2px solid #155772;box-shadow:0 0 0 2px white,0 0 10px 4px #fff253}
+    .im-stop:focus-visible{outline:3px solid white;outline-offset:2px;z-index:2}
+    .im-stop:active svg{transform:translateY(3px) scale(.95)}
+    @media(hover:hover){.im-stop:hover{filter:brightness(1.07);z-index:2}.im-stop:hover svg{transform:translateY(-5px) scale(1.08)}.im-stop:hover span{background:#ffed88}}
+    .im-ship{animation:im-float 4s infinite ease-in-out alternate}
+    .im-cloud{animation:im-drift 14s infinite ease-in-out alternate}
+    .im-light{animation:im-beam 3s infinite ease-in-out alternate;transform-origin:100px 51px}
+    @keyframes im-float{to{transform:translate(19px,-5px) rotate(6deg)}}
+    @keyframes im-drift{to{transform:translateX(46px)}}
+    @keyframes im-beam{from{opacity:.26;transform:rotate(-8deg)}to{opacity:.7;transform:rotate(8deg)}}
+    @media(prefers-reduced-motion:reduce){.im-chart *{animation:none;transition:none}}
+    @container(max-width:430px){
+      .im-stop span{padding:4px 6px;box-shadow:0 2px #194c61;border-radius:9px}
+      .im-stop small{position:absolute;right:-7px;top:-3%;padding:1px 4px;border:1px solid white}
+      .im-stop.im-won:after{width:8px;height:8px;left:0}
+      .im-c .im-stop svg{width:15cqw}
+      .im-ribbon{top:1%;padding:2px 15px}
+      .im-chart .im-stop{transform:translate(-50%,-72%)}
+    }
+    @media(max-width:720px){
+      .im-chart{display:flex;flex-direction:column;align-items:center;aspect-ratio:auto;padding:2% 0;gap:4px;border-radius:19px}
+      .im-zone{position:relative;inset:auto;width:98%}
+      .im-ocean{display:none}
+      .im-flotilla{display:block}
+      .im-pattern{height:100%}
+      .im-beacon{order:1;position:relative;inset:auto;width:28%;transform:none;margin:-2% 0}
+      .im-c,.im-d{order:2}
+      .im-chart:before{content:"";height:100%;position:absolute;top:0;left:50%;border-left:3px dashed #fffad4}
+    }
+  `
+
+  const waters = `<svg class="im-pattern" aria-hidden="true"><pattern id="im-ripples" width="239" height="122" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#d1ffff" stroke-linecap="round"><path stroke-width="3" opacity=".45" d="M65 21h7m5 0h14m64 55h14m8 0h7M17 96h20m-24 6h9M173 13h11"/>
+    <path stroke-width="2" opacity=".6" d="M18 46q6 6 12 0 6 6 12 0m148-18q5 5 10 0 5 5 10 0M96 106h10m13 0h4"/></g>
+    <path fill="#fff" d="M98 55l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path opacity=".12" fill="#1367ac" d="M34 65h50l-16 5H20ZM142 97h51l15 6h-51Z"/>
+    </pattern><rect width="100%" height="100%" fill="url(#im-ripples)"/></svg>
+    <svg class="im-ocean" viewBox="0 0 1200 570" aria-hidden="true">
+      <path d="M468 155Q600 372 747 134M420 512Q604 68 789 480M255 200Q163 290 240 397M904 181Q990 282 902 444" stroke="#fff4ab" stroke-linecap="round" fill="none" stroke-width="4" stroke-dasharray="5 10"/>
+      ${[[87,274,.8],[1105,279,.86],[614,497,.91],[574,94,.69]].map(([x,y,s])=>place(['ship',x,y,s])).join('')}
+      ${[191,939].map(x=>`<g transform="translate(${x} 283) rotate(${x>500?-9:12})">
+        <rect x="-12" y="-48" width="24" height="96" rx="3" fill="#995833"/>${Array.from({length:10},(_,k)=>`<rect x="-15" y="${k*9.4-48}" width="30" height="8" rx="2" fill="#ffc767" stroke="#a95728"/>`).join('')}
+        <path d="M-11-47v92m22-92v92" stroke="#8c4c29" stroke-width="2"/></g>`).join('')}
+      <g fill="white" opacity=".8" class="im-cloud">
+        <path d="M0 34q-8-19 20-17Q37-8 56 13q35-4 35 21ZM1030 25q0-13 13-11 13-26 32-5 16-4 20 8h20q8 2 7 8ZM405 295q-2-14 16-13 18-26 34-3 19-4 26 16Z"/>
+      </g>
+      <path d="M575 49q10-7 17 4 7-11 18-6m9-13q6-4 12 4 7-9 14-6M509 469q10-5 14 4 9-11 20-6" stroke="#fff" stroke-linecap="round" stroke-width="4" fill="none"/>
+    </svg>`
+  window.drawMap = (root,items,onPick) => {
+    const stops = Object.fromEntries(items.map(s=>[s.id,s]))
+    function mark([id,x,y]) {
+      const {name,done,total}=stops[id]
+      return `<button type="button" data-station="${id}" aria-label="${name}，已通过 ${done}/${total} 关" class="im-stop${done?' im-won':''}" style="left:${x/5.5}%;top:${y/2.75}%">
+        <svg viewBox="0 0 100 90" aria-hidden="true" stroke="#223f56" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="81" rx="44" ry="7" fill="#415547" opacity=".22" stroke="none"/>${art[id]}</svg>
+        <span>${name}<small>${done}/${total}</small></span></button>`
+    }
+    root.innerHTML = `<style>${styles}</style><div class="im-chart">${waters}
+      ${districts.map((d,i)=>`<section aria-label="${d.name}" class="im-zone im-${'abcd'[i]}">
+        ${island(d,i)}<b class="im-ribbon" style="background:${d.colors[2]}">${d.name}</b>${d.stops.map(mark).join('')}
+      </section>`).join('')}
+      ${beacon(items.filter(s=>s.done>0).length)}
+    </div>`
+    for (const b of root.querySelectorAll('[data-station]')) b.onclick=()=>onPick(b.dataset.station)
+  }
+})()
+
+</script>
+  <script>
+;(() => {
+  'use strict'
+  const app = document.getElementById('app')
+  const popup = document.getElementById('popup')
+  const stations = [
+    ['market','小小超市','钱币与经营','从总价往上凑到实付款，先凑整元，再凑整十元。','收银抽屉弹开了，硬币中藏着一枚光晶！'],
+    ['pizza','披萨大师','分数与等分','把总块数分成分母那么多份，再数出分子指定的份数。','烤炉亮了！披萨师把发光的炉石交给你。'],
+    ['defense','数学塔防','运算与策略','试试道路拐弯处，看看射程圈能罩住几格路。','最后一团浓雾散去，港口的信标里露出一枚光晶。'],
+    ['robot','机器人冒险','算法与循环','把重复走的几步圈起来，再试试循环。','机器人伸出小钳子，捧着一枚光晶等你来拿。'],
+    ['box','推箱子','空间规划','从充电座往回想，最后一次推箱子要站在哪儿？','电池接通了！充电座下的光晶也亮了起来。'],
+    ['detective','小小侦探','证据与推理','每条线索能排除谁？把剩下的可能写下来。','真相大白！伙伴们把一枚光晶交给你保管。'],
+    ['lab','疯狂实验室','实验与观察','每次只调一盏灯，看看红、绿、蓝哪几条刻度会一起变。','三条色光刻度对齐了！混合光让沉睡的光晶苏醒了。'],
+    ['bridge','桥梁工程师','结构与承重','先看哪段需要的承重最大，把加固材料留给它。','货车安全过桥，运来了一枚光晶。'],
+    ['physics','物理沙盒','运动与预测','先预测落点，再微调一个参数验证。','试验成功，豆豆从落点捡到一枚光晶。'],
+    ['survival','荒岛求生','资源规划','先留够今晚的水和鱼，再看明天的天气决定采集什么。','营地燃起篝火，火光照亮了沙地里的光晶。'],
+    ['travel','环球旅行','地理与旅行','试着调换两个地标的先后顺序，把航段的油耗加起来比一比。','豆豆翻开护照，一枚光晶从地标纪念章里跳了出来！'],
+    ['pet','英语宠物岛','英语理解','先找物品和动作，再看哪些词告诉你要按什么顺序做。','豆豆扇了扇翅膀，送来一枚光晶。“Great job!”'],
+    ['idiom','成语冒险','词义与语境','用自己的话讲一件适合这个成语的小事。','石碑上的字依次亮起，一枚光晶从碑顶滑下来。']
+  ].map(([id,name,skill,advice,story])=>({id,name,skill,advice,story,total:Games[id]?.count || 0}))
+  const station = id => stations.find(s => s.id === id)
+  const key = 'starIsland:v1'
+  let state = {results:{},logs:[],owned:[],gear:{},muted:false,last:null}, canSave = true
+  function noSave() {
+    canSave = false
+    document.getElementById('notice').hidden = false
+  }
+  try {
+    const raw = localStorage.getItem(key)
+    if (raw) {
+      const saved = JSON.parse(raw)
+      if (!Array.isArray(saved.logs) || !Array.isArray(saved.owned) || !saved.results || !saved.gear) throw Error()
+      state = saved
+    }
+    localStorage.setItem(key,JSON.stringify(state))
+  } catch { noSave() }
+  function save() {
+    if (canSave) {
+      try { localStorage.setItem(key,JSON.stringify(state)) } catch { noSave() }
+    }
+  }
+  const record = (s,i) => state.results[s.id+'-'+i] || {best:0,wins:0,fails:0,hints:0}
+  const all = s => Array.from({length:s.total},(_,i)=>record(s,i))
+  const done = s => all(s).filter(r=>r.best).length
+  const crystals = () => stations.filter(done).length
+  const count = () => stations.reduce((n,s)=>n+done(s),0)
+  const total = () => stations.reduce((n,s)=>n+s.total,0)
+  const earned = () => stations.flatMap(all).reduce((n,r)=>n+r.best,0)
+  const balance = () => earned()-goods.filter(g=>state.owned.includes(g.id)).reduce((n,g)=>n+g.price,0)
+  const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const stars = n => `<span class="si-stars" aria-label="${n} 星">${'★'.repeat(n)}<span>${'★'.repeat(3-n)}</span></span>`
+  let audio
+  function sound(type) {
+    if (state.muted || !window.AudioContext) return
+    try {
+      audio ??= new AudioContext()
+      if (audio.state === 'suspended') audio.resume().catch(()=>{})
+      const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime
+      const [f,end,duration] = ({good:[460,820,.18],bad:[210,100,.2],win:[450,1480,.42]})[type] || [390,480,.07]
+      osc.frequency.setValueAtTime(f,t)
+      osc.frequency.exponentialRampToValueAtTime(end,t+duration)
+      gain.gain.setValueAtTime(.001,t)
+      gain.gain.exponentialRampToValueAtTime(.07,t+.012)
+      gain.gain.exponentialRampToValueAtTime(.001,t+duration)
+      osc.connect(gain).connect(audio.destination)
+      osc.start(t)
+      osc.stop(t+duration)
+    } catch { /* Audio is optional. */ }
+  }
+  const icons = {
+    star:'<path fill="#ffcb38" stroke="#bc6812" d="M12 1.8l3.3 6.3 7 1.2-5.1 5 1.2 7.1-6.4-3.3-6.4 3.3 1.2-7.1-5.1-5 7-1.2z"/>',
+    gem:'<path fill="#72f3ec" d="M3 8l4-5h10l4 5-9 13z"/><path d="M3 8h18M9 8l3 13 3-13-3-5z"/>',
+    home:'<path fill="#ffe7ac" d="M4 10v10h6v-6h4v6h6V10"/><path d="M2 11L12 3l10 8" stroke="#bd501d" stroke-width="3"/>',
+    stats:'<path d="M3 3v18h18M8 16v-6m5 6V6m5 10v-4" stroke-width="2.6"/>',
+    sound:'<path d="M3 9v6h4l6 5V4L7 9z" fill="#50caba"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/>',
+    mute:'<path d="M3 9v6h4l6 5V4L7 9zM17 10l5 5m0-5-5 5"/>',
+    back:'<path d="M21 12H3l8-8m-8 8 8 8"/>',
+    reset:'<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>',
+    close:'<path d="M6 6l12 12m0-12L6 18"/>',
+    grid:'<path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/>'
+  }
+  function icon(name) {
+    return `<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
+  }
+  const button = (act,label,svg='',cls='') => `<button type="button" class="si-btn ${cls}" data-si="${act}">${svg ? icon(svg) : ''}${label}</button>`
+  const soundButton = () => `<button type="button" class="si-btn si-square" data-si="sound" title="${state.muted?'开启音效':'静音'}" aria-label="${state.muted?'开启音效':'静音'}">${icon(state.muted?'mute':'sound')}</button>`
+  function modal(title,content,kind='',cancel=closeModal) {
+    popup.className = 'si-modal '+kind
+    popup.innerHTML = `<div class="si-modal-head"><h2 id="dialogTitle">${title}</h2><button class="si-btn si-square" data-si="close" aria-label="关闭">${icon('close')}</button></div>${content}`
+    popup.oncancel = e=>{ e.preventDefault(); cancel() }
+    popup.querySelector('[data-si="close"]').onclick = cancel
+    if (!popup.open) popup.showModal()
+    popup.scrollTop = 0
+  }
+  function closeModal(){ if (popup.open) popup.close() }
+  window.addEventListener('keydown',e=>{
+    if (popup.open && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','r','z'].includes(e.key)) e.stopImmediatePropagation()
+  },true)
+
+  let active, cleanup, restAt = Date.now()+15*60000
+  function leave() {
+    closeModal()
+    active = null
+    if (typeof cleanup === 'function') cleanup()
+    cleanup = null
+    app.replaceChildren()
+    window.scrollTo(0,0)
+  }
+  function suggestedLevel(s) {
+    if (state.last?.id===s.id && state.last.i>=0 && state.last.i<s.total && !record(s,state.last.i).best) return state.last.i
+    const next = all(s).findIndex(r=>!r.best)
+    return next===-1 ? Math.max(0,all(s).findIndex(r=>r.best<3)) : next
+  }
+  const streak = r => r.streak ?? (r.best ? 0 : r.fails)
+  function shortRoute() {
+    // 每站优先重试或补星。平手时让刚玩过的站点休息一轮。
+    const rank = (a,b) => streak(b.r)-streak(a.r) || (b.r.best>0)-(a.r.best>0)
+      || a.r.best-b.r.best || (a.s.id===state.last?.id)-(b.s.id===state.last?.id) || a.i-b.i
+    const route = stations.map(s=>all(s).map((r,i)=>({s,i,r})).filter(v=>v.r.best<3).sort(rank)[0])
+      .filter(Boolean).sort(rank).slice(0,3)
+    if (!route.length) return `<div><b>全岛满星！</b>　${count()}/${total()} 关，共 ${earned()} 星。船长，挑一站试试新解法吧！</div>
+      ${button('go:market','重玩小小超市','reset','primary')}`
+    return `<div><b>豆豆的短航线</b>　${count()}/${total()} 关 · ${earned()} 星</div>
+      <div class="si-route">${route.map(({s,i,r},n)=>button('jump:'+s.id+','+i,
+        `<span>${s.name} · ${i+1}</span><small>${streak(r)?'再试':r.best?'补星':'挑战'} · ${s.skill}</small>`,
+        '',n?'':'primary')).join('')}</div>`
+  }
+  function play(id,i) {
+    const s = station(id)
+    if (!s?.total) return
+    i ??= suggestedLevel(s)
+    if (!Number.isInteger(i) || i<0 || i>=s.total) return
+    leave()
+    document.title = `${s.name} · 第 ${i+1} 关 | 星星的冒险岛`
+    state.last = {id,i}
+    save()
+    const run = active = {s,i,won:false}
+    app.innerHTML = `<div class="si-play"><div class="si-bar">
+      ${button('map','地图','back')}<strong>${s.name}</strong>
+      ${button('levels',`第 ${i+1} 关`,'grid')}
+      ${button('replay','<span>重开</span>','reset','si-reset')}
+      ${soundButton()}</div><div id="gameRoot"></div>
+      <aside class="si-coach" role="status" hidden><span><b>豆豆的妙招</b>　${s.advice}</span>
+      ${i ? button('jump:'+s.id+','+(i-1),`先练第 ${i} 关`) : ''}</aside></div>`
+    const coach = app.querySelector('.si-coach')
+    coach.hidden = streak(record(s,i))<2
+    app.querySelector('[data-si="replay"]').setAttribute('aria-label','重开')
+    const valid = () => active===run && !run.won
+    function note(type,feedback='',score=0) {
+      if (!valid()) return
+      const r = record(s,i)
+      if (type==='fails') r.streak = streak(r)+1
+      if (type==='wins') r.streak = 0
+      coach.hidden = streak(r)<2
+      r[type]++
+      r.best = Math.max(r.best,score)
+      state.results[id+'-'+i] = r
+      state.logs.unshift({id,i,type,time:Date.now(),feedback:String(feedback).slice(0,100)})
+      state.logs.length = Math.min(50,state.logs.length)
+      save()
+    }
+    cleanup = Games[id].mount(document.getElementById('gameRoot'),{
+      level:i,
+      sound:type=>{if (valid()) sound(type)},
+      hinted:()=>note('hints'),
+      fail:message=>note('fails',message),
+      win:(score=3,detail='')=>{
+        if (!valid()) return
+        const rating = Math.max(1,Math.min(3,Math.round(Number(score)) || 1))
+        const first = !done(s)
+        const gain = Math.max(0,rating-record(s,i).best)
+        note('wins',detail,rating)
+        run.won = true
+        sound('win')
+        victory(s,i,rating,detail,first,gain)
+      }
+    })
+  }
+  function levels(){
+    const {s,i} = active
+    modal(`${s.name} · ${done(s)}/${s.total}`,`<div class="si-levels">${all(s).map((r,j)=>`<button data-si="level:${j}" class="si-btn ${i===j?'si-selected':''}">${j+1}${stars(r.best)}</button>`).join('')}</div>`)
+  }
+  function rest(){
+    if (Date.now()<restAt) return ''
+    return `<div class="si-rest">已经探险 15 分钟啦！站起来伸个懒腰，看看窗外，再决定下一站。${button('pause','休息一下')}</div>`
+  }
+  function victory(s,i,rating,detail,first,gain) {
+    const end = first && crystals()===stations.length
+    const next = i+1<s.total
+    const perfect = gain>0 && earned()===total()*3
+    modal(perfect?'全岛满星！':end?'灯塔亮了！':'挑战成功！',`<div class="si-result">
+      ${end||perfect?scene(true):''}
+      <div class="si-score">${stars(rating)}</div>
+      <b>${gain?'获得 '+gain+' 颗星':'本关保留最佳成绩'}${first?`　${icon('gem')} 光晶 ${crystals()}/13`:''}</b>
+      ${detail?`<p>${escape(detail)}</p>`:''}
+      ${perfect?`<p class="si-story">船长，${total()} 关全部三星！${earned()} 颗星照亮了整片海，船队鸣笛向你致敬！</p>`
+        :end?'<p>光束穿过风暴，三艘小船跟着它驶回了家。豆豆说，“Welcome home!”</p><p>回地图看看，豆豆为你选好了下一条短航线！</p>':first?`<p class="si-story">${s.story}</p>`:''}
+      ${rest()}
+      <div class="si-actions">${button('map','回地图','back',end||!next?'primary':'')}${button('replay','再玩一次','reset')}${next?button('next','下一关 →','',end?'':'primary'):''}</div>
+    </div>`,'si-celebrate',home)
+  }
+  function home(){
+    leave()
+    document.title = '星星的冒险岛'
+    const c = crystals()
+    const last = station(state.last?.id)
+    const retry = last && !record(last,state.last.i).best
+    const next = (retry && last) || stations.find(s=>s.total && !done(s)) || stations.find(s=>done(s)<s.total) || stations.find(s=>all(s).some(r=>r.best<3)) || stations[0]
+    const i = suggestedLevel(next)
+    const needHint = streak(record(next,i))>=2 && !record(next,i).best
+    const story = c===0 ? '风暴吹灭了灯塔！每站赢一关，集齐 13 枚光晶，带船队回家。'
+      : c<5 ? `灯塔的底座在发光了！还差 ${13-c} 枚光晶，去没去过的地方看看吧。`
+      : c<10 ? `船队收到我们的信号啦！再找 ${13-c} 枚光晶，就能指引它们回家。`
+      : `我看见船帆了！就差 ${13-c} 枚光晶，马上能点亮灯塔了！`
+    app.innerHTML = `<section class="si-home">
+      <header class="si-header"><div class="si-brand">${mascot()}<h1>星星的冒险岛</h1></div>
+      <div class="si-wallet"><span title="已找到的光晶">${icon('gem')}${c}/13</span><span title="可用星星">${icon('star')}${balance()}</span></div>
+      <nav>${button('cove','家园','home')}${button('stats','家长','stats')}${soundButton()}</nav></header>
+      <div class="si-guide">${c===13?shortRoute():`<div><b>豆豆</b>　${needHint?'试试关卡里的提示。'+next.advice:story}</div>
+      ${button('go:'+next.id,`${retry?'继续':'前往'}${next.name} →`,'','primary')}`}</div>
+      ${rest()}<div id="islandMap"></div></section>`
+    const root = document.getElementById('islandMap')
+    const items = stations.map(s=>({id:s.id,name:s.name,total:s.total,done:done(s)}))
+    if (window.drawMap) window.drawMap(root,items,id=>play(id))
+    else root.innerHTML = items.filter(s=>s.total).map(s=>button('go:'+s.id,s.name)).join('')
+  }
+  function parent(){
+    const stats = stations.map(s=>{
+      const stages = all(s)
+      const sum = name => stages.reduce((n,r)=>n+r[name],0)
+      const needs = stages.findIndex(r=>r.fails && !r.best)
+      const assist = stages.findIndex(r=>r.best && r.best<3)
+      const j = needs>=0 ? needs : assist>=0 ? assist : suggestedLevel(s)
+      return `<div class="si-row"><div><b>${s.name} · ${s.skill}</b><p>通过 ${done(s)}/${s.total}　失误 ${sum('fails')}　提示 ${sum('hints')}</p></div>
+        ${button('jump:'+s.id+','+j,`${needs>=0?'再试':assist>=0?'巩固':'探索'}第 ${j+1} 关`)}
+        <small>${s.advice}</small></div>`
+    }).join('')
+    const logs = state.logs.map(l=>`<li><b>${station(l.id)?.name || ''} · 第 ${Number(l.i)+1} 关</b>　${({fails:'失误',wins:'通关',hints:'提示'})[l.type]}<small>${new Date(l.time).toLocaleString('zh-CN')}　${escape(l.feedback)}</small></li>`).join('')
+    modal('家长日志',`<p>已通过 ${count()}/${total()} 关，共获得 ${earned()} 颗星。每次关内报错或查看提示分别记一次，重复过关只算一关。数据仅留在这个浏览器。</p>
+      <details><summary>最近的操作（${state.logs.length} 条，最多保留 50 条）</summary><ol>${logs||'还没有记录'}</ol></details>${stats}`,'si-wide')
+  }
+
+  const goods = [
+    {id:'bow',slot:'neck',name:'珊瑚领巾',price:1},
+    {id:'flag',slot:'tower',name:'灯塔彩旗',price:3},
+    {id:'cap',slot:'head',name:'船长帽',price:5},
+    {id:'night',slot:'sky',name:'星夜天空',price:7},
+    {id:'crown',slot:'head',name:'太阳王冠',price:12},
+    {id:'sunset',slot:'sky',name:'蜜桃晚霞',price:15}
+  ]
+  function mascot(){
+    const gear = state.gear
+    return `<svg class="si-dodo" aria-hidden="true" viewBox="0 0 90 86" stroke="#123c59" stroke-width="3" stroke-linejoin="round">
+      <path fill="#51b3e6" d="M32 57Q6 36 4 21q20-3 43 17M64 44l19-13-5 26-22 4"/>
+      <path fill="#55ded0" d="M52 81Q25 82 22 60L10 66l8-20L7 29l23 4Q62 7 71 42l1 10Q82 79 52 81Z"/>
+      <path fill="#fff7df" stroke="none" d="M37 61q12-16 30-5l4 14q-16 18-34 2Z"/>
+      <ellipse cx="52" cy="43" rx="10" ry="13" fill="white"/><ellipse cx="55" cy="45" rx="5" ry="8" fill="#123c59"/>
+      <circle cx="55" cy="42" r="2.6" fill="#fff" stroke="none"/>
+      <path fill="#ffbd48" d="M55 53q15-13 32 1L66 64z"/><path d="M58 53l26 1"/>
+      <ellipse cx="36" cy="56" rx="7" ry="4" fill="#ff9474" stroke="none"/>
+      ${gear.neck?'<path fill="#f55b3f" d="M30 62q21 10 41 1l-6 9-26 3L24 83l2-11-11-4Z"/>':''}
+      ${gear.head==='cap'?'<path fill="white" d="M29 29Q8 8 35 10 70-4 66 17L56 29Z"/><path fill="#2464a1" d="M27 25l35-6 14 8-47 7Z"/><circle cx="46" cy="17" r="4" fill="orange"/>':''}
+      ${gear.head==='crown'?'<path fill="#ffcf40" d="M30 32L13 12l18 7 6-16 11 13 15-10-4 21Z"/><circle fill="#ff705a" cx="40" cy="21" r="5"/>':''}
+    </svg>`
+  }
+  function scene(lit){
+    const sky = state.gear.sky
+    const sea = sky==='night'?'#24668a':'#39bbce'
+    return `<div class="si-scene"><svg viewBox="0 0 480 165" aria-label="灯塔与豆豆">
+      <rect width="480" height="165" fill="${sky==='night'?'#183769':sky==='sunset'?'#ffa589':'#94e6f8'}"/>
+      <circle fill="#fff3ae" cx="374" cy="54" r="33"/>
+      <path fill="${sea}" d="M0 104H480V165H0Z"/>
+      <path fill="#8cd7ce" d="M200 103q22-30 56-12 36-50 85-5 31-9 76 17Z"/>
+      <path stroke="white" opacity=".75" stroke-width="3" d="M318 147h43m9 0h20m-121-13h23m-60-21h25m145 6h39m-312-3h60"/>
+      <path fill="#f9dc87" d="M0 104q95-25 163 9l43 25H0Z"/>
+      <path fill="#52b479" d="M0 99q81-39 170 13L0 124Z"/>
+      <g stroke="#153e5a" stroke-width="3.5" stroke-linejoin="round">
+        <path fill="#fff7de" d="M119 61h32l9 52h-50z"/>
+        <path fill="#fa6850" d="M117 71h36l2 11h-40zm-4 22h44l2 10h-48z" stroke="none"/>
+        <path fill="${lit?'#ffe569':'#3e7388'}" d="M119 34h32v25h-32z"/>
+        <path fill="#ed5d46" d="M109 37l26-23 26 23Z"/>
+        <rect fill="#fff" x="112" width="46" height="7" y="55" rx="2"/>
+        ${state.gear.tower?'<path fill="#ffd647" d="M160 108V47l36 9-36 10Z"/>':''}
+      </g>
+      ${lit?`<path class="si-beam" d="M135 46L480 -16V116Z" fill="#fff8a0"/>
+        ${[0,1,2].map(i=>`<g transform="translate(${218+91*i} ${105+i%2*24})"><g class="si-sail" stroke="#213a57" stroke-width="2.5"><path fill="white" d="M23 0v-35L2 0h41L26-22V0Z"/><path fill="#eb6847" d="M-3 1h54L40 12H5Z"/></g></g>`).join('')}`:''}
+      </svg>${mascot()}</div>`
+  }
+  function cove(){
+    const badges = [['初航',count()>0],['探险家',count()>=10],['守塔人',crystals()===13],['环岛通关',count()===total()],['全岛满星',earned()===total()*3]]
+    const shop = goods.map(g=>{
+      const owned = state.owned.includes(g.id)
+      const equipped = state.gear[g.slot]===g.id
+      return `<button class="si-btn" data-si="equip:${g.id}" ${!owned && balance()<g.price?'disabled':''}>${g.name}<small>${equipped?'已装备 · 取下':owned?'装备':`兑换并装备 ${g.price} ★`}</small></button>`
+    }).join('')
+    modal('豆豆的家园',`${scene(crystals()===13)}
+      <div class="si-badges">${badges.map(([name,ok])=>`<span class="${ok?'si-earned':''}">${ok?'✓ ':''}${name}</span>`).join('')}</div>
+      <h3>${icon('star')} 可用 ${balance()} 星　${icon('gem')} 光晶 ${crystals()}/13</h3>
+      <p>每关最多 3 星，重玩可以补齐缺的星。收集光晶点亮灯塔！</p>
+      <div class="si-shop">${shop}</div>`)
+  }
+  function equip(id){
+    const g = goods.find(g=>g.id===id)
+    if (!state.owned.includes(id)) {
+      if (balance()<g.price) return
+      state.owned.push(id)
+    }
+    state.gear[g.slot] = state.gear[g.slot]===id ? null : id
+    save()
+    sound('good')
+    const scroll = popup.scrollTop
+    home()
+    cove()
+    popup.scrollTop = scroll
+  }
+  document.addEventListener('click',e=>{
+    const el = e.target.closest('[data-si]')
+    if (!el || el.disabled) return
+    const [action,arg] = el.dataset.si.split(':')
+    if (action!=='sound') sound('tap')
+    switch(action){
+      case 'map': home(); break
+      case 'replay': play(active.s.id,active.i); break
+      case 'next': play(active.s.id,active.i+1); break
+      case 'levels': levels(); break
+      case 'level': play(active.s.id,Number(arg)); break
+      case 'go': play(arg); break
+      case 'jump': {
+        const [id,i] = arg.split(',')
+        play(id,Number(i))
+        break
+      }
+      case 'cove': cove(); break
+      case 'equip': equip(arg); break
+      case 'stats': parent(); break
+      case 'pause':
+        home()
+        modal('靠岸休息',`<div class="si-result">${mascot()}<p>把屏幕放下，看看远处，活动一下肩膀吧。</p>${button('resume','继续探险','','primary')}</div>`,'',resume)
+        break
+      case 'resume': resume(); break
+      case 'sound':
+        state.muted = !state.muted
+        el.outerHTML = soundButton()
+        sound('good')
+        save()
+        break
+    }
+  })
+  function resume(){
+    restAt = Date.now()+15*60000
+    home()
+  }
+  home()
+})()
+
+</script>
+</body>
+</html>
